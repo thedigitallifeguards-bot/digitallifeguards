@@ -63,8 +63,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .cta{background:linear-gradient(135deg,#0f2a18,#070b08);border:1px solid var(--line);border-radius:20px;text-align:center;padding:52px 24px;margin:20px 0 64px}
   .cta img{width:96px;margin-bottom:14px}
   .cta p{color:var(--muted);max-width:560px;margin:0 auto 26px}
+  .res{display:flex;flex-direction:column;gap:6px;text-decoration:none;max-width:720px;margin:0 auto;transition:border-color .15s}
+  .res:hover{border-color:var(--green)}
+  .res .src{color:var(--green-2);font-size:13px;font-weight:600}
+  .res .go{color:var(--green);font-weight:700;font-size:15px;margin-top:4px}
   footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px;text-align:center}
-  @media (max-width:680px){.duo{grid-template-columns:1fr}nav .btn{display:none}}
+  @media (max-width:680px){.duo{grid-template-columns:1fr}nav .btn{display:none}.navr{gap:0}}
+  .navr{display:flex;align-items:center;gap:18px}
+  .navl{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}
+  .navl:hover,.navl[aria-current]{color:var(--green-2)}
+  .brand{text-decoration:none}
 </style>
 </head>
 <body>
@@ -75,8 +83,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div class="wrap">
   <nav>
-    <div class="brand"><img src="dl-badge.png" alt="">Digital Lifeguards</div>
-    <a class="btn small" href="https://forms.gle/4zrZARuHfYJgmhTW8" target="_blank" rel="noopener">Join the waitlist</a>
+    <a class="brand" href="index.html"><img src="dl-badge.png" alt="">Digital Lifeguards</a>
+    <div class="navr">
+      <a class="navl" href="news.html">News &amp; links</a>
+      <a class="btn small" href="https://forms.gle/4zrZARuHfYJgmhTW8" target="_blank" rel="noopener">Join the waitlist</a>
+    </div>
   </nav>
 </div>
 
@@ -152,6 +163,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <figure><img src="thumb-stranger-alert.jpg" alt="Strangers can't hide. Someone new messaged your child, no friends in common."><figcaption>Stranger alerts</figcaption></figure>
       <figure><img src="thumb-every-screen.jpg" alt="Every screen. One app. Screen time across phone, console, TV, Chromebook and tablet."><figcaption>Every screen in one app</figcaption></figure>
     </div>
+  </section>
+
+  <section id="resources">
+    <h2>Resources for parents</h2>
+    <p class="sub">Independent research worth reading.</p>
+    <a class="card res" href="https://institute.commonsensemedia.org/risk-assessments/chatgpt-teens" target="_blank" rel="noopener">
+      <span class="src">Youth AI Safety Institute · Common Sense Media</span>
+      <h3>ChatGPT for Teens Risk Assessment</h3>
+      <p>An independent safety review of ChatGPT's teen mode, based on thousands of test prompts. Rated "Unacceptable Risk" for kids under 18.</p>
+      <span class="go">Read the assessment →</span>
+    </a>
   </section>
 
   <div class="cta">
