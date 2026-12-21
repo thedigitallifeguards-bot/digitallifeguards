@@ -120,13 +120,32 @@ dialog{border:1px solid var(--line);border-radius:26px;padding:28px;max-width:44
 dialog::backdrop{background:rgba(20,28,34,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 dialog h2{font-size:34px}
 dialog p{color:var(--soft)}
+.views{width:100%}
+.views a.nv{flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.2}
+.views a.set{margin-left:auto}
+.prefs .chk+.hint{margin:-8px 0 8px 32px}
+@media(max-width:560px){.views a{padding:8px 11px}}
+#tipbox{position:fixed;z-index:60;max-width:260px;padding:9px 13px;border-radius:12px;background:var(--ink);color:light-dark(#f4f5f7,#121a1e);font:400 13px/1.45 Jost,sans-serif;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+#tipbox.on{opacity:1}
+.yt{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:rgba(0,0,0,.25);margin-top:12px}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ytlink{display:inline-flex;align-items:center;margin-top:12px;text-decoration:none}
+#party{position:fixed;inset:0;z-index:70;display:none;place-items:center;background:rgba(20,28,34,.28);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);cursor:pointer;text-align:center;padding:16px}
+#party.on{display:grid}
+#party img{width:min(220px,55vw);animation:fly 1.4s cubic-bezier(.2,.8,.2,1) both,bob 3s ease-in-out 1.4s infinite;filter:drop-shadow(0 18px 30px rgba(0,0,0,.25))}
+#party .msg{margin-top:8px;padding:16px 22px;border-radius:22px;background:var(--glass2);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);animation:fade .6s .5s both}
+#party h2{font-size:30px}#party p{margin:6px 0 0;color:var(--soft)}
+@keyframes fly{from{transform:translateY(70vh) rotate(-8deg) scale(.6);opacity:0}60%{opacity:1}to{transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hold{font:200 64px/1 Jost,sans-serif}
+.safety{font-size:14px;color:var(--soft);margin-top:12px}
 #gate{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:16px;background:var(--veil);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 #gate.on{display:grid}
 #gate .card{max-width:440px;width:100%;text-align:center;padding:32px 24px;background:var(--glass2)}
 #gate h2{font-size:40px}#gate p{color:var(--soft);margin:12px 0 22px}
 .gbtn{display:inline-flex;align-items:center;gap:10px;font:500 16px Jost,sans-serif;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#1f2d35;cursor:pointer}
 .gbtn svg{width:20px;height:20px}
-.acct{display:none;align-items:center;gap:10px;font-size:14px;color:var(--soft);margin-top:10px}
+.acct{display:none;align-items:center;justify-content:flex-end;gap:10px;font-size:14px;color:var(--soft);margin-top:10px}
 .acct.on{display:flex}.acct button{font:500 14px Jost,sans-serif;background:none;border:0;color:var(--acc);cursor:pointer;min-height:44px;padding:0 4px}
 .home{color:var(--soft);text-decoration:none;font-size:14px;font-weight:500}.home:hover{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -139,7 +158,7 @@ dialog p{color:var(--soft)}
   <div class="top">
    <div>
     <h1>369 journal</h1>
-    <p>Every day, type your manifestation 3 times within an hour of waking, 6 times at midday and 9 times before bed. Track your typing, track your daily meditations and keep your streak alive.</p>
+    <p>Every day, type your manifestation 3 times within an hour of waking, 6 times at midday and 9 times before bed. Track your typing, your daily meditations and your breathing, and keep your streak alive.</p>
    </div>
    <svg id="sky" viewBox="0 0 220 110" aria-hidden="true">
     <path d="M10 104 A100 100 0 0 1 210 104" fill="none" stroke="#5b4475" stroke-width="2" stroke-dasharray="4 6"/>
@@ -149,7 +168,7 @@ dialog p{color:var(--soft)}
   </div>
   <div class="acct" id="acct"><span id="who2"></span><button id="signout">Sign out</button></div>
   <nav class="views" id="views">
-   <a href="#nirvana" class="nv">Nirvana<small>manifest</small></a><a href="#meditate">Meditate</a><a href="#progress">Progress</a><a href="#preferences">Preferences</a>
+   <a href="#nirvana" class="nv" title="Write your daily manifestations">Nirvana<small>manifest</small></a><a href="#meditate" class="nv" title="Meditation timer and guided sessions">Meditate<small>recharge</small></a><a href="#breathe" class="nv" title="Daily Wim Hof breathing">Breathe<small>Wim Hof</small></a><a href="#habit" title="Your streaks and typing progress">Habit</a><a href="#setup" class="set" title="Choose what to track">Settings</a>
   </nav>
  </div>
 </header>
@@ -157,9 +176,9 @@ dialog p{color:var(--soft)}
 <main class="wrap">
  <!-- WRITE -->
  <section data-v="nirvana">
-  <div class="streakband" id="sband"><span class="big" id="nStreak">0</span><span>day streak<br><small id="nStreakSub">Finish all three sessions today to start one</small></span></div>
+  <div class="streakband" id="sband" data-tip="Days in a row you finished all three daily manifestations: morning, afternoon and evening."><span class="big" id="nStreak">0</span><span>day streak<br><small id="nStreakSub">Finish all three sessions today to start one</small></span></div>
   <div class="card">
-   <label for="why">Reminders: why is this important? What does it mean to you?</label>
+   <label for="why" data-tip="Write why this manifestation matters to you. It is saved under today's date so you can look back.">Reminders: why is this important? What does it mean to you?</label>
    <textarea id="why" rows="3" placeholder="This matters to me because…"></textarea>
    <span class="hint" id="whyDate"></span>
   </div>
@@ -173,8 +192,8 @@ dialog p{color:var(--soft)}
    </div>
    <ol id="lines"></ol>
    <div class="btns">
-    <button class="btn" id="prev">Earlier day</button>
-    <button class="btn" id="today">Today</button>
+    <button class="btn" id="prev" data-tip="Go back a day to see or finish an earlier day's manifestations.">Earlier day</button>
+    <button class="btn" id="today" data-tip="Jump back to today.">Today</button>
     <span id="status"></span>
    </div>
    <div class="celebrate" id="cele"></div>
@@ -186,7 +205,7 @@ dialog p{color:var(--soft)}
   <div class="insp" id="insp">
    <div class="card"><span class="lab" id="qCat">Quote</span><blockquote id="quote"></blockquote><cite id="who"></cite></div>
    <div class="card"><span class="lab" id="tCat">Tip</span><p class="tip" id="tip"></p>
-    <div class="btns"><button class="btn" id="moreQ">Another quote</button><button class="btn" id="moreT">Another tip</button></div></div>
+    <div class="btns"><button class="btn" id="moreQ" data-tip="Show a different quote. Choose topics in Settings.">Another quote</button><button class="btn" id="moreT" data-tip="Show a different tip. Choose topics in Settings.">Another tip</button></div></div>
   </div>
  </section>
 
@@ -197,37 +216,77 @@ dialog p{color:var(--soft)}
    <p>Meditation is a workout for the brain. Clear your mind, focus on your breathing and let your brain slow down, so you can focus on what's important: thinking and planning.</p>
    <ul class="steps"><li>Clear your mind</li><li>Focus on breathing</li><li>Slow down</li><li>Think and plan</li></ul>
   </div>
-  <div class="card timer">
+  <div class="card">
+   <h3>Guided 20-minute meditations</h3>
+   <p class="hint">Pick one from the playlist if you'd like a voice to guide you, or use the timer below in silence.</p>
+   <div class="ytslot" data-embed="https://www.youtube-nocookie.com/embed/-2zdUXve6fQ?list=PLPaMUt6wWWmU" data-watch="https://www.youtube.com/watch?v=-2zdUXve6fQ&list=PLPaMUt6wWWmU" data-title="Guided 20-minute meditation playlist"></div>
+  </div>
+  <div class="card timer" style="margin-top:12px">
    <div class="dial">
     <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="var(--line)" stroke-width="6"/><circle id="arc" cx="50" cy="50" r="45" fill="none" stroke="var(--coral)" stroke-width="6" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="282.7"/></svg>
     <div><span id="clock">20:00</span><span id="clockSub">of 20 minutes</span></div>
    </div>
    <div class="btns">
-    <button class="btn pri" id="tStart">Start</button>
-    <button class="btn" id="tDone">Finish and log</button>
-    <button class="btn" id="tReset">Reset</button>
+    <button class="btn pri" id="tStart" data-tip="Start or pause the timer. A chime plays and the sit is logged when time is up.">Start</button>
+    <button class="btn" id="tDone" data-tip="Stop early and save the minutes you have sat so far.">Finish and log</button>
+    <button class="btn" id="tReset" data-tip="Clear the timer without saving anything.">Reset</button>
    </div>
    <p class="hint">A soft chime plays when your time is up. Keep this tab open while you sit.</p>
   </div>
   <h2 class="s">Today</h2>
   <div class="stats">
-   <div class="card"><span class="big" id="medToday">0</span><p id="medGoal">of 20 minutes</p></div>
-   <div class="card"><span class="big" id="medStreak">0</span><p>days in a row at your goal</p></div>
+   <div class="card" data-tip="Minutes you have meditated today, against your daily goal."><span class="big" id="medToday">0</span><p id="medGoal">of 20 minutes</p></div>
+   <div class="card" data-tip="Days in a row you reached your meditation goal."><span class="big" id="medStreak">0</span><p>days in a row at your goal</p></div>
   </div>
   <div class="card" style="margin-top:12px">
    <label for="manual">Sat without the timer? Log it here</label>
-   <div class="btns"><div class="num"><input id="manual" type="number" min="1" max="240" value="20" inputmode="numeric"> minutes</div><button class="btn" id="addMed">Add</button></div>
+   <div class="btns"><div class="num"><input id="manual" type="number" min="1" max="240" value="20" inputmode="numeric"> minutes</div><button class="btn" id="addMed" data-tip="Add a sit you did away from this page.">Add</button></div>
    <div class="log" id="medLog"></div>
   </div>
  </section>
 
- <!-- PROGRESS -->
- <section data-v="progress">
+ <!-- BREATHE -->
+ <section data-v="breathe">
+  <div class="card meaning">
+   <h2>Wim Hof breathing</h2>
+   <p>Each round: take 30 to 40 deep breaths, in fully and out without force. After the last one, breathe out and hold for as long as feels comfortable. Then take a big recovery breath and hold it for about 15 seconds. Most people do 3 rounds.</p>
+   <p class="safety">Always do this sitting or lying down. Never in or near water, while driving, or standing. Stop if you feel unwell, and check with a doctor first if you are pregnant or have a heart condition or epilepsy.</p>
+  </div>
+  <div class="card" style="margin-top:12px">
+   <h3>Follow along</h3>
+   <div class="ytslot" data-embed="https://www.youtube-nocookie.com/embed/tybOi4hjZFQ" data-watch="https://www.youtube.com/watch?v=tybOi4hjZFQ" data-title="Wim Hof guided breathing"></div>
+  </div>
+  <div class="card timer" style="margin-top:12px">
+   <span class="lab" id="brRound">Round 1 of 3</span>
+   <span class="hold" id="brClock">0:00</span>
+   <span class="hint" id="brState">Breathe your 30 to 40 breaths, then start the hold.</span>
+   <div class="btns">
+    <button class="btn pri" id="brHold" data-tip="Tap when you breathe out and start holding. Tap again when you take your recovery breath.">Start hold</button>
+    <button class="btn" id="brDone" data-tip="Save this session with the rounds and hold times so far.">Finish and log</button>
+    <button class="btn" id="brReset" data-tip="Clear this session without saving.">Reset</button>
+   </div>
+   <div class="log" id="brHolds"></div>
+  </div>
+  <h2 class="s">Today</h2>
   <div class="stats">
-   <div class="card" data-t="w369"><span class="big" id="streak">0</span><p>days in a row with all three writing sessions</p></div>
-   <div class="card" data-t="med"><span class="big" id="medStreak2">0</span><p>days in a row meditating to your goal</p></div>
-   <div class="card" data-t="typing"><span class="big" id="wpmAvg">–</span><p>words per minute, last 7 days</p></div>
-   <div class="card" data-t="typing"><span class="big" id="accAvg">–</span><p>accuracy against your statement</p></div>
+   <div class="card" data-tip="Breathing sessions logged today, against your daily goal from Settings."><span class="big" id="brToday">0</span><p id="brGoal">of 1 session today</p></div>
+   <div class="card" data-tip="Days in a row you reached your breathing goal."><span class="big" id="brStreak">0</span><p>days in a row at your goal</p></div>
+   <div class="card" data-tip="Your longest breath-hold ever logged."><span class="big" id="brBest">–</span><p>longest hold</p></div>
+  </div>
+  <div class="card" style="margin-top:12px">
+   <span class="lab">Did it with the video instead?</span>
+   <div class="btns"><button class="btn" id="brQuick" data-tip="Log a full session without timing your holds.">Log a session</button></div>
+   <div class="log" id="brLog"></div>
+  </div>
+ </section>
+ <!-- PROGRESS -->
+ <section data-v="habit">
+  <div class="stats">
+   <div class="card" data-t="w369" data-tip="Days in a row you finished all three daily manifestations."><span class="big" id="streak">0</span><p>days in a row with all three daily manifestations</p></div>
+   <div class="card" data-t="med" data-tip="Days in a row you reached your meditation goal."><span class="big" id="medStreak2">0</span><p>days in a row meditating to your goal</p></div>
+   <div class="card" data-t="breath" data-tip="Days in a row you reached your breathing goal."><span class="big" id="brStreak2">0</span><p>days in a row of Wim Hof breathing</p></div>
+   <div class="card" data-t="typing" data-tip="Average typing speed on your manifestation lines over the last 7 days. Pasted lines are not counted."><span class="big" id="wpmAvg">–</span><p>words per minute, last 7 days</p></div>
+   <div class="card" data-t="typing" data-tip="How closely your typed lines match your manifestation statement from Settings."><span class="big" id="accAvg">–</span><p>accuracy against your statement</p></div>
   </div>
   <div data-t="typing">
    <h2 class="s">How to type faster</h2>
@@ -236,28 +295,39 @@ dialog p{color:var(--soft)}
    <div class="card"><div class="rows" id="wpmRows"></div></div>
   </div>
   <div data-t="w369">
-   <h2 class="s">Writing, last 45 days</h2>
-   <div class="card"><span class="hint">Warmer means more sessions done. Tap a day to open it.</span><div class="grid" id="grid"></div></div>
+   <h2 class="s">Daily manifestations, last 45 days</h2>
+   <div class="card"><span class="hint">Darker means more sessions done. Tap a day to open it.</span><div class="grid" id="grid"></div></div>
   </div>
   <div data-t="med">
    <h2 class="s">Meditation, last 45 days</h2>
-   <div class="card"><span class="hint">Gold means you reached your goal; pale means you sat a little.</span><div class="grid" id="mgrid"></div></div>
+   <div class="card"><span class="hint">Solid green means you reached your goal; pale means you sat a little.</span><div class="grid" id="mgrid"></div></div>
+  </div>
+  <div data-t="breath">
+   <h2 class="s">Breathing, last 45 days</h2>
+   <div class="card"><span class="hint">Solid green means you reached your goal; pale means you did some.</span><div class="grid" id="bgrid"></div></div>
   </div>
  </section>
 
- <!-- PREFERENCES -->
- <section data-v="preferences">
+ <!-- SETTINGS -->
+ <section data-v="setup">
   <form class="prefs" id="prefs">
    <fieldset><legend>What to track</legend>
-    <label class="chk"><input type="checkbox" id="p_w369"> 369 writing sessions</label>
+    <label class="chk"><input type="checkbox" id="p_w369"> Daily manifestations (369 writing sessions)</label>
+    <p class="hint">Write your manifestation 3, 6 and 9 times across the day on the Nirvana tab.</p>
     <label class="chk"><input type="checkbox" id="p_typing"> Typing speed and accuracy</label>
+    <p class="hint">Measures words per minute on each line and how closely it matches your statement.</p>
     <label class="chk"><input type="checkbox" id="p_med"> Meditation</label>
+    <p class="hint">Shows the Meditate tab with its timer, guided playlist and streak.</p>
+    <label class="chk"><input type="checkbox" id="p_breath"> Wim Hof breathing</label>
+    <p class="hint">Shows the Breathe tab for tracking your daily breathing sessions.</p>
     <label class="chk"><input type="checkbox" id="p_insp"> Quotes and tips</label>
+    <p class="hint">A daily quote and tip under your manifestations.</p>
    </fieldset>
-   <fieldset><legend>Writing</legend>
+   <fieldset><legend>Daily manifestations</legend>
     <label for="statement">Your manifestation statement</label>
     <textarea id="statement" rows="2" placeholder="I am so grateful that I now…"></textarea>
     <p class="hint" style="margin-top:0">Shown as a guide on line 1 and used to measure typing accuracy.</p>
+    <p class="hint">How many times to write your manifestation in each session.</p>
     <div class="num"><label for="p_c0">Morning lines</label><input id="p_c0" type="number" min="1" max="30"></div>
     <div class="num"><label for="p_c1">Afternoon lines</label><input id="p_c1" type="number" min="1" max="30"></div>
     <div class="num"><label for="p_c2">Evening lines</label><input id="p_c2" type="number" min="1" max="30"></div>
@@ -266,8 +336,14 @@ dialog p{color:var(--soft)}
    <fieldset><legend>Meditation</legend>
     <div class="num"><label for="p_medMin">Minutes per sit</label><input id="p_medMin" type="number" min="1" max="180"></div>
     <div class="num"><label for="p_medPer">Sits per day</label><input id="p_medPer" type="number" min="1" max="10"></div>
+    <p class="hint">Your daily goal is minutes per sit times sits per day.</p>
     <label class="chk"><input type="checkbox" id="p_remind"> Remind me to meditate every time I open the journal</label>
     <label class="chk"><input type="checkbox" id="p_remindSkip"> Skip the reminder once today's goal is met</label>
+   </fieldset>
+   <fieldset><legend>Wim Hof breathing</legend>
+    <div class="num"><label for="p_brPer">Sessions per day</label><input id="p_brPer" type="number" min="1" max="10"></div>
+    <div class="num"><label for="p_brRounds">Rounds per session</label><input id="p_brRounds" type="number" min="1" max="10"></div>
+    <p class="hint">Most people do 1 session a day of 3 rounds.</p>
    </fieldset>
    <fieldset><legend>Quotes and tips about</legend>
     <label class="chk"><input type="checkbox" id="p_cat_mindfulness"> Mindfulness</label>
@@ -279,6 +355,9 @@ dialog p{color:var(--soft)}
   </form>
  </section>
 </main>
+
+<div id="tipbox" role="tooltip"></div>
+<div id="party" aria-live="polite"><div><img src="buddha.svg" alt="Flying Buddha"><div class="msg"><h2 id="partyT">Well done</h2><p id="partyS"></p></div></div></div>
 
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT">
  <div class="card">
@@ -340,7 +419,8 @@ const TIPS=[
  ['meditation','Keep a soft gaze or closed eyes, relax your jaw and shoulders, and let the breath set its own pace.']
 ];
 const SESS=[{k:'morning',n:'Morning',w:'Within 1 hour of waking',h:[0,12]},{k:'afternoon',n:'Afternoon',w:'Noon to 2 pm',h:[12,18]},{k:'evening',n:'Evening',w:'Before bed',h:[18,24]}];
-const DEF={w369:true,typing:true,med:true,insp:true,remind:true,remindSkip:false,snooze:0,c:[3,6,9],medMin:20,medPer:1,cats:{mindfulness:true,manifestation:true,gratitude:true,meditation:true}};
+const EMBED=true;
+const DEF={w369:true,typing:true,med:true,breath:true,brPer:1,brRounds:3,insp:true,remind:true,remindSkip:false,snooze:0,c:[3,6,9],medMin:20,medPer:1,cats:{mindfulness:true,manifestation:true,gratitude:true,meditation:true}};
 
 let P=JSON.parse(JSON.stringify(DEF)), days={}, statement='';
 const LS='m369', LT='m369timer';
@@ -350,7 +430,7 @@ const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({days,statement,
 
 let now=new Date(), day=todayKey(), sess=SESS.find(s=>now.getHours()>=s.h[0]&&now.getHours()<s.h[1]).k;
 const cnt=s=>P.c[SESS.findIndex(x=>x.k===s)]||1;
-const rec=d=>{const r=days[d]||(days[d]={});for(const s of SESS){r[s.k]=r[s.k]||[]}r.wpm=r.wpm||{};r.acc=r.acc||{};r.med=r.med||[];return r};
+const rec=d=>{const r=days[d]||(days[d]={});for(const s of SESS){r[s.k]=r[s.k]||[]}r.wpm=r.wpm||{};r.acc=r.acc||{};r.med=r.med||[];r.br=r.br||[];return r};
 const filled=(r,k)=>((r&&r[k])||[]).filter(x=>x&&x.trim()).length;
 const doneCount=r=>r?SESS.filter(s=>filled(r,s.k)>=cnt(s.k)).length:0;
 const medMins=r=>((r&&r.med)||[]).reduce((a,b)=>a+(+b||0),0);
@@ -358,19 +438,21 @@ const medGoal=()=>P.medMin*P.medPer;
 const touch=d=>{rec(d).updated=Date.now();queue(d)};
 
 /* ---------- views ---------- */
-const VIEWS=['nirvana','meditate','progress','preferences'];
+const VIEWS=['nirvana','meditate','breathe','habit','setup'];
 function route(){
- let h=location.hash.slice(1);if(h==='write')h='nirvana';
+ let h=location.hash.slice(1);h={write:'nirvana',progress:'habit',preferences:'setup'}[h]||h;
  const v=VIEWS.includes(h)?h:'nirvana';
  document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
  document.querySelectorAll('#views a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- if(v==='progress')progress();
+ if(v==='habit')progress();
+ if(v==='breathe')brView();
  if(v==='meditate')medView();
 }
 addEventListener('hashchange',route);
 function applyPrefs(){
  $('w369').hidden=!P.w369;$('insp').style.display=P.insp?'':'none';
  document.querySelector('#views a[href="#meditate"]').hidden=!P.med;
+ document.querySelector('#views a[href="#breathe"]').hidden=!P.breath;
  document.querySelectorAll('[data-t]').forEach(e=>e.hidden=!P[e.dataset.t]);
  $('rGo').textContent='Start '+P.medMin+' minutes';
 }
@@ -437,7 +519,9 @@ $('lines').addEventListener('keydown',e=>{
 });
 $('lines').addEventListener('input',e=>{
  const i=+e.target.id.slice(1),r=rec(day);startLine(i);tm[i].t1=performance.now();
- r[sess][i]=e.target.value;e.target.parentNode.classList.toggle('f',!!e.target.value.trim());
+ const before=filled(r,sess),bAll=doneCount(r);
+ r[sess][i]=e.target.value;
+ if(before<cnt(sess)&&filled(r,sess)>=cnt(sess)){const s=SESS.find(x=>x.k===sess);doneCount(r)===3&&bAll<3?celebrate('All three done today','Your daily manifestations are complete. Let it go and trust it is on its way.'):celebrate(s.n+' manifestation done','Beautiful. Come back for the next session.')}e.target.parentNode.classList.toggle('f',!!e.target.value.trim());
  meter();tabs();touch(day);
 });
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sess=b.dataset.k;tabs();sun();lines()});
@@ -484,7 +568,7 @@ let actx=null;
 function chime(){try{if(!actx)return;[0,0.9,1.8].forEach(d=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=528;o.type='sine';g.gain.setValueAtTime(0.001,actx.currentTime+d);g.gain.exponentialRampToValueAtTime(0.3,actx.currentTime+d+0.05);g.gain.exponentialRampToValueAtTime(0.001,actx.currentTime+d+2.5);o.connect(g).connect(actx.destination);o.start(actx.currentTime+d);o.stop(actx.currentTime+d+2.6)})}catch(e){}}
 function startTimer(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}
  if(T.run){T.acc=elapsed();T.run=false}else{T.start=Date.now();T.run=true}saveT();tick()}
-function logMed(min){if(min<1)return;const r=rec(todayKey());r.med.push(min);touch(todayKey());medView()}
+function logMed(min){if(min<1)return;const r=rec(todayKey()),b=medMins(r);r.med.push(min);touch(todayKey());medView();if(b<medGoal()&&medMins(r)>=medGoal())celebrate('Meditation goal reached','You recharged for '+medMins(r)+' minutes today.')}
 function finishTimer(){const m=Math.round(elapsed()/60000);if(m>=1)logMed(m);T={acc:0,start:0,run:false};saveT();tick()}
 function tick(){
  const goal=P.medMin*60000,e=elapsed(),left=Math.max(0,goal-e);
@@ -531,6 +615,8 @@ function progress(){
  const streak=streak369();
  $('streak').textContent=streak;$('medStreak2').textContent=medStreak();
  $('grid').innerHTML=gridHTML(k=>doneCount(days[k]));
+ $('brStreak2').textContent=brStreak();
+ $('bgrid').innerHTML=gridHTML(k=>{const n=brCount(days[k]);return n>=P.brPer?3:n>0?1:0});
  $('mgrid').innerHTML=gridHTML(k=>{const m=medMins(days[k]);return m>=medGoal()?3:m>0?1:0});
  const td=typingDays(14),last=td.slice(0,7),prev=td.slice(7);
  const w7=avg(last.flatMap(x=>x.w)),a7=avg(last.flatMap(x=>x.a)),wp=avg(prev.flatMap(x=>x.w));
@@ -539,18 +625,18 @@ function progress(){
  const mx=Math.max(1,...td.map(x=>avg(x.w)||0));
  $('wpmRows').innerHTML=td.slice().reverse().map(x=>{const v=avg(x.w);return`<div class="row"><span>${x.d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span><span>${v?`<i style="width:${100*v/mx}%"></i>`:''}</span><b>${v?Math.round(v)+' wpm':'–'}</b></div>`}).join('');
 }
-document.querySelector('[data-v=progress]').addEventListener('click',e=>{const b=e.target.closest('.d');if(b){day=b.dataset.k;location.hash='nirvana';tabs();lines()}});
+document.querySelector('[data-v=habit]').addEventListener('click',e=>{const b=e.target.closest('.d');if(b){day=b.dataset.k;location.hash='nirvana';tabs();lines()}});
 
 /* ---------- preferences ---------- */
-const BOOL=['w369','typing','med','insp','remind','remindSkip'];
-function fillPrefs(){BOOL.forEach(k=>$('p_'+k).checked=!!P[k]);[0,1,2].forEach(i=>$('p_c'+i).value=P.c[i]);$('p_medMin').value=P.medMin;$('p_medPer').value=P.medPer;Object.keys(DEF.cats).forEach(c=>$('p_cat_'+c).checked=!!P.cats[c])}
+const BOOL=['w369','typing','med','breath','insp','remind','remindSkip'];
+function fillPrefs(){BOOL.forEach(k=>$('p_'+k).checked=!!P[k]);[0,1,2].forEach(i=>$('p_c'+i).value=P.c[i]);$('p_medMin').value=P.medMin;$('p_medPer').value=P.medPer;$('p_brPer').value=P.brPer;$('p_brRounds').value=P.brRounds;Object.keys(DEF.cats).forEach(c=>$('p_cat_'+c).checked=!!P.cats[c])}
 $('prefs').addEventListener('submit',e=>e.preventDefault());
 $('prefs').addEventListener('change',e=>{
  BOOL.forEach(k=>P[k]=$('p_'+k).checked);
  const n=(id,lo,hi,d)=>{const v=Math.round(+$(id).value);return v>=lo&&v<=hi?v:d};
- P.c=[0,1,2].map(i=>n('p_c'+i,1,30,P.c[i]));P.medMin=n('p_medMin',1,180,P.medMin);P.medPer=n('p_medPer',1,10,P.medPer);
+ P.c=[0,1,2].map(i=>n('p_c'+i,1,30,P.c[i]));P.medMin=n('p_medMin',1,180,P.medMin);P.medPer=n('p_medPer',1,10,P.medPer);P.brPer=n('p_brPer',1,10,P.brPer);P.brRounds=n('p_brRounds',1,10,P.brRounds);
  Object.keys(DEF.cats).forEach(c=>P.cats[c]=$('p_cat_'+c).checked);
- applyPrefs();tabs();lines();showQ();showT();tick();queue('_settings');
+ applyPrefs();tabs();lines();showQ();showT();tick();brView();queue('_settings');
 });
 
 /* ---------- reminder ---------- */
@@ -566,6 +652,57 @@ let snT=0;
 const snooze=h=>{P.snooze=Date.now()+h*36e5;queue('_settings');$('remind').close();clearTimeout(snT);snT=setTimeout(maybeRemind,h*36e5+500)};
 $('rS1').addEventListener('click',()=>snooze(1));$('rS6').addEventListener('click',()=>snooze(6));
 
+/* ---------- celebration ---------- */
+let partyT=0;
+function celebrate(t,sub){$('partyT').textContent=t;$('partyS').textContent=sub||'';const p=$('party');p.classList.remove('on');void p.offsetWidth;p.classList.add('on');clearTimeout(partyT);partyT=setTimeout(()=>p.classList.remove('on'),5000)}
+$('party').addEventListener('click',()=>$('party').classList.remove('on'));
+
+/* ---------- tooltips ---------- */
+{const box=$('tipbox');let cur=null,hideT=0;
+ const show=el=>{cur=el;box.textContent=el.dataset.tip;box.classList.add('on');const r=el.getBoundingClientRect(),b=box.getBoundingClientRect();
+  let x=r.left+r.width/2-b.width/2;x=Math.max(8,Math.min(x,innerWidth-b.width-8));let y=r.top-b.height-10;if(y<8)y=r.bottom+10;box.style.left=x+'px';box.style.top=y+'px'};
+ const hide=()=>{cur=null;box.classList.remove('on')};
+ document.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const el=e.target.closest('[data-tip]');if(el&&el!==cur)show(el);else if(!el&&cur)hide()});
+ document.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-tip]');if(e.pointerType==='touch'&&el){show(el);clearTimeout(hideT);hideT=setTimeout(hide,3000)}});
+ document.addEventListener('focusin',e=>{const el=e.target.closest('[data-tip]');el&&e.target.matches(':focus-visible')?show(el):hide()});
+ addEventListener('scroll',hide,{passive:true});}
+
+/* ---------- videos ---------- */
+document.querySelectorAll('.ytslot').forEach(d=>{
+ if(EMBED){const f=document.createElement('iframe');f.src=d.dataset.embed;f.title=d.dataset.title;f.loading='lazy';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';const w=document.createElement('div');w.className='yt';w.append(f);d.append(w)}
+ else{const a=document.createElement('a');a.className='btn ytlink';a.href=d.dataset.watch;a.target='_blank';a.rel='noopener';a.textContent='Open on YouTube';d.append(a)}
+});
+
+/* ---------- breathing ---------- */
+const brCount=r=>((r&&r.br)||[]).length;
+function brStreak(){let s=0;const t=new Date();for(let i=0;i<400;i++){const d=new Date(t);d.setDate(t.getDate()-i);if(brCount(days[key(d)])>=P.brPer)s++;else if(i>0)break}return s}
+const fmt=sec=>Math.floor(sec/60)+':'+pad(sec%60);
+let B={holds:[],start:0};
+try{B={...B,...JSON.parse(localStorage.getItem('m369breath')||'{}')}}catch(e){}
+const saveB=()=>{try{localStorage.setItem('m369breath',JSON.stringify(B))}catch(e){}};
+function brTick(){
+ const n=B.holds.length;$('brRound').textContent='Round '+Math.min(n+(B.start?1:1),P.brRounds)+' of '+P.brRounds+(n>=P.brRounds&&!B.start?' · all rounds done':'');
+ if(B.start){$('brClock').textContent=fmt(Math.floor((Date.now()-B.start)/1000));$('brState').textContent='Holding. Tap again when you take your recovery breath.';$('brHold').textContent='End hold'}
+ else{$('brClock').textContent=n?fmt(B.holds[n-1]):'0:00';$('brState').textContent=n>=P.brRounds?'Lovely. Tap Finish and log to save this session.':'Breathe your 30 to 40 breaths, then start the hold.';$('brHold').textContent='Start hold'}
+ const l=$('brHolds');l.innerHTML='';B.holds.forEach((h,i)=>{const d=document.createElement('div');d.textContent='Round '+(i+1)+': held '+fmt(h);l.append(d)});
+}
+setInterval(()=>{if(B.start)brTick()},250);
+function logBr(entry){const r=rec(todayKey()),b=brCount(r);r.br.push(entry);touch(todayKey());brView();if(b<P.brPer&&brCount(r)>=P.brPer)celebrate('Breathing done','You finished your Wim Hof breathing for today.')}
+$('brHold').addEventListener('click',()=>{if(B.start){B.holds.push(Math.round((Date.now()-B.start)/1000));B.start=0}else B.start=Date.now();saveB();brTick()});
+$('brDone').addEventListener('click',()=>{if(B.start){B.holds.push(Math.round((Date.now()-B.start)/1000));B.start=0}logBr({r:Math.max(B.holds.length,1),h:B.holds.slice()});B={holds:[],start:0};saveB();brTick()});
+$('brReset').addEventListener('click',()=>{B={holds:[],start:0};saveB();brTick()});
+$('brQuick').addEventListener('click',()=>logBr({r:P.brRounds,h:[]}));
+function brView(){
+ const r=rec(todayKey());$('brToday').textContent=brCount(r);$('brGoal').textContent='of '+P.brPer+' session'+(P.brPer===1?'':'s')+' today';
+ $('brStreak').textContent=brStreak();
+ let best=0;Object.values(days).forEach(x=>(x.br||[]).forEach(e=>(e.h||[]).forEach(h=>{if(h>best)best=h})));$('brBest').textContent=best?fmt(best):'–';
+ const log=$('brLog');log.innerHTML='';
+ r.br.forEach((e,i)=>{const d=document.createElement('div'),s=document.createElement('span'),b=document.createElement('button');
+  s.textContent='Session '+(i+1)+': '+e.r+' round'+(e.r===1?'':'s')+((e.h||[]).length?' · best hold '+fmt(Math.max(...e.h)):'');
+  b.className='btn';b.textContent='Remove';b.style.minHeight='36px';b.onclick=()=>{r.br.splice(i,1);touch(todayKey());brView()};d.append(s,b);log.append(d)});
+ brTick();
+}
+
 /* ---------- saving ---------- */
 let db=null,uid=null;const st8={},busy={};
 function queue(d){saveLocal();clearTimeout(st8[d]);st8[d]=setTimeout(()=>push(d),700)}
@@ -575,13 +712,13 @@ async function push(d){
  busy[d]=1;$('status').textContent='Saving…';
  try{
   if(d==='_settings')await db.doc('data/users/'+uid+'/settings').set({statement,prefs:P,updated:Date.now()});
-  else{const r=rec(d);await db.doc('data/users/'+uid+'/d'+d).set({date:d,morning:r.morning,afternoon:r.afternoon,evening:r.evening,wpm:r.wpm,acc:r.acc,med:r.med,why:r.why||'',updated:r.updated||Date.now()})}
+  else{const r=rec(d);await db.doc('data/users/'+uid+'/d'+d).set({date:d,morning:r.morning,afternoon:r.afternoon,evening:r.evening,wpm:r.wpm,acc:r.acc,med:r.med,br:r.br,why:r.why||'',updated:r.updated||Date.now()})}
   $('status').textContent='Saved';
  }catch(e){$('status').textContent='Saved on this device only'}
  busy[d]=0;
 }
 
-function renderAll(){applyPrefs();tabs();sun();lines();showQ();showT();fillPrefs();tick();route()}
+function renderAll(){applyPrefs();tabs();sun();lines();showQ();showT();fillPrefs();tick();brView();route()}
 renderAll();
 
 const CFG=window.FIREBASE_CONFIG;
@@ -607,12 +744,12 @@ async function sync(){
   const timer=setTimeout(()=>{$('status').textContent='Still loading your saved days…'},10000);
   const snap=await db.collection('data/users/'+uid).get();clearTimeout(timer);
   const remote=new Set();let hadSettings=false;
-  const clone=o=>JSON.parse(JSON.stringify(o||{}));
+  const clone=o=>JSON.parse(JSON.stringify(o??{}));
   snap.docs.forEach(x=>{const v=x.data();
    if(v.date){remote.add(v.date);const loc=days[v.date];
-    const score=r=>r?SESS.reduce((a,s)=>a+filled(r,s.k),0)+((r.med||[]).length)+(r.why?1:0):0;
+    const score=r=>r?SESS.reduce((a,s)=>a+filled(r,s.k),0)+((r.med||[]).length)+((r.br||[]).length)+(r.why?1:0):0;
     const takeRemote=!loc||(v.updated&&loc.updated?v.updated>=loc.updated:score(v)>=score(loc));
-    if(takeRemote)days[v.date]={morning:[...(v.morning||[])],afternoon:[...(v.afternoon||[])],evening:[...(v.evening||[])],wpm:clone(v.wpm),acc:clone(v.acc),med:[...(v.med||[])],why:v.why||'',updated:v.updated};
+    if(takeRemote)days[v.date]={morning:[...(v.morning||[])],afternoon:[...(v.afternoon||[])],evening:[...(v.evening||[])],wpm:clone(v.wpm),acc:clone(v.acc),med:[...(v.med||[])],br:clone(v.br||[]),why:v.why||'',updated:v.updated};
     else queue(v.date);
    }else if('statement' in v||'prefs' in v){hadSettings=true;
     if(v.statement&&!statement)statement=v.statement;
