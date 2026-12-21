@@ -123,6 +123,7 @@ dialog p{color:var(--soft)}
 .views{width:100%}
 .views a.nv{flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.2}
 .views a.set{margin-left:auto}
+.views a{flex:none}.views{scrollbar-width:none;scroll-snap-type:x proximity}.views::-webkit-scrollbar{display:none}.views a{scroll-snap-align:start}
 .prefs .chk+.hint{margin:-8px 0 8px 32px}
 @media(max-width:560px){.views a{padding:8px 9px}}
 #tipbox{position:fixed;z-index:60;max-width:260px;padding:9px 13px;border-radius:12px;background:var(--ink);color:light-dark(#f4f5f7,#121a1e);font:400 13px/1.45 Jost,sans-serif;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 8px 24px rgba(0,0,0,.18)}
@@ -214,6 +215,36 @@ details.more summary{cursor:pointer;font-weight:500;min-height:44px;display:flex
 .ex .dose{display:inline-block;margin-top:6px;padding:2px 12px;border-radius:999px;background:var(--glass2);border:1px solid var(--line);font-size:14px;font-weight:500}
 .ex ol{margin:8px 0 0;padding-left:20px;color:var(--soft)}
 .ex.done{background:var(--done)}
+.homehero{text-align:center;padding:28px 20px}
+.homehero h2{font-size:34px;margin-top:2px}
+.startbtn{display:grid;place-items:center;width:min(220px,58vw);aspect-ratio:1;margin:22px auto 10px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,light-dark(#8fb08a,#a9c9a0),var(--sage) 60%,light-dark(#45633f,#6f9668));color:#fff;font:300 40px Jost,sans-serif;letter-spacing:.02em;box-shadow:0 18px 40px rgba(60,90,60,.35),inset 0 -6px 18px rgba(0,0,0,.15);transition:transform .2s}
+.startbtn:hover{transform:scale(1.03)}.startbtn:active{transform:scale(.97)}
+.startbtn::after{content:"";position:absolute}
+@media(prefers-reduced-motion:no-preference){.startbtn{animation:breathe 5s ease-in-out infinite}}
+@keyframes breathe{0%,100%{box-shadow:0 18px 40px rgba(60,90,60,.3),0 0 0 0 rgba(95,127,92,.25)}50%{box-shadow:0 18px 40px rgba(60,90,60,.35),0 0 0 18px rgba(95,127,92,0)}}
+.active{display:grid;gap:6px;margin-top:10px}
+.active a{display:block;padding:10px 14px;border-radius:14px;background:var(--done);color:var(--ink);text-decoration:none;font-weight:500}
+.chooser{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.chooser button{display:grid;gap:4px;text-align:left;padding:16px;border-radius:20px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:var(--ink);cursor:pointer;font:inherit;min-height:88px}
+.chooser button b{font:400 20px Jost,sans-serif}.chooser button span{font-size:14px;color:var(--soft)}
+.chooser button i{width:22px;height:5px;border-radius:3px;background:var(--c)}
+.todayl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.todayl li a{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;background:var(--glass2);color:var(--ink);text-decoration:none}
+.todayl li.ok a{background:var(--done)}.todayl small{color:var(--soft)}
+:root{--c5:light-dark(#c08a2b,#e2b45e)}
+.marks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
+.marks span{padding:4px 12px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--soft)}
+.marks span.on{background:var(--c5);border-color:var(--c5);color:#fff}
+.codebox{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px}
+.codebox b{font:400 28px Jost,sans-serif;letter-spacing:.18em}
+.friends{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.friends span{display:inline-flex;align-items:center;gap:8px;padding:4px 6px 4px 4px;border-radius:999px;background:var(--glass2);border:1px solid var(--line);font-size:14px}
+.friends button{border:0;background:none;color:var(--soft);cursor:pointer;font-size:16px;min-width:28px;min-height:28px}
+.av{width:30px;height:30px;border-radius:50%;object-fit:cover;background:var(--done);display:inline-grid;place-items:center;font-weight:500;font-size:13px;flex:none}
+.feedl{display:grid;gap:10px}
+.fi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center}
+.fi .av{width:38px;height:38px}
+.fi p{margin:0}.fi small{color:var(--soft)}
 #gate{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:16px;background:var(--veil);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 #gate.on{display:grid}
 #gate .card{max-width:440px;width:100%;text-align:center;padding:32px 24px;background:var(--glass2)}
@@ -244,7 +275,7 @@ details.more summary{cursor:pointer;font-weight:500;min-height:44px;display:flex
   </div>
   <div class="acct" id="acct"><span id="who2"></span><button id="signout">Sign out</button></div>
   <nav class="views" id="views">
-   <a href="#nirvana" class="nv" title="Write your daily manifestations">Nirvana<small>manifest</small></a><a href="#meditate" class="nv" title="Meditation timer and guided sessions">Meditate<small>recharge</small></a><a href="#breathe" class="nv" title="Daily Wim Hof breathing">Breathe<small>Wim Hof</small></a><a href="#physio" class="nv" title="Daily physio exercises for your issue">Physio<small>regen</small></a><a href="#habit" class="nv" title="A calendar of everything you did">Habit<small>progress</small></a><a href="#setup" class="set" title="Choose what to track">Settings</a>
+   <a href="#home" class="nv" title="Start something">Home<small>start</small></a><a href="#nirvana" class="nv" title="Write your daily manifestations">Nirvana<small>manifest</small></a><a href="#meditate" class="nv" title="Meditation timer and guided sessions">Meditate<small>recharge</small></a><a href="#breathe" class="nv" title="Daily Wim Hof breathing">Breathe<small>O2</small></a><a href="#fast" class="nv" title="Intermittent fasting timer">Fast<small>fuel</small></a><a href="#physio" class="nv" title="Daily physio exercises for your issue">Physio<small>regen</small></a><a href="#habit" class="nv" title="A calendar of everything you did">Habit<small>progress</small></a><a href="#feed" class="nv" title="See what your friends are doing">Feed<small>friends</small></a><a href="#setup" class="set" title="Choose what to track">Settings</a>
   </nav>
   <button class="card buddy" id="buddy" aria-haspopup="dialog" data-tip="Your monk eats when you finish habits. Tap to see how it works.">
    <span class="kids" id="kids"></span>
@@ -254,6 +285,18 @@ details.more summary{cursor:pointer;font-weight:500;min-height:44px;display:flex
 </header>
 
 <main class="wrap">
+ <!-- HOME -->
+ <section data-v="home">
+  <div class="card homehero">
+   <p class="hint" id="homeDate"></p>
+   <h2 id="homeGreet">Welcome back</h2>
+   <button class="startbtn" id="startBtn" aria-expanded="false" aria-controls="chooser" data-tip="Choose what you're starting: a meditation, a fast, O2 breathing and more."><span>Start</span></button>
+   <div class="active" id="homeActive"></div>
+  </div>
+  <div class="chooser" id="chooser" hidden></div>
+  <h2 class="s">Today</h2>
+  <div class="card"><ul class="todayl" id="todayList"></ul></div>
+ </section>
  <!-- WRITE -->
  <section data-v="nirvana">
   <div class="streakband" id="sband" data-tip="Days in a row you finished all three daily manifestations: morning, afternoon and evening."><span class="big" id="nStreak">0</span><span>day streak<br><small id="nStreakSub">Finish all three sessions today to start one</small></span></div>
@@ -261,11 +304,6 @@ details.more summary{cursor:pointer;font-weight:500;min-height:44px;display:flex
    <label for="why" data-tip="Write why this manifestation matters to you. It is saved under today's date so you can look back.">Reminders: why is this important? What does it mean to you?</label>
    <textarea id="why" rows="3" placeholder="This matters to me because…"></textarea>
    <span class="hint" id="whyDate"></span>
-  </div>
-  <div class="card affirm" id="affirmCard" data-t="affirm" style="margin-top:12px">
-   <div class="ahead"><h3>Your affirmations</h3><button class="btn" id="moreAff" data-tip="Show a fresh set of affirmations based on your manifestation.">New set</button></div>
-   <p class="hint" id="affHint"></p>
-   <ul id="affList"></ul>
   </div>
   <details class="past" id="pastWrap"><summary>Past reminders</summary><div id="past"></div></details>
   <div id="w369">
@@ -364,6 +402,46 @@ details.more summary{cursor:pointer;font-weight:500;min-height:44px;display:flex
    <div class="log" id="brLog"></div>
   </div>
  </section>
+ <!-- FAST -->
+ <section data-v="fast">
+  <div class="card timer">
+   <span class="lab" id="fState">Not fasting</span>
+   <div class="dial">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="var(--line)" stroke-width="6"/><circle id="fArc" cx="50" cy="50" r="45" fill="none" stroke="var(--c5)" stroke-width="3" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="282.7"/></svg>
+    <div><span id="fClock" class="hold">0:00</span><span id="fSub" class="hint">16-hour goal</span></div>
+   </div>
+   <div class="btns">
+    <button class="btn pri" id="fGo" data-tip="Start your fast now, or end it and log it.">Start fast</button>
+    <label class="num" id="fEditWrap" data-tip="Started earlier? Set the real start time.">Started <input id="fStartAt" type="datetime-local" style="width:auto"></label>
+   </div>
+   <div class="marks" id="fMarks"></div>
+  </div>
+  <h2 class="s">Today</h2>
+  <div class="stats">
+   <div class="card" data-tip="Fasts that reached your goal, in a row."><span class="big" id="fStreak">0</span><p>days in a row at your fasting goal</p></div>
+   <div class="card" data-tip="Your longest logged fast."><span class="big" id="fBest">–</span><p>longest fast</p></div>
+  </div>
+  <div class="card" style="margin-top:12px"><span class="lab">Recent fasts</span><div class="log" id="fLog"></div>
+   <p class="safety">Intermittent fasting isn't right for everyone. Skip it, or talk to a doctor first, if you are pregnant or breastfeeding, have diabetes or take medicines that affect blood sugar, or have a history of eating disorders. Drink water and stop if you feel unwell.</p></div>
+ </section>
+ <!-- FEED -->
+ <section data-v="feed">
+  <div id="socialOff" class="card" hidden><h3>Friends live on the public site</h3><p class="hint">Sign in at digitallifeguards.com/369 to add friends and see their activity.</p><a class="btn ytlink" href="https://digitallifeguards.com/369/" target="_blank" rel="noopener">Open digitallifeguards.com/369</a></div>
+  <div id="socialOn">
+   <div class="card">
+    <h3>Add friends</h3>
+    <p class="hint">Share your code or invite link. When a friend adds it, you'll see each other's activity.</p>
+    <div class="codebox"><span class="lab">Your code</span><b id="myCode">······</b>
+     <button class="btn" id="copyLink" data-tip="Copy an invite link to send to a friend.">Copy invite link</button></div>
+    <form class="btns" id="addForm"><input id="addCode" maxlength="6" placeholder="Friend's code" autocomplete="off" style="flex:1;min-width:140px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--glass2);text-transform:uppercase"><button class="btn pri" type="submit">Add friend</button></form>
+    <p class="hint" id="addMsg"></p>
+    <div class="friends" id="friendList"></div>
+   </div>
+   <h2 class="s">Feed</h2>
+   <div class="card"><div class="feedl" id="feedList"><p class="hint">Loading…</p></div>
+    <p class="hint">Only finished habits are shared, never what you write. Turn sharing off in Settings.</p></div>
+  </div>
+ </section>
  <!-- PHYSIO -->
  <section data-v="physio">
   <div class="card meaning">
@@ -391,6 +469,7 @@ details.more summary{cursor:pointer;font-weight:500;min-height:44px;display:flex
     <span data-t="med"><i style="--c:var(--c2)"></i>Meditate</span>
     <span data-t="breath"><i style="--c:var(--c3)"></i>Breathe</span>
     <span data-t="physio"><i style="--c:var(--c4)"></i>Physio</span>
+    <span data-t="fast"><i style="--c:var(--c5)"></i>Fast</span>
     <span><img src="b1.png" alt="">Every habit done</span>
    </div>
    <div class="cal" id="cal"></div>
@@ -399,7 +478,7 @@ details.more summary{cursor:pointer;font-weight:500;min-height:44px;display:flex
   <div class="stats" style="margin-top:12px">
    <div class="card" data-t="w369" data-tip="Days in a row you finished all three daily manifestations."><span class="big" id="streak">0</span><p>days in a row with all three daily manifestations</p></div>
    <div class="card" data-t="med" data-tip="Days in a row you reached your meditation goal."><span class="big" id="medStreak2">0</span><p>days in a row meditating to your goal</p></div>
-   <div class="card" data-t="breath" data-tip="Days in a row you reached your breathing goal."><span class="big" id="brStreak2">0</span><p>days in a row of Wim Hof breathing</p></div>
+   <div class="card" data-t="breath" data-tip="Days in a row you reached your breathing goal."><span class="big" id="brStreak2">0</span><p>days in a row of O2 breathing</p></div>
    <div class="card" data-t="typing" data-tip="Average typing speed on your manifestation lines over the last 7 days. Pasted lines are not counted."><span class="big" id="wpmAvg">–</span><p>words per minute, last 7 days</p></div>
    <div class="card" data-t="typing" data-tip="How closely your typed lines match your manifestation statement from Settings."><span class="big" id="accAvg">–</span><p>accuracy against your statement</p></div>
   </div>
@@ -420,12 +499,10 @@ details.more summary{cursor:pointer;font-weight:500;min-height:44px;display:flex
     <p class="hint">Measures words per minute on each line and how closely it matches your statement.</p>
     <label class="chk"><input type="checkbox" id="p_med"> Meditation</label>
     <p class="hint">Shows the Meditate tab with its timer, guided playlist and streak.</p>
-    <label class="chk"><input type="checkbox" id="p_breath"> Wim Hof breathing</label>
+    <label class="chk"><input type="checkbox" id="p_breath"> O2 breathing (Wim Hof method)</label>
     <p class="hint">Shows the Breathe tab for tracking your daily breathing sessions.</p>
     <label class="chk"><input type="checkbox" id="p_physio"> Physio exercises</label>
     <p class="hint">Shows the Physio tab with three daily exercises for your issue.</p>
-    <label class="chk"><input type="checkbox" id="p_affirm"> Custom affirmations</label>
-    <p class="hint">Affirmations written around your manifestation, on the Nirvana tab.</p>
     <label class="chk"><input type="checkbox" id="p_insp"> Quotes and tips</label>
     <p class="hint">A daily quote and tip under your manifestations.</p>
    </fieldset>
@@ -446,10 +523,20 @@ details.more summary{cursor:pointer;font-weight:500;min-height:44px;display:flex
     <label class="chk"><input type="checkbox" id="p_remind"> Remind me to meditate every time I open the journal</label>
     <label class="chk"><input type="checkbox" id="p_remindSkip"> Skip the reminder once today's goal is met</label>
    </fieldset>
-   <fieldset><legend>Wim Hof breathing</legend>
+   <fieldset><legend>O2 breathing</legend>
     <div class="num"><label for="p_brPer">Sessions per day</label><input id="p_brPer" type="number" min="1" max="10"></div>
     <div class="num"><label for="p_brRounds">Rounds per session</label><input id="p_brRounds" type="number" min="1" max="10"></div>
     <p class="hint">Most people do 1 session a day of 3 rounds.</p>
+   </fieldset>
+   <fieldset><legend>Intermittent fasting</legend>
+    <label class="chk"><input type="checkbox" id="p_fast"> Track intermittent fasting</label>
+    <p class="hint">Shows the Fast tab and counts a fast that reaches your goal.</p>
+    <div class="num"><label for="p_fastH">Fasting goal (hours)</label><select id="p_fastH" style="padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--glass2);color:var(--ink);font:inherit"><option>12</option><option>13</option><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option></select></div>
+    <p class="hint">16 hours (16:8) is the most common.</p>
+   </fieldset>
+   <fieldset><legend>Friends</legend>
+    <label class="chk"><input type="checkbox" id="p_share"> Share my finished habits with friends</label>
+    <p class="hint">Friends see things like "Meditation goal reached". Your writing is never shared.</p>
    </fieldset>
    <fieldset><legend>Physio</legend>
     <label for="p_issue">What are you working on?</label>
@@ -539,7 +626,7 @@ const TIPS=[
 ];
 const SESS=[{k:'morning',n:'Morning',w:'Within 1 hour of waking',h:[0,12]},{k:'afternoon',n:'Afternoon',w:'Noon to 2 pm',h:[12,18]},{k:'evening',n:'Evening',w:'Before bed',h:[18,24]}];
 const EMBED=true;
-const DEF={w369:true,typing:true,med:true,breath:true,physio:true,affirm:true,issue:'',brPer:1,brRounds:3,insp:true,remind:true,remindSkip:false,snooze:0,c:[3,6,9],medMin:20,medPer:1,cats:{mindfulness:true,manifestation:true,gratitude:true,meditation:true}};
+const DEF={w369:true,typing:true,med:true,breath:true,physio:true,fast:true,fastH:16,fastStart:0,share:true,affirm:false,issue:'',brPer:1,brRounds:3,insp:true,remind:true,remindSkip:false,snooze:0,c:[3,6,9],medMin:20,medPer:1,cats:{mindfulness:true,manifestation:true,gratitude:true,meditation:true}};
 
 let P=JSON.parse(JSON.stringify(DEF)), days={}, statement='';
 const LS='m369', LT='m369timer';
@@ -549,7 +636,7 @@ const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({days,statement,
 
 let now=new Date(), day=todayKey(), sess=SESS.find(s=>now.getHours()>=s.h[0]&&now.getHours()<s.h[1]).k;
 const cnt=s=>P.c[SESS.findIndex(x=>x.k===s)]||1;
-const rec=d=>{const r=days[d]||(days[d]={});for(const s of SESS){r[s.k]=r[s.k]||[]}r.wpm=r.wpm||{};r.acc=r.acc||{};r.med=r.med||[];r.br=r.br||[];r.ph=r.ph||[];return r};
+const rec=d=>{const r=days[d]||(days[d]={});for(const s of SESS){r[s.k]=r[s.k]||[]}r.wpm=r.wpm||{};r.acc=r.acc||{};r.med=r.med||[];r.br=r.br||[];r.ph=r.ph||[];r.fa=r.fa||[];return r};
 const filled=(r,k)=>((r&&r[k])||[]).filter(x=>x&&x.trim()).length;
 const doneCount=r=>r?SESS.filter(s=>filled(r,s.k)>=cnt(s.k)).length:0;
 const medMins=r=>((r&&r.med)||[]).reduce((a,b)=>a+(+b||0),0);
@@ -557,15 +644,19 @@ const medGoal=()=>P.medMin*P.medPer;
 const touch=d=>{rec(d).updated=Date.now();queue(d);clearTimeout(window.__bt);window.__bt=setTimeout(()=>{try{buddy()}catch(e){}},150)};
 
 /* ---------- views ---------- */
-const VIEWS=['nirvana','meditate','breathe','physio','habit','setup'];
+const VIEWS=['home','nirvana','meditate','breathe','fast','physio','habit','feed','setup'];
 function route(){
  let h=location.hash.slice(1);h={write:'nirvana',progress:'habit',preferences:'setup'}[h]||h;
- const v=VIEWS.includes(h)?h:'nirvana';
+ const v=VIEWS.includes(h)?h:'home';
  document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
  document.querySelectorAll('#views a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ {const cur=document.querySelector('#views a[aria-current]'),nav=$('views');if(cur&&nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:cur.offsetLeft-nav.clientWidth/2+cur.offsetWidth/2,behavior:'smooth'})}
  if(v==='habit')progress();
  if(v==='breathe')brView();
  if(v==='physio')phView();
+ if(v==='home')homeView();
+ if(v==='fast')fView();
+ if(v==='feed')feedView();
  if(v==='meditate')medView();
 }
 addEventListener('hashchange',route);
@@ -574,6 +665,7 @@ function applyPrefs(){
  document.querySelector('#views a[href="#meditate"]').hidden=!P.med;
  document.querySelector('#views a[href="#breathe"]').hidden=!P.breath;
  document.querySelector('#views a[href="#physio"]').hidden=!P.physio;
+ document.querySelector('#views a[href="#fast"]').hidden=!P.fast;
  document.querySelectorAll('[data-t]').forEach(e=>e.hidden=!P[e.dataset.t]);
  $('rGo').textContent='Start '+P.medMin+' minutes';
 }
@@ -642,7 +734,7 @@ $('lines').addEventListener('input',e=>{
  const i=+e.target.id.slice(1),r=rec(day);startLine(i);tm[i].t1=performance.now();
  const before=filled(r,sess),bAll=doneCount(r);
  r[sess][i]=e.target.value;
- if(before<cnt(sess)&&filled(r,sess)>=cnt(sess)){const s=SESS.find(x=>x.k===sess);doneCount(r)===3&&bAll<3?celebrate('All three done today','Your daily manifestations are complete. Let it go and trust it is on its way.'):celebrate(s.n+' manifestation done','Beautiful. Come back for the next session.')}e.target.parentNode.classList.toggle('f',!!e.target.value.trim());
+ if(before<cnt(sess)&&filled(r,sess)>=cnt(sess)){const s=SESS.find(x=>x.k===sess);doneCount(r)===3&&bAll<3?celebrate('All three daily manifestations done','Your daily manifestations are complete. Let it go and trust it is on its way.'):celebrate(s.n+' manifestation done','Beautiful. Come back for the next session.')}e.target.parentNode.classList.toggle('f',!!e.target.value.trim());
  meter();tabs();touch(day);
 });
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sess=b.dataset.k;tabs();sun();lines()});
@@ -733,7 +825,7 @@ function suggestions(w7,a7,wPrev){
  return s;
 }
 let calM=new Date();calM.setDate(1);let selDay=todayKey();
-const dayDone=r=>{const g=[];if(P.w369)g.push(doneCount(r)===3);if(P.med)g.push(medMins(r)>=medGoal());if(P.breath)g.push(brCount(r)>=P.brPer);if(P.physio)g.push(phCount(r)>=3);return{all:g.length>0&&g.every(Boolean),any:g.some(Boolean),n:g.filter(Boolean).length}};
+const dayDone=r=>{const g=[];if(P.w369)g.push(doneCount(r)===3);if(P.med)g.push(medMins(r)>=medGoal());if(P.breath)g.push(brCount(r)>=P.brPer);if(P.physio)g.push(phCount(r)>=3);if(P.fast)g.push(fastDone(r));return{all:g.length>0&&g.every(Boolean),any:g.some(Boolean),n:g.filter(Boolean).length}};
 function calendar(){
  const y=calM.getFullYear(),m=calM.getMonth(),first=new Date(y,m,1),dim=new Date(y,m+1,0).getDate(),tk=todayKey();
  $('calTitle').textContent=first.toLocaleDateString(undefined,{month:'long',year:'numeric'});
@@ -748,6 +840,7 @@ function calendar(){
   if(P.w369)bars.push(['--c1',r?SESS.reduce((a,s)=>a+Math.min(filled(r,s.k),cnt(s.k)),0)/P.c.reduce((a,b)=>a+b,0):0]);
   if(P.med)bars.push(['--c2',r?Math.min(1,medMins(r)/medGoal()):0]);
   if(P.breath)bars.push(['--c3',r?Math.min(1,brCount(r)/P.brPer):0]);
+  if(P.fast)bars.push(['--c5',r?Math.min(1,fastBest(r)/P.fastH):0]);
   if(P.physio)bars.push(['--c4',r?(()=>{const ex=exercises();let a=0,t=0;ex.forEach((e,i)=>{a+=Math.min(setsDone(r,i),setsOf(e));t+=setsOf(e)});return t?a/t:0})():0]);
   const img=st.all?`<img src="${d%2?'b1':'b2'}.png" alt="">`:st.any?`<img class="sm" src="${d%2?'b2':'b1'}.png" alt="">`:'';
   h+=`<button class="cd${st.all?' full':''}${k===tk?' today':''}${k===selDay?' sel':''}${fut?' fut':''}" data-k="${k}" ${fut?'disabled':''} aria-label="${first.toLocaleDateString(undefined,{month:'long'})} ${d}${st.all?', every habit done':st.any?', some habits done':''}"><span class="n">${d}</span>${img}<span class="bars">${bars.map(([c,v])=>`<i><b style="--c:var(${c});width:${Math.round(v*100)}%"></b></i>`).join('')}</span></button>`;
@@ -765,8 +858,9 @@ function dayInfo(){
  const add=(c,t)=>{const li=document.createElement('li'),i=document.createElement('i'),s=document.createElement('span');i.style.setProperty('--c','var('+c+')');s.textContent=t;li.append(i,s);ul.append(li)};
  if(P.w369)add('--c1','Daily manifestations: '+SESS.map(s=>s.n+' '+Math.min(filled(r,s.k),cnt(s.k))+'/'+cnt(s.k)).join(', '));
  if(P.med)add('--c2','Meditation: '+medMins(r)+' of '+medGoal()+' minutes');
- if(P.breath){const hs=((r&&r.br)||[]).flatMap(e=>e.h||[]);add('--c3','Wim Hof breathing: '+brCount(r)+' of '+P.brPer+' session'+(P.brPer===1?'':'s')+(hs.length?', longest hold '+fmt(Math.max(...hs)):''))}
+ if(P.breath){const hs=((r&&r.br)||[]).flatMap(e=>e.h||[]);add('--c3','O2 breathing: '+brCount(r)+' of '+P.brPer+' session'+(P.brPer===1?'':'s')+(hs.length?', longest hold '+fmt(Math.max(...hs)):''))}
  if(P.physio){const ex=exercises();add('--c4','Physio: '+phCount(r)+' of 3 exercises ('+ex.map((e,i)=>e.n+' '+Math.min(setsDone(r,i),setsOf(e))+'/'+setsOf(e)).join(', ')+' sets)')}
+ if(P.fast){const b=fastBest(r);add('--c5','Fasting: '+(b?b.toFixed(1)+' hours':'no fast logged')+' (goal '+P.fastH+')')}
  if(P.typing&&r){const w=[];SESS.forEach(s=>(r.wpm?.[s.k]||[]).forEach(x=>x&&w.push(x)));if(w.length)add('--soft','Typing: '+Math.round(avg(w))+' words per minute')}
  box.append(ul);
  if(r&&r.why&&r.why.trim()){const q=document.createElement('q');q.textContent=r.why;box.append(q)}
@@ -789,15 +883,15 @@ function progress(){
 }
 
 /* ---------- preferences ---------- */
-const BOOL=['w369','typing','med','breath','physio','affirm','insp','remind','remindSkip'];
-function fillPrefs(){BOOL.forEach(k=>$('p_'+k).checked=!!P[k]);[0,1,2].forEach(i=>$('p_c'+i).value=P.c[i]);$('p_medMin').value=P.medMin;$('p_medPer').value=P.medPer;$('p_brPer').value=P.brPer;$('p_brRounds').value=P.brRounds;$('p_issue').value=P.issue||'';Object.keys(DEF.cats).forEach(c=>$('p_cat_'+c).checked=!!P.cats[c])}
+const BOOL=['w369','typing','med','breath','physio','fast','share','insp','remind','remindSkip'];
+function fillPrefs(){BOOL.forEach(k=>$('p_'+k).checked=!!P[k]);[0,1,2].forEach(i=>$('p_c'+i).value=P.c[i]);$('p_medMin').value=P.medMin;$('p_medPer').value=P.medPer;$('p_brPer').value=P.brPer;$('p_brRounds').value=P.brRounds;$('p_issue').value=P.issue||'';$('p_fastH').value=String(P.fastH);Object.keys(DEF.cats).forEach(c=>$('p_cat_'+c).checked=!!P.cats[c])}
 $('prefs').addEventListener('submit',e=>e.preventDefault());
 $('prefs').addEventListener('change',e=>{
  BOOL.forEach(k=>P[k]=$('p_'+k).checked);
  const n=(id,lo,hi,d)=>{const v=Math.round(+$(id).value);return v>=lo&&v<=hi?v:d};
- P.c=[0,1,2].map(i=>n('p_c'+i,1,30,P.c[i]));P.medMin=n('p_medMin',1,180,P.medMin);P.medPer=n('p_medPer',1,10,P.medPer);P.brPer=n('p_brPer',1,10,P.brPer);P.brRounds=n('p_brRounds',1,10,P.brRounds);P.issue=$('p_issue').value.trim().slice(0,80);
+ P.c=[0,1,2].map(i=>n('p_c'+i,1,30,P.c[i]));P.medMin=n('p_medMin',1,180,P.medMin);P.medPer=n('p_medPer',1,10,P.medPer);P.brPer=n('p_brPer',1,10,P.brPer);P.brRounds=n('p_brRounds',1,10,P.brRounds);P.issue=$('p_issue').value.trim().slice(0,80);P.fastH=+$('p_fastH').value||16;
  Object.keys(DEF.cats).forEach(c=>P.cats[c]=$('p_cat_'+c).checked);
- applyPrefs();tabs();lines();showQ();showT();tick();brView();phView();affirm();buddy();queue('_settings');
+ applyPrefs();tabs();lines();showQ();showT();tick();brView();phView();fView();homeView();buddy();queue('_settings');
 });
 
 /* ---------- reminder ---------- */
@@ -815,7 +909,7 @@ $('rS1').addEventListener('click',()=>snooze(1));$('rS6').addEventListener('clic
 
 /* ---------- celebration ---------- */
 let partyT=0;
-function celebrate(t,sub){try{buddy();const b=$('buddy');b.classList.remove('jump');void b.offsetWidth;b.classList.add('jump');setTimeout(()=>b.classList.remove('jump'),2400)}catch(e){}$('partyImg').src=Math.random()<.5?'b1.png':'b2.png';$('partyT').textContent=t;$('partyS').textContent=sub||'';const p=$('party');p.classList.remove('on');void p.offsetWidth;p.classList.add('on');clearTimeout(partyT);partyT=setTimeout(()=>p.classList.remove('on'),5000)}
+function celebrate(t,sub){try{share(t)}catch(e){}try{buddy();const b=$('buddy');b.classList.remove('jump');void b.offsetWidth;b.classList.add('jump');setTimeout(()=>b.classList.remove('jump'),2400)}catch(e){}$('partyImg').src=Math.random()<.5?'b1.png':'b2.png';$('partyT').textContent=t;$('partyS').textContent=sub||'';const p=$('party');p.classList.remove('on');void p.offsetWidth;p.classList.add('on');clearTimeout(partyT);partyT=setTimeout(()=>p.classList.remove('on'),5000)}
 $('party').addEventListener('click',()=>$('party').classList.remove('on'));
 
 /* ---------- tooltips ---------- */
@@ -848,7 +942,7 @@ function brTick(){
  const l=$('brHolds');l.innerHTML='';B.holds.forEach((h,i)=>{const d=document.createElement('div');d.textContent='Round '+(i+1)+': held '+fmt(h);l.append(d)});
 }
 setInterval(()=>{if(B.start)brTick()},250);
-function logBr(entry){const r=rec(todayKey()),b=brCount(r);r.br.push(entry);touch(todayKey());brView();if(b<P.brPer&&brCount(r)>=P.brPer)celebrate('Breathing done','You finished your Wim Hof breathing for today.')}
+function logBr(entry){const r=rec(todayKey()),b=brCount(r);r.br.push(entry);touch(todayKey());brView();if(b<P.brPer&&brCount(r)>=P.brPer)celebrate('O2 breathing done','You finished your Wim Hof breathing for today.')}
 $('brHold').addEventListener('click',()=>{if(B.start){B.holds.push(Math.round((Date.now()-B.start)/1000));B.start=0}else B.start=Date.now();saveB();brTick()});
 $('brDone').addEventListener('click',()=>{if(B.start){B.holds.push(Math.round((Date.now()-B.start)/1000));B.start=0}logBr({r:Math.max(B.holds.length,1),h:B.holds.slice()});B={holds:[],start:0};saveB();brTick()});
 $('brReset').addEventListener('click',()=>{B={holds:[],start:0};saveB();brTick()});
@@ -886,7 +980,7 @@ function affirm(){
  if(t){const li=document.createElement('li');li.textContent='I welcome this into my life now: “'+t.replace(/^i am so grateful that\s*/i,'').replace(/[.!]+$/,'')+'.”';ul.append(li)}
  pick.forEach(a=>{const li=document.createElement('li');li.textContent=a;ul.append(li)});
 }
-$('moreAff').addEventListener('click',()=>{affSeed++;affirm()});
+
 
 /* ---------- monk companion ---------- */
 function kidSVG(mood,fed,w){
@@ -914,33 +1008,42 @@ function kidSVG(mood,fed,w){
  ${pot}
  ${joy?'':''}</svg>`;
 }
-const HAB=[['w369','Manifest','nirvana',r=>doneCount(r)===3],['med','Meditate','meditate',r=>medMins(r)>=medGoal()],['breath','Breathe','breathe',r=>brCount(r)>=P.brPer],['physio','Physio','physio',r=>phCount(r)>=3]];
+const HAB=[['w369','Manifest','nirvana',r=>doneCount(r)===3],['med','Meditate','meditate',r=>medMins(r)>=medGoal()],['breath','Breathe','breathe',r=>brCount(r)>=P.brPer],['physio','Physio','physio',r=>phCount(r)>=3],['fast','Fast','fast',r=>fastDone(r)]];
 const habits=()=>HAB.filter(h=>P[h[0]]);
 const feed=r=>{const hs=habits();const d=hs.filter(h=>r&&h[3](r)).length;return{d,n:hs.length,f:hs.length?d/hs.length:0}};
+function growth(){
+ const ks=Object.keys(days).filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)).sort();const tk=todayKey();
+ if(!ks.length)return{g:0,missedY:false};
+ let d=new Date(ks[0]+'T12:00');const lim=new Date();lim.setDate(lim.getDate()-800);if(d<lim)d=lim;
+ let g=0,missedY=false;
+ for(;key(d)<tk;d.setDate(d.getDate()+1)){const ok=feed(days[key(d)]).f>=.5;if(ok)g++;else{g=Math.max(0,g-2)}missedY=!ok}
+ if(feed(days[tk]).f>=.5)g++;
+ return{g,missedY};
+}
 function monkStreak(){let s=0;const t=new Date();for(let i=0;i<800;i++){const d=new Date(t);d.setDate(t.getDate()-i);if(feed(days[key(d)]).f>=.5)s++;else if(i>0)break}return s}
 function kidsHTML(big){
- const st=monkStreak(),f=feed(days[todayKey()]),count=Math.min(9,1+Math.floor(st/30)),prog=count>=9?1:(st%30)/30;
+ const gr=growth(),st=gr.g,f=feed(days[todayKey()]),count=Math.min(9,1+Math.floor(st/30)),prog=count>=9?1:(st%30)/30;
  const base=big?110:66,out=[];
  for(let i=0;i<count;i++){const newest=i===count-1&&count<9,grown=!newest;
   const scale=grown?1:.78+.22*prog;
   const mood=f.f===0?'hungry':grown?(f.f>=.5?'joy':'calm'):f.f>=1?'joy':f.f>=.5?'happy':'calm';
   out.push(`<span class="kid ${mood}">${kidSVG(mood,f.f>0,Math.round(base*scale*(big?1:(count>4?.8:1))))}</span>`)}
- return{html:out.join(''),st,f,count,prog};
+ return{html:out.join(''),st,f,count,prog,missedY:gr.missedY};
 }
 function buddy(){
  const k=kidsHTML(false);$('kids').innerHTML=k.html;
  const {f,st}=k;
  $('bTitle').textContent=f.n===0?'Your monk is resting':f.f===0?'Your monk is hungry':f.f<.5?'Your monk has a little to eat':f.f<1?'Your monk is fed and happy':'Your monk\'s bowl is full';
- $('bSub').textContent=`Day ${st} of your streak · ${f.d} of ${f.n} habit${f.n===1?'':'s'} done today`;
+ $('bSub').textContent=(k.missedY&&f.f<.5?'Missed yesterday, so your monk shrank a little · ':`Growth: ${st} day${st===1?'':'s'} · `)+`${f.d} of ${f.n} habit${f.n===1?'':'s'} done today`;
  const r=days[todayKey()];$('bowl').innerHTML=habits().map(h=>`<i class="${r&&h[3](r)?'on':''}" title="${h[1]}"></i>`).join('');
 }
 function monkDialog(){
  const k=kidsHTML(true);$('kidsBig').innerHTML=k.html;const r=days[todayKey()],body=$('monkBody');body.innerHTML='';
  const p=(t)=>{const x=document.createElement('p');x.textContent=t;body.append(x)};
- p('Your kid monk eats when you finish your habits. Every habit you complete today adds food to the alms bowl, and finishing at least half of them keeps your streak going.');
- p('Each day of the streak your monk grows a little bigger and happier. At one month it is fully grown and jumps for joy, and a second monk joins you. A new monk joins every month, up to nine. Miss a day and the streak starts over, so keep them fed.');
+ p('Your kid monk eats when you finish your habits. Every habit you complete today adds food to the alms bowl, and a day with at least half of them done counts as fed.');
+ p('Each fed day your monk grows a little bigger and happier. After 30 days of growth it is fully grown and jumps for joy, and a second monk joins you. A new monk joins every 30 days of growth, up to nine. Miss a day and your monks shrink a little, losing two days of growth, so you never start from zero.');
  const nextIn=k.count>=9?0:30-(k.st%30);
- p(k.count>=9?'Your monastery is full: nine monks, all fed by your practice.':`Day ${k.st} of your streak. ${nextIn} more day${nextIn===1?'':'s'} until monk number ${k.count+1} joins.`);
+ p(k.count>=9?'Your monastery is full: nine monks, all fed by your practice.':`${k.st} day${k.st===1?'':'s'} of growth. ${nextIn} more fed day${nextIn===1?'':'s'} until monk number ${k.count+1} joins.`);
  const ul=document.createElement('ul');habits().forEach(h=>{const li=document.createElement('li'),s=document.createElement('span'),a=document.createElement('a');const ok=r&&h[3](r);li.className=ok?'ok':'';s.textContent=(ok?'✓ ':'')+h[1];a.href='#'+h[2];a.textContent=ok?'Done':'Go';a.onclick=()=>$('monkDlg').close();li.append(s,a);ul.append(li)});body.append(ul);
 }
 $('buddy').addEventListener('click',()=>{monkDialog();try{$('monkDlg').showModal()}catch(e){}});
@@ -1017,6 +1120,114 @@ function phView(){
 }
 function phStats(){const r=days[todayKey()],ex=exercises();let a=0,t=0;ex.forEach((e,i)=>{a+=Math.min(setsDone(r,i),setsOf(e));t+=setsOf(e)});$('phToday').textContent=phCount(r);$('phOf').textContent='of 3 exercises done · '+a+' of '+t+' sets';}
 
+/* ---------- fasting ---------- */
+const fastBest=r=>Math.max(0,...((r&&r.fa)||[]).map(e=>+e.h||0));
+const fastDone=r=>fastBest(r)>=P.fastH;
+const hm=ms=>{const m=Math.floor(ms/60000);return Math.floor(m/60)+':'+pad(m%60)};
+const toLocalInput=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())};
+function fStreak(){let s=0;const t=new Date();for(let i=0;i<800;i++){const d=new Date(t);d.setDate(t.getDate()-i);if(fastDone(days[key(d)]))s++;else if(i>0)break}return s}
+function fTick(){
+ const on=!!P.fastStart,el=on?Date.now()-P.fastStart:0,goal=P.fastH*36e5;
+ $('fState').textContent=on?(el>=goal?'Goal reached. End when you are ready.':'Fasting'):'Not fasting';
+ $('fClock').textContent=hm(el);$('fSub').textContent=on?('Goal '+P.fastH+' hours · ends '+new Date(P.fastStart+goal).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})):(P.fastH+'-hour goal');
+ $('fArc').style.strokeDashoffset=282.7*(1-Math.min(1,el/goal));
+ $('fGo').textContent=on?'End fast and log':'Start fast';$('fEditWrap').hidden=!on;
+ if(on&&document.activeElement!==$('fStartAt'))$('fStartAt').value=toLocalInput(P.fastStart);
+ $('fMarks').innerHTML=[12,14,16,18,20,24].map(h=>`<span class="${el>=h*36e5?'on':''}">${h} h</span>`).join('');
+}
+setInterval(()=>{if(P.fastStart){fTick();if(location.hash==='#home')homeActive()}},15000);
+function fView(){
+ fTick();$('fStreak').textContent=fStreak();
+ const all=[];Object.keys(days).sort().reverse().forEach(k=>((days[k].fa)||[]).forEach(e=>all.push(e)));
+ const best=all.reduce((a,e)=>Math.max(a,+e.h||0),0);$('fBest').textContent=best?best.toFixed(1)+' h':'–';
+ const log=$('fLog');log.innerHTML='';all.slice(0,7).forEach(e=>{const d=document.createElement('div');d.textContent=new Date(e.e).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+': '+(+e.h).toFixed(1)+' hours'+((+e.h)>=P.fastH?' ✓':'');log.append(d)});
+ if(!all.length){const d=document.createElement('div');d.textContent='No fasts logged yet.';log.append(d)}
+}
+function startFast(at){P.fastStart=at||Date.now();queue('_settings');fView();share('Started a '+P.fastH+'-hour fast')}
+function endFast(){if(!P.fastStart)return;const e=Date.now(),h=Math.round((e-P.fastStart)/36e5*10)/10,k=todayKey(),r=rec(k),was=fastDone(r);r.fa.push({s:P.fastStart,e,h});P.fastStart=0;queue('_settings');touch(k);fView();if(!was&&fastDone(r))celebrate('Fast complete',h.toFixed(1)+' hours. Well done.');}
+$('fGo').addEventListener('click',()=>P.fastStart?endFast():startFast());
+$('fStartAt').addEventListener('change',e=>{const t=new Date(e.target.value).getTime();if(t&&t<Date.now()){P.fastStart=t;queue('_settings');fTick()}});
+
+/* ---------- home ---------- */
+const STARTS=[
+ ['med','Meditate',()=>P.medMin+'-minute timer','--c2',()=>{location.hash='meditate';if(!T.run)startTimer()}],
+ ['fast','Fast',()=>P.fastStart?'End your fast ('+hm(Date.now()-P.fastStart)+')':'Start a '+P.fastH+'-hour fast','--c5',()=>{location.hash='fast';P.fastStart?null:startFast()}],
+ ['breath','O2 breathing',()=>P.brRounds+' rounds with breath-holds','--c3',()=>{location.hash='breathe'}],
+ ['w369','Manifest',()=>'Write your '+SESS.find(x=>x.k===sess).n.toLowerCase()+' lines','--c1',()=>{day=todayKey();location.hash='nirvana';tabs();lines();setTimeout(()=>$('l0')?.focus(),50)}],
+ ['physio','Physio',()=>'Your three exercises','--c4',()=>{location.hash='physio'}]
+];
+function homeActive(){
+ const a=$('homeActive');a.innerHTML='';
+ const add=(t,h)=>{const x=document.createElement('a');x.href=h;x.textContent=t;a.append(x)};
+ if(P.fast&&P.fastStart)add('Fasting for '+hm(Date.now()-P.fastStart)+' of '+P.fastH+' hours','#fast');
+ if(T.run||T.acc)add((T.run?'Meditating: ':'Meditation paused: ')+Math.floor(elapsed()/60000)+' of '+P.medMin+' minutes','#meditate');
+}
+function homeView(){
+ const n=new Date(),h=n.getHours();
+ $('homeDate').textContent=n.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+ $('homeGreet').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(window.__myName?', '+window.__myName:'');
+ homeActive();
+ const r=days[todayKey()],ul=$('todayList');ul.innerHTML='';
+ habits().forEach(hb=>{const li=document.createElement('li'),a=document.createElement('a'),s=document.createElement('span'),sm=document.createElement('small');const ok=r&&hb[3](r);li.className=ok?'ok':'';a.href='#'+hb[2];s.textContent=(ok?'✓ ':'')+hb[1];sm.textContent=ok?'Done':'To do';a.append(s,sm);li.append(a);ul.append(li)});
+}
+function chooser(){
+ const c=$('chooser');c.innerHTML='';
+ STARTS.filter(x=>P[x[0]]).forEach(x=>{const b=document.createElement('button'),i=document.createElement('i'),t=document.createElement('b'),s=document.createElement('span');i.style.setProperty('--c','var('+x[3]+')');t.textContent=x[1];s.textContent=x[2]();b.append(i,t,s);b.onclick=()=>{c.hidden=true;$('startBtn').setAttribute('aria-expanded','false');x[4]()};c.append(b)});
+}
+$('startBtn').addEventListener('click',()=>{const c=$('chooser');chooser();c.hidden=!c.hidden;$('startBtn').setAttribute('aria-expanded',String(!c.hidden));if(!c.hidden)c.scrollIntoView({behavior:'smooth',block:'nearest'})});
+
+/* ---------- friends and feed ---------- */
+let fsdb=null,me=null,myCode='',friends=[];
+const SOC=()=>!!(fsdb&&me);
+const CODECH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+function avatar(photo,name){if(photo&&/^https:\/\//.test(photo)){const i=document.createElement('img');i.className='av';i.src=photo;i.alt='';i.referrerPolicy='no-referrer';return i}const s=document.createElement('span');s.className='av';s.textContent=(name||'?').trim().charAt(0).toUpperCase();return s}
+async function socialInit(u){
+ fsdb=firebase.firestore();me=u;window.__myName=(u.displayName||'').split(' ')[0];
+ try{
+  const pr=fsdb.doc('profiles/'+u.uid),snap=await pr.get();let code=snap.exists?snap.data().code:'';
+  for(let i=0;!code&&i<4;i++){const c=Array.from({length:6},()=>CODECH[Math.floor(Math.random()*CODECH.length)]).join('');try{await fsdb.doc('codes/'+c).set({uid:u.uid});code=c}catch(e){}}
+  await pr.set({name:u.displayName||'Friend',photo:u.photoURL||'',code,updated:Date.now()});
+  myCode=code;$('myCode').textContent=code||'––––––';
+  const add=new URLSearchParams(location.search).get('add');
+  if(add){history.replaceState(null,'',location.pathname+location.hash);await addFriend(add)}
+  await loadFriends();
+ }catch(e){$('addMsg').textContent='Friends could not load right now.'}
+ homeView();
+}
+async function addFriend(code){
+ code=(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');const msg=$('addMsg');
+ if(code.length!==6){msg.textContent='Codes are 6 letters and numbers.';return}
+ if(code===myCode){msg.textContent='That is your own code.';return}
+ try{const c=await fsdb.doc('codes/'+code).get();if(!c.exists){msg.textContent='No one has that code. Check it and try again.';return}
+  const other=c.data().uid,m=[me.uid,other].sort();await fsdb.doc('friends/'+m[0]+'_'+m[1]).set({members:m,at:Date.now()});
+  msg.textContent='Friend added.';$('addCode').value='';await loadFriends();
+ }catch(e){msg.textContent='Could not add that friend right now.'}
+}
+async function loadFriends(){
+ if(!SOC())return;
+ const q=await fsdb.collection('friends').where('members','array-contains',me.uid).get();
+ const list=await Promise.all(q.docs.map(async d=>{const id=d.data().members.find(x=>x!==me.uid);try{const p=await fsdb.doc('profiles/'+id).get();const v=p.exists?p.data():{};return{uid:id,name:v.name||'Friend',photo:v.photo||'',pair:d.id}}catch(e){return{uid:id,name:'Friend',photo:'',pair:d.id}}}));
+ friends=list;renderFriends();loadFeed();
+}
+function renderFriends(){
+ const box=$('friendList');box.innerHTML='';
+ friends.forEach(f=>{const s=document.createElement('span'),n=document.createElement('span'),x=document.createElement('button');n.textContent=f.name;x.textContent='×';x.setAttribute('aria-label','Remove '+f.name);x.dataset.tip='Remove friend';
+  x.onclick=async()=>{try{await fsdb.doc('friends/'+f.pair).delete();loadFriends()}catch(e){}};s.append(avatar(f.photo,f.name),n,x);box.append(s)});
+ if(!friends.length){const p=document.createElement('p');p.className='hint';p.textContent='No friends yet. Send your invite link to get started.';box.append(p)}
+}
+async function loadFeed(){
+ if(!SOC())return;const people=[{uid:me.uid,name:'You',photo:me.photoURL||''},...friends],items=[];
+ await Promise.all(people.map(async p=>{try{const q=await fsdb.collection('feed/'+p.uid+'/events').orderBy('at','desc').limit(20).get();q.docs.forEach(d=>{const v=d.data();items.push({who:p,text:String(v.text||''),at:+v.at||0})})}catch(e){}}));
+ items.sort((a,b)=>b.at-a.at);const box=$('feedList');box.innerHTML='';
+ items.slice(0,60).forEach(it=>{const row=document.createElement('div'),t=document.createElement('div'),p=document.createElement('p'),sm=document.createElement('small');row.className='fi';p.textContent=it.who.name+': '+it.text;sm.textContent=ago(it.at);t.append(p,sm);row.append(avatar(it.who.photo,it.who.name),t);box.append(row)});
+ if(!items.length){const p=document.createElement('p');p.className='hint';p.textContent='Nothing yet. Finish a habit and it shows up here for your friends.';box.append(p)}
+}
+async function share(text){if(!SOC()||!P.share||!text)return;try{await fsdb.collection('feed/'+me.uid+'/events').add({text:String(text).slice(0,120),at:Date.now()});if(location.hash==='#feed')loadFeed()}catch(e){}}
+function feedView(){const on=!!window.FIREBASE_CONFIG;$('socialOff').hidden=on;$('socialOn').hidden=!on;if(SOC())loadFeed()}
+$('addForm').addEventListener('submit',e=>{e.preventDefault();if(SOC())addFriend($('addCode').value)});
+$('copyLink').addEventListener('click',async()=>{if(!myCode)return;const link=location.origin+location.pathname+'?add='+myCode;try{await navigator.clipboard.writeText(link);$('addMsg').textContent='Invite link copied: '+link}catch(e){$('addMsg').textContent='Your invite link: '+link}});
+
 /* ---------- saving ---------- */
 let db=null,uid=null;const st8={},busy={};
 function queue(d){saveLocal();clearTimeout(st8[d]);st8[d]=setTimeout(()=>push(d),700)}
@@ -1026,13 +1237,13 @@ async function push(d){
  busy[d]=1;$('status').textContent='Saving…';
  try{
   if(d==='_settings')await db.doc('data/users/'+uid+'/settings').set({statement,prefs:P,updated:Date.now()});
-  else{const r=rec(d);await db.doc('data/users/'+uid+'/d'+d).set({date:d,morning:r.morning,afternoon:r.afternoon,evening:r.evening,wpm:r.wpm,acc:r.acc,med:r.med,br:r.br,ph:r.ph,why:r.why||'',updated:r.updated||Date.now()})}
+  else{const r=rec(d);await db.doc('data/users/'+uid+'/d'+d).set({date:d,morning:r.morning,afternoon:r.afternoon,evening:r.evening,wpm:r.wpm,acc:r.acc,med:r.med,br:r.br,ph:r.ph,fa:r.fa,why:r.why||'',updated:r.updated||Date.now()})}
   $('status').textContent='Saved';
  }catch(e){$('status').textContent='Saved on this device only'}
  busy[d]=0;
 }
 
-function renderAll(){buddyLater();applyPrefs();tabs();sun();lines();showQ();showT();fillPrefs();tick();brView();phView();affirm();route()}
+function renderAll(){buddyLater();applyPrefs();tabs();sun();lines();showQ();showT();fillPrefs();tick();brView();phView();fView();route()}
 renderAll();
 
 const CFG=window.FIREBASE_CONFIG;
@@ -1048,6 +1259,7 @@ else{
   $('who2').textContent='Signed in as '+(u.displayName||u.email||'you');
   try{const o=localStorage.getItem('m369owner');if(o!==u.uid){days={};statement='';P=merge({});localStorage.setItem('m369owner',u.uid);saveLocal();st.value='';renderAll()}}catch(e){}
   db=firebase.firestore();uid=u.uid;
+  socialInit(u);
   await sync();
   if(first){first=false;maybeRemind()}
  });
@@ -1061,9 +1273,9 @@ async function sync(){
   const clone=o=>JSON.parse(JSON.stringify(o??{}));
   snap.docs.forEach(x=>{const v=x.data();
    if(v.date){remote.add(v.date);const loc=days[v.date];
-    const score=r=>r?SESS.reduce((a,s)=>a+filled(r,s.k),0)+((r.med||[]).length)+((r.br||[]).length)+((r.ph||[]).filter(Boolean).length)+(r.why?1:0):0;
+    const score=r=>r?SESS.reduce((a,s)=>a+filled(r,s.k),0)+((r.med||[]).length)+((r.br||[]).length)+((r.ph||[]).filter(Boolean).length)+((r.fa||[]).length)+(r.why?1:0):0;
     const takeRemote=!loc||(v.updated&&loc.updated?v.updated>=loc.updated:score(v)>=score(loc));
-    if(takeRemote)days[v.date]={morning:[...(v.morning||[])],afternoon:[...(v.afternoon||[])],evening:[...(v.evening||[])],wpm:clone(v.wpm),acc:clone(v.acc),med:[...(v.med||[])],br:clone(v.br||[]),ph:[...(v.ph||[])],why:v.why||'',updated:v.updated};
+    if(takeRemote)days[v.date]={morning:[...(v.morning||[])],afternoon:[...(v.afternoon||[])],evening:[...(v.evening||[])],wpm:clone(v.wpm),acc:clone(v.acc),med:[...(v.med||[])],br:clone(v.br||[]),ph:[...(v.ph||[])],fa:clone(v.fa||[]),why:v.why||'',updated:v.updated};
     else queue(v.date);
    }else if('statement' in v||'prefs' in v){hadSettings=true;
     if(v.statement&&!statement)statement=v.statement;
