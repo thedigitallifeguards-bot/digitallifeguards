@@ -124,7 +124,7 @@ dialog p{color:var(--soft)}
 .views a.nv{flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.2}
 .views a.set{margin-left:auto}
 .prefs .chk+.hint{margin:-8px 0 8px 32px}
-@media(max-width:560px){.views a{padding:8px 11px}}
+@media(max-width:560px){.views a{padding:8px 9px}}
 #tipbox{position:fixed;z-index:60;max-width:260px;padding:9px 13px;border-radius:12px;background:var(--ink);color:light-dark(#f4f5f7,#121a1e);font:400 13px/1.45 Jost,sans-serif;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 #tipbox.on{opacity:1}
 .yt{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:rgba(0,0,0,.25);margin-top:12px}
@@ -175,6 +175,32 @@ dialog p{color:var(--soft)}
 .dayinfo .cheer{display:flex;gap:12px;align-items:center;margin-top:12px;padding:10px 14px;border-radius:16px;background:light-dark(#f6f1e4,#3a3122)}
 .dayinfo .cheer img{height:56px}
 details.more summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center}
+.homage{font-size:14px;margin-top:10px!important;max-width:56ch!important;opacity:.95}
+:root{--c4:light-dark(#8a6bb0,#b9a2d8)}
+.affirm .ahead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.affirm h3{font-size:24px}
+.affirm ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.affirm li{padding:10px 14px;border-radius:14px;background:var(--glass2);border:1px solid var(--line);font:300 19px/1.4 Jost,sans-serif}
+.monastery{text-align:center}
+.mhead{display:flex;justify-content:center;align-items:baseline;gap:12px;flex-wrap:wrap}
+.mstate{font-weight:500;font-size:14px;padding:2px 12px;border-radius:999px;background:var(--done);color:var(--sage)}
+.mstate.low{background:light-dark(rgba(184,70,60,.12),rgba(226,122,110,.16));color:var(--acc)}
+.monks{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;margin:14px 0 6px;min-height:96px}
+.monk{width:72px;text-align:center}
+.monk svg{width:72px;height:88px;display:block}
+.monk.fed svg{animation:bob 3s ease-in-out infinite}
+.monk:nth-child(2n) svg{animation-delay:-1.2s}
+.monk.hungry svg{filter:saturate(.35);opacity:.75}
+.mbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;max-width:320px;margin:6px auto 0}
+.mbar i{display:block;height:100%;width:0;background:var(--sage);transition:width .6s}
+#mMsg{margin:12px 0 0;font-weight:500}
+.phlist{display:grid;gap:12px;margin-top:12px}
+.ex{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.ex input{width:26px;height:26px;margin-top:4px;accent-color:var(--sage)}
+.ex h3{font-size:22px}
+.ex .dose{display:inline-block;margin-top:6px;padding:2px 12px;border-radius:999px;background:var(--glass2);border:1px solid var(--line);font-size:14px;font-weight:500}
+.ex ol{margin:8px 0 0;padding-left:20px;color:var(--soft)}
+.ex.done{background:var(--done)}
 #gate{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:16px;background:var(--veil);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 #gate.on{display:grid}
 #gate .card{max-width:440px;width:100%;text-align:center;padding:32px 24px;background:var(--glass2)}
@@ -195,6 +221,7 @@ details.more summary{cursor:pointer;font-weight:500;min-height:44px;display:flex
    <div>
     <h1>369 journal</h1>
     <p>Every day, type your manifestation 3 times within an hour of waking, 6 times at midday and 9 times before bed. Track your typing, your daily meditations and your breathing, and keep your streak alive.</p>
+    <p class="homage">This app is an homage to Nikola Tesla, one of history's most prolific inventors: alternating current, the induction motor, wireless pioneering and close to 300 patents. A lesser-known part of his story is his fascination with the numbers 3, 6 and 9, which gave the 369 method its name.</p>
    </div>
    <svg id="sky" viewBox="0 0 220 110" aria-hidden="true">
     <path d="M10 104 A100 100 0 0 1 210 104" fill="none" stroke="#5b4475" stroke-width="2" stroke-dasharray="4 6"/>
@@ -204,7 +231,7 @@ details.more summary{cursor:pointer;font-weight:500;min-height:44px;display:flex
   </div>
   <div class="acct" id="acct"><span id="who2"></span><button id="signout">Sign out</button></div>
   <nav class="views" id="views">
-   <a href="#nirvana" class="nv" title="Write your daily manifestations">Nirvana<small>manifest</small></a><a href="#meditate" class="nv" title="Meditation timer and guided sessions">Meditate<small>recharge</small></a><a href="#breathe" class="nv" title="Daily Wim Hof breathing">Breathe<small>Wim Hof</small></a><a href="#habit" class="nv" title="A calendar of everything you did">Habit<small>progress</small></a><a href="#setup" class="set" title="Choose what to track">Settings</a>
+   <a href="#nirvana" class="nv" title="Write your daily manifestations">Nirvana<small>manifest</small></a><a href="#meditate" class="nv" title="Meditation timer and guided sessions">Meditate<small>recharge</small></a><a href="#breathe" class="nv" title="Daily Wim Hof breathing">Breathe<small>Wim Hof</small></a><a href="#physio" class="nv" title="Daily physio exercises for your issue">Physio<small>regen</small></a><a href="#habit" class="nv" title="A calendar of everything you did">Habit<small>progress</small></a><a href="#setup" class="set" title="Choose what to track">Settings</a>
   </nav>
  </div>
 </header>
@@ -217,6 +244,11 @@ details.more summary{cursor:pointer;font-weight:500;min-height:44px;display:flex
    <label for="why" data-tip="Write why this manifestation matters to you. It is saved under today's date so you can look back.">Reminders: why is this important? What does it mean to you?</label>
    <textarea id="why" rows="3" placeholder="This matters to me because…"></textarea>
    <span class="hint" id="whyDate"></span>
+  </div>
+  <div class="card affirm" id="affirmCard" data-t="affirm" style="margin-top:12px">
+   <div class="ahead"><h3>Your affirmations</h3><button class="btn" id="moreAff" data-tip="Show a fresh set of affirmations based on your manifestation.">New set</button></div>
+   <p class="hint" id="affHint"></p>
+   <ul id="affList"></ul>
   </div>
   <details class="past" id="pastWrap"><summary>Past reminders</summary><div id="past"></div></details>
   <div id="w369">
@@ -247,7 +279,14 @@ details.more summary{cursor:pointer;font-weight:500;min-height:44px;display:flex
 
  <!-- MEDITATE -->
  <section data-v="meditate">
-  <div class="card meaning">
+  <div class="card monastery" data-tip="Every day you reach your meditation goal, you feed your monks. Keep a streak to welcome more monks, up to nine.">
+   <div class="mhead"><h2>Your monks</h2><span class="mstate" id="mState">Healthy</span></div>
+   <div class="monks" id="monks"></div>
+   <div class="mbar"><i id="mHealth"></i></div>
+   <p id="mMsg"></p>
+   <p class="hint" id="mNext"></p>
+  </div>
+  <div class="card meaning" style="margin-top:12px">
    <h2>What meditation means</h2>
    <p>Meditation is a workout for the brain. Clear your mind, focus on your breathing and let your brain slow down, so you can focus on what's important: thinking and planning.</p>
    <ul class="steps"><li>Clear your mind</li><li>Focus on breathing</li><li>Slow down</li><li>Think and plan</li></ul>
@@ -315,6 +354,19 @@ details.more summary{cursor:pointer;font-weight:500;min-height:44px;display:flex
    <div class="log" id="brLog"></div>
   </div>
  </section>
+ <!-- PHYSIO -->
+ <section data-v="physio">
+  <div class="card meaning">
+   <h2 id="phTitle">Your physio</h2>
+   <p id="phIntro">Three gentle exercises for what you are working on. Tick each one off as you do it.</p>
+  </div>
+  <div class="phlist" id="phList"></div>
+  <div class="card" style="margin-top:12px">
+   <span class="lab">Today</span>
+   <p style="margin:4px 0 0"><span class="big" id="phToday">0</span> <span id="phOf">of 3 exercises done</span></p>
+   <p class="safety">These are general exercises, not medical advice. Move slowly and stay in a pain-free range. Stop if pain gets sharp or worse, and follow your physiotherapist or doctor's plan if you have one. Change your issue in Settings.</p>
+  </div>
+ </section>
  <!-- PROGRESS -->
  <section data-v="habit">
   <div class="card calcard">
@@ -328,6 +380,7 @@ details.more summary{cursor:pointer;font-weight:500;min-height:44px;display:flex
     <span data-t="w369"><i style="--c:var(--c1)"></i>Manifest</span>
     <span data-t="med"><i style="--c:var(--c2)"></i>Meditate</span>
     <span data-t="breath"><i style="--c:var(--c3)"></i>Breathe</span>
+    <span data-t="physio"><i style="--c:var(--c4)"></i>Physio</span>
     <span><img src="b1.png" alt="">Every habit done</span>
    </div>
    <div class="cal" id="cal"></div>
@@ -359,6 +412,10 @@ details.more summary{cursor:pointer;font-weight:500;min-height:44px;display:flex
     <p class="hint">Shows the Meditate tab with its timer, guided playlist and streak.</p>
     <label class="chk"><input type="checkbox" id="p_breath"> Wim Hof breathing</label>
     <p class="hint">Shows the Breathe tab for tracking your daily breathing sessions.</p>
+    <label class="chk"><input type="checkbox" id="p_physio"> Physio exercises</label>
+    <p class="hint">Shows the Physio tab with three daily exercises for your issue.</p>
+    <label class="chk"><input type="checkbox" id="p_affirm"> Custom affirmations</label>
+    <p class="hint">Affirmations written around your manifestation, on the Nirvana tab.</p>
     <label class="chk"><input type="checkbox" id="p_insp"> Quotes and tips</label>
     <p class="hint">A daily quote and tip under your manifestations.</p>
    </fieldset>
@@ -383,6 +440,12 @@ details.more summary{cursor:pointer;font-weight:500;min-height:44px;display:flex
     <div class="num"><label for="p_brPer">Sessions per day</label><input id="p_brPer" type="number" min="1" max="10"></div>
     <div class="num"><label for="p_brRounds">Rounds per session</label><input id="p_brRounds" type="number" min="1" max="10"></div>
     <p class="hint">Most people do 1 session a day of 3 rounds.</p>
+   </fieldset>
+   <fieldset><legend>Physio</legend>
+    <label for="p_issue">What are you working on?</label>
+    <input id="p_issue" list="issues" placeholder="For example: rotator cuff injury" style="width:100%;margin:6px 0 4px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--glass2)">
+    <datalist id="issues"><option value="Rotator cuff injury"><option value="Lower back pain"><option value="Neck pain"><option value="Knee pain"><option value="Plantar fasciitis"><option value="Tennis elbow"><option value="Ankle sprain"><option value="Hip pain"><option value="Posture and upper back"><option value="Carpal tunnel"></datalist>
+    <p class="hint">Type your issue or pick one. The Physio tab shows three exercises for it.</p>
    </fieldset>
    <fieldset><legend>Quotes and tips about</legend>
     <label class="chk"><input type="checkbox" id="p_cat_mindfulness"> Mindfulness</label>
@@ -459,7 +522,7 @@ const TIPS=[
 ];
 const SESS=[{k:'morning',n:'Morning',w:'Within 1 hour of waking',h:[0,12]},{k:'afternoon',n:'Afternoon',w:'Noon to 2 pm',h:[12,18]},{k:'evening',n:'Evening',w:'Before bed',h:[18,24]}];
 const EMBED=true;
-const DEF={w369:true,typing:true,med:true,breath:true,brPer:1,brRounds:3,insp:true,remind:true,remindSkip:false,snooze:0,c:[3,6,9],medMin:20,medPer:1,cats:{mindfulness:true,manifestation:true,gratitude:true,meditation:true}};
+const DEF={w369:true,typing:true,med:true,breath:true,physio:true,affirm:true,issue:'',brPer:1,brRounds:3,insp:true,remind:true,remindSkip:false,snooze:0,c:[3,6,9],medMin:20,medPer:1,cats:{mindfulness:true,manifestation:true,gratitude:true,meditation:true}};
 
 let P=JSON.parse(JSON.stringify(DEF)), days={}, statement='';
 const LS='m369', LT='m369timer';
@@ -469,7 +532,7 @@ const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({days,statement,
 
 let now=new Date(), day=todayKey(), sess=SESS.find(s=>now.getHours()>=s.h[0]&&now.getHours()<s.h[1]).k;
 const cnt=s=>P.c[SESS.findIndex(x=>x.k===s)]||1;
-const rec=d=>{const r=days[d]||(days[d]={});for(const s of SESS){r[s.k]=r[s.k]||[]}r.wpm=r.wpm||{};r.acc=r.acc||{};r.med=r.med||[];r.br=r.br||[];return r};
+const rec=d=>{const r=days[d]||(days[d]={});for(const s of SESS){r[s.k]=r[s.k]||[]}r.wpm=r.wpm||{};r.acc=r.acc||{};r.med=r.med||[];r.br=r.br||[];r.ph=r.ph||[];return r};
 const filled=(r,k)=>((r&&r[k])||[]).filter(x=>x&&x.trim()).length;
 const doneCount=r=>r?SESS.filter(s=>filled(r,s.k)>=cnt(s.k)).length:0;
 const medMins=r=>((r&&r.med)||[]).reduce((a,b)=>a+(+b||0),0);
@@ -477,7 +540,7 @@ const medGoal=()=>P.medMin*P.medPer;
 const touch=d=>{rec(d).updated=Date.now();queue(d)};
 
 /* ---------- views ---------- */
-const VIEWS=['nirvana','meditate','breathe','habit','setup'];
+const VIEWS=['nirvana','meditate','breathe','physio','habit','setup'];
 function route(){
  let h=location.hash.slice(1);h={write:'nirvana',progress:'habit',preferences:'setup'}[h]||h;
  const v=VIEWS.includes(h)?h:'nirvana';
@@ -485,6 +548,7 @@ function route(){
  document.querySelectorAll('#views a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(v==='habit')progress();
  if(v==='breathe')brView();
+ if(v==='physio')phView();
  if(v==='meditate')medView();
 }
 addEventListener('hashchange',route);
@@ -492,6 +556,7 @@ function applyPrefs(){
  $('w369').hidden=!P.w369;$('insp').style.display=P.insp?'':'none';
  document.querySelector('#views a[href="#meditate"]').hidden=!P.med;
  document.querySelector('#views a[href="#breathe"]').hidden=!P.breath;
+ document.querySelector('#views a[href="#physio"]').hidden=!P.physio;
  document.querySelectorAll('[data-t]').forEach(e=>e.hidden=!P[e.dataset.t]);
  $('rGo').textContent='Start '+P.medMin+' minutes';
 }
@@ -565,7 +630,7 @@ $('lines').addEventListener('input',e=>{
 });
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sess=b.dataset.k;tabs();sun();lines()});
 const st=$('statement');st.value=statement;
-st.addEventListener('input',()=>{statement=st.value;const f=$('l0');if(f)f.placeholder=statement||'Write your manifestation…';queue('_settings')});
+st.addEventListener('input',()=>{statement=st.value;affirm();const f=$('l0');if(f)f.placeholder=statement||'Write your manifestation…';queue('_settings')});
 $('prev').addEventListener('click',()=>{const d=new Date(day+'T12:00');d.setDate(d.getDate()-1);day=key(d);tabs();lines()});
 $('today').addEventListener('click',()=>{day=todayKey();tabs();lines()});
 
@@ -624,6 +689,7 @@ $('tReset').addEventListener('click',()=>{T={acc:0,start:0,run:false};saveT();ti
 $('addMed').addEventListener('click',()=>{const m=Math.round(+$('manual').value);if(m>=1&&m<=240)logMed(m)});
 function medStreak(){let s=0;const t=new Date();for(let i=0;i<400;i++){const d=new Date(t);d.setDate(t.getDate()-i);const ok=medMins(days[key(d)])>=medGoal();if(ok)s++;else if(i>0)break}return s}
 function medView(){
+ monks();
  const r=rec(todayKey());$('medToday').textContent=medMins(r);$('medGoal').textContent='of '+medGoal()+' minutes today';
  $('medStreak').textContent=medStreak();
  const log=$('medLog');log.innerHTML='';
@@ -651,7 +717,7 @@ function suggestions(w7,a7,wPrev){
  return s;
 }
 let calM=new Date();calM.setDate(1);let selDay=todayKey();
-const dayDone=r=>{const g=[];if(P.w369)g.push(doneCount(r)===3);if(P.med)g.push(medMins(r)>=medGoal());if(P.breath)g.push(brCount(r)>=P.brPer);return{all:g.length>0&&g.every(Boolean),any:g.some(Boolean),n:g.filter(Boolean).length}};
+const dayDone=r=>{const g=[];if(P.w369)g.push(doneCount(r)===3);if(P.med)g.push(medMins(r)>=medGoal());if(P.breath)g.push(brCount(r)>=P.brPer);if(P.physio)g.push(phCount(r)>=3);return{all:g.length>0&&g.every(Boolean),any:g.some(Boolean),n:g.filter(Boolean).length}};
 function calendar(){
  const y=calM.getFullYear(),m=calM.getMonth(),first=new Date(y,m,1),dim=new Date(y,m+1,0).getDate(),tk=todayKey();
  $('calTitle').textContent=first.toLocaleDateString(undefined,{month:'long',year:'numeric'});
@@ -666,6 +732,7 @@ function calendar(){
   if(P.w369)bars.push(['--c1',r?SESS.reduce((a,s)=>a+Math.min(filled(r,s.k),cnt(s.k)),0)/P.c.reduce((a,b)=>a+b,0):0]);
   if(P.med)bars.push(['--c2',r?Math.min(1,medMins(r)/medGoal()):0]);
   if(P.breath)bars.push(['--c3',r?Math.min(1,brCount(r)/P.brPer):0]);
+  if(P.physio)bars.push(['--c4',r?Math.min(1,phCount(r)/3):0]);
   const img=st.all?`<img src="${d%2?'b1':'b2'}.png" alt="">`:st.any?`<img class="sm" src="${d%2?'b2':'b1'}.png" alt="">`:'';
   h+=`<button class="cd${st.all?' full':''}${k===tk?' today':''}${k===selDay?' sel':''}${fut?' fut':''}" data-k="${k}" ${fut?'disabled':''} aria-label="${first.toLocaleDateString(undefined,{month:'long'})} ${d}${st.all?', every habit done':st.any?', some habits done':''}"><span class="n">${d}</span>${img}<span class="bars">${bars.map(([c,v])=>`<i><b style="--c:var(${c});width:${Math.round(v*100)}%"></b></i>`).join('')}</span></button>`;
  }
@@ -683,6 +750,7 @@ function dayInfo(){
  if(P.w369)add('--c1','Daily manifestations: '+SESS.map(s=>s.n+' '+Math.min(filled(r,s.k),cnt(s.k))+'/'+cnt(s.k)).join(', '));
  if(P.med)add('--c2','Meditation: '+medMins(r)+' of '+medGoal()+' minutes');
  if(P.breath){const hs=((r&&r.br)||[]).flatMap(e=>e.h||[]);add('--c3','Wim Hof breathing: '+brCount(r)+' of '+P.brPer+' session'+(P.brPer===1?'':'s')+(hs.length?', longest hold '+fmt(Math.max(...hs)):''))}
+ if(P.physio){const ex=exercises();add('--c4','Physio: '+phCount(r)+' of 3 exercises'+(phCount(r)?' ('+ex.filter((e,i)=>((r&&r.ph)||[])[i]).map(e=>e.n).join(', ')+')':''))}
  if(P.typing&&r){const w=[];SESS.forEach(s=>(r.wpm?.[s.k]||[]).forEach(x=>x&&w.push(x)));if(w.length)add('--soft','Typing: '+Math.round(avg(w))+' words per minute')}
  box.append(ul);
  if(r&&r.why&&r.why.trim()){const q=document.createElement('q');q.textContent=r.why;box.append(q)}
@@ -705,15 +773,15 @@ function progress(){
 }
 
 /* ---------- preferences ---------- */
-const BOOL=['w369','typing','med','breath','insp','remind','remindSkip'];
-function fillPrefs(){BOOL.forEach(k=>$('p_'+k).checked=!!P[k]);[0,1,2].forEach(i=>$('p_c'+i).value=P.c[i]);$('p_medMin').value=P.medMin;$('p_medPer').value=P.medPer;$('p_brPer').value=P.brPer;$('p_brRounds').value=P.brRounds;Object.keys(DEF.cats).forEach(c=>$('p_cat_'+c).checked=!!P.cats[c])}
+const BOOL=['w369','typing','med','breath','physio','affirm','insp','remind','remindSkip'];
+function fillPrefs(){BOOL.forEach(k=>$('p_'+k).checked=!!P[k]);[0,1,2].forEach(i=>$('p_c'+i).value=P.c[i]);$('p_medMin').value=P.medMin;$('p_medPer').value=P.medPer;$('p_brPer').value=P.brPer;$('p_brRounds').value=P.brRounds;$('p_issue').value=P.issue||'';Object.keys(DEF.cats).forEach(c=>$('p_cat_'+c).checked=!!P.cats[c])}
 $('prefs').addEventListener('submit',e=>e.preventDefault());
 $('prefs').addEventListener('change',e=>{
  BOOL.forEach(k=>P[k]=$('p_'+k).checked);
  const n=(id,lo,hi,d)=>{const v=Math.round(+$(id).value);return v>=lo&&v<=hi?v:d};
- P.c=[0,1,2].map(i=>n('p_c'+i,1,30,P.c[i]));P.medMin=n('p_medMin',1,180,P.medMin);P.medPer=n('p_medPer',1,10,P.medPer);P.brPer=n('p_brPer',1,10,P.brPer);P.brRounds=n('p_brRounds',1,10,P.brRounds);
+ P.c=[0,1,2].map(i=>n('p_c'+i,1,30,P.c[i]));P.medMin=n('p_medMin',1,180,P.medMin);P.medPer=n('p_medPer',1,10,P.medPer);P.brPer=n('p_brPer',1,10,P.brPer);P.brRounds=n('p_brRounds',1,10,P.brRounds);P.issue=$('p_issue').value.trim().slice(0,80);
  Object.keys(DEF.cats).forEach(c=>P.cats[c]=$('p_cat_'+c).checked);
- applyPrefs();tabs();lines();showQ();showT();tick();brView();queue('_settings');
+ applyPrefs();tabs();lines();showQ();showT();tick();brView();phView();affirm();queue('_settings');
 });
 
 /* ---------- reminder ---------- */
@@ -780,6 +848,113 @@ function brView(){
  brTick();
 }
 
+/* ---------- affirmations ---------- */
+const AFF={
+ wealth:{k:/money|wealth|rich|abundan|income|financ|salary|million|debt|business|prosper|\$/i,a:['Money flows to me easily and often.','I am a magnet for abundance and opportunity.','I am worthy of wealth and I use it wisely.','My income grows as I create value for others.','I am grateful for the abundance already in my life.','Every day brings new ways for prosperity to reach me.']},
+ love:{k:/love|partner|relationship|marri|soulmate|husband|wife|boyfriend|girlfriend|romance/i,a:['I give and receive love freely.','I am worthy of deep, joyful love.','My relationships are kind, honest and nourishing.','Love surrounds me wherever I go.','I attract people who see and cherish the real me.','My heart is open and safe.']},
+ health:{k:/health|heal|body|fit|weight|strong|energy|injur|pain|recover|sleep|shoulder|back|knee/i,a:['My body heals a little more every day.','I treat my body with patience and care.','I am getting stronger in body and mind.','Every breath fills me with healing energy.','I listen to my body and give it what it needs.','I am grateful for everything my body does for me.']},
+ career:{k:/career|job|promot|work|success|client|company|startup|launch|app|lead|team|interview/i,a:['I am confident in my skills and my value.','Opportunities find me because I show up fully.','My work makes a real difference.','I lead with clarity and calm.','Success comes naturally as I take inspired action.','I am proud of the progress I make every day.']},
+ peace:{k:/peace|calm|stress|anxi|happ|joy|mind|clarity|focus|present|balance/i,a:['I am calm, centred and at peace.','I let go of what I cannot control.','Joy is my natural state.','My mind is clear and focused.','I choose peace in every moment.','I am exactly where I need to be.']},
+ family:{k:/family|kid|child|son|daughter|parent|mother|father|mom|dad/i,a:['My family is safe, healthy and loved.','Our home is full of laughter and kindness.','I am a patient and present parent.','I am grateful for every moment with the people I love.','Love and understanding grow in my family every day.']},
+ home:{k:/home|house|apartment|move|travel|trip/i,a:['My dream home is on its way to me.','I am open to the perfect place to live and grow.','Everywhere I go, I feel at home.','I welcome new adventures with excitement.']},
+ any:{k:/./,a:['I am worthy of everything I am asking for.','What I seek is already on its way to me.','I act with faith, not fear.','I am grateful for what I have and open to receive more.','Every day I move closer to the life I imagine.','I trust the timing of my life.','I am aligned, focused and ready.']}
+};
+let affSeed=0;
+function affirm(){
+ const card=$('affirmCard');if(!card)return;card.hidden=!P.affirm;if(!P.affirm)return;
+ const t=statement.trim(),cats=Object.keys(AFF).filter(c=>c!=='any'&&AFF[c].k.test(t));
+ let pool=cats.flatMap(c=>AFF[c].a);if(pool.length<6)pool=pool.concat(AFF.any.a);
+ const seed=dayNum()+affSeed*7,pick=[];for(let i=0;pick.length<Math.min(4,pool.length)&&i<pool.length*3;i++){const x=pool[(seed*5+i*3)%pool.length];if(!pick.includes(x))pick.push(x)}
+ $('affHint').textContent=t?(cats.length?'Written around your manifestation: '+cats.map(c=>({wealth:'abundance',love:'love',health:'health and healing',career:'work and success',peace:'peace of mind',family:'family',home:'home and travel'})[c]).join(', ')+'.':'Written to support your manifestation.'):'Add your manifestation statement in Settings to make these personal.';
+ const ul=$('affList');ul.innerHTML='';
+ if(t){const li=document.createElement('li');li.textContent='I welcome this into my life now: “'+t.replace(/^i am so grateful that\s*/i,'').replace(/[.!]+$/,'')+'.”';ul.append(li)}
+ pick.forEach(a=>{const li=document.createElement('li');li.textContent=a;ul.append(li)});
+}
+$('moreAff').addEventListener('click',()=>{affSeed++;affirm()});
+
+/* ---------- monks ---------- */
+function monkSVG(fed,hungry){
+ const robe=hungry?'#b99a7a':'#e08a2e',robe2=hungry?'#a3866a':'#c96f1e';
+ return `<svg viewBox="0 0 72 88" aria-hidden="true"><ellipse cx="36" cy="84" rx="24" ry="3" fill="rgba(0,0,0,.12)"/><path d="M14 82c0-22 9-38 22-38s22 16 22 38z" fill="${robe}"/><path d="M36 44c-6 8-8 22-6 38h-8c0-16 5-30 14-38z" fill="${robe2}"/><circle cx="36" cy="30" r="13" fill="#f0c49a"/><path d="M30 30q2 2 4 0M38 30q2 2 4 0" stroke="#5a3b2e" stroke-width="1.6" fill="none" stroke-linecap="round"/>${hungry?'<path d="M32 37h8" stroke="#8a5a48" stroke-width="1.6" stroke-linecap="round"/>':'<path d="M31 36q5 4 10 0" stroke="#8a5a48" stroke-width="1.6" fill="none" stroke-linecap="round"/>'}<path d="M22 66q14 10 28 0v4q-14 8-28 0z" fill="#6b4a32"/>${fed?'<ellipse cx="36" cy="65" rx="13" ry="5" fill="#fff8ec"/><circle cx="31" cy="63" r="1.4" fill="#e9dcc4"/><circle cx="40" cy="62.5" r="1.4" fill="#e9dcc4"/>':''}<ellipse cx="36" cy="66" rx="14" ry="3" fill="none" stroke="#4e3524" stroke-width="1.4"/></svg>`;
+}
+function monks(){
+ const t=new Date(),tk=todayKey(),streak=medStreak(),fedToday=medMins(days[tk])>=medGoal();
+ let met=0,n=0;for(let i=fedToday?0:1;i<(fedToday?7:8);i++){const d=new Date(t);d.setDate(t.getDate()-i);n++;if(medMins(days[key(d)])>=medGoal())met++}
+ const health=met/n,count=Math.min(9,1+Math.floor(streak/3)),hungry=!fedToday&&health<.5;
+ const label=health>=.85?'Thriving':health>=.5?'Healthy':health>=.2?'Hungry':'Weak';
+ $('mState').textContent=label;$('mState').classList.toggle('low',health<.5);
+ $('mHealth').style.width=Math.round(health*100)+'%';
+ $('monks').innerHTML=Array.from({length:count},()=>`<div class="monk${fedToday?' fed':''}${hungry?' hungry':''}">${monkSVG(fedToday,hungry)}</div>`).join('');
+ $('mMsg').textContent=fedToday?`You fed ${count} monk${count===1?'':'s'} today. Their bowls are full.`:`Your monk${count===1?' is':'s are'} waiting. Meditate ${P.medMin} minutes to fill ${count===1?'its bowl':'their bowls'}.`;
+ const next=3-(streak%3);$('mNext').textContent=count>=9?'Your monastery is full: nine monks, fed by your practice.':`Keep your streak for ${next} more day${next===1?'':'s'} to welcome monk number ${count+1}. Health reflects your last 7 days.`;
+}
+
+/* ---------- physio ---------- */
+const EX={
+ shoulder:{k:/rotator|shoulder|cuff|impinge|frozen/i,t:'rotator cuff and shoulder',x:[
+  {n:'Pendulum swings',d:'30 seconds each direction, 2 rounds',s:['Lean forward with your good hand on a table.','Let the sore arm hang straight down, relaxed.','Shift your body gently so the arm swings in small circles, then reverse.']},
+  {n:'Band external rotation',d:'2 to 3 sets of 12',s:['Hold a light resistance band with your elbow bent to 90° and tucked at your side (a rolled towel under the elbow helps).','Slowly rotate your forearm outward, keeping the elbow in place.','Return slowly over 3 seconds.']},
+  {n:'Shoulder blade squeeze',d:'2 sets of 10, hold 5 seconds',s:['Sit or stand tall with arms relaxed.','Draw your shoulder blades down and back, as if putting them in your back pockets.','Hold, then release slowly. Keep your neck relaxed.']}]},
+ back:{k:/lower back|back pain|lumbar|sciatica|disc|spine/i,t:'lower back',x:[
+  {n:'Cat-cow',d:'10 slow reps',s:['Start on hands and knees.','Breathe in as you let your belly drop and lift your chest.','Breathe out as you round your back and tuck your chin.']},
+  {n:'Bird dog',d:'2 sets of 8 each side',s:['On hands and knees, keep your back flat.','Reach one arm forward and the opposite leg back.','Hold 3 seconds without twisting, then switch.']},
+  {n:'Glute bridge',d:'2 sets of 12',s:['Lie on your back, knees bent, feet flat.','Squeeze your glutes and lift your hips until body forms a straight line.','Lower slowly.']}]},
+ neck:{k:/neck|cervical|whiplash/i,t:'neck',x:[
+  {n:'Chin tucks',d:'2 sets of 10, hold 3 seconds',s:['Sit tall and look straight ahead.','Gently draw your chin straight back, making a double chin.','Hold, then relax.']},
+  {n:'Upper trap stretch',d:'30 seconds each side',s:['Sit tall and hold the seat with one hand.','Tilt your ear toward the opposite shoulder.','Breathe and feel a gentle stretch along the side of your neck.']},
+  {n:'Shoulder blade squeeze',d:'2 sets of 10, hold 5 seconds',s:['Sit tall with arms relaxed.','Draw your shoulder blades down and back.','Hold, then release slowly.']}]},
+ knee:{k:/knee|acl|mcl|menisc|patell/i,t:'knee',x:[
+  {n:'Straight leg raise',d:'2 sets of 10',s:['Lie on your back, one knee bent, the other leg straight.','Tighten the thigh of the straight leg and lift it to the height of the bent knee.','Lower slowly.']},
+  {n:'Shallow wall sit',d:'3 holds of 20 seconds',s:['Lean your back against a wall, feet a step forward.','Slide down only a little, knees over ankles.','Hold, keeping it pain-free.']},
+  {n:'Low step-ups',d:'2 sets of 10 each leg',s:['Use a low, stable step.','Step up with the sore leg, pushing through the heel.','Step down slowly with control.']}]},
+ foot:{k:/plantar|heel|foot|arch|achilles/i,t:'foot and heel',x:[
+  {n:'Wall calf stretch',d:'3 holds of 30 seconds each leg',s:['Hands on a wall, one foot back with the heel down.','Lean forward until you feel the calf stretch.','Keep the back knee straight, then repeat with it slightly bent.']},
+  {n:'Towel scrunches',d:'2 sets of 15',s:['Sit with a towel flat under your foot.','Scrunch the towel toward you using your toes.','Spread the towel out and repeat.']},
+  {n:'Foot roll',d:'1 to 2 minutes',s:['Sit and place a ball or frozen water bottle under your arch.','Roll it slowly from heel to toes.','Press as firmly as feels comfortable.']}]},
+ elbow:{k:/elbow|tennis|golfer|epicond/i,t:'elbow',x:[
+  {n:'Slow wrist lowering',d:'3 sets of 15',s:['Rest your forearm on a table, palm down, holding a light weight.','Use your other hand to help lift the wrist up.','Lower it slowly on its own over 3 seconds.']},
+  {n:'Wrist extensor stretch',d:'3 holds of 30 seconds',s:['Hold your arm straight out, palm down.','Gently bend the wrist down with your other hand.','Feel a stretch along the top of the forearm.']},
+  {n:'Soft grip squeeze',d:'2 sets of 10',s:['Hold a soft ball or rolled towel.','Squeeze gently for 3 seconds.','Release slowly.']}]},
+ ankle:{k:/ankle|sprain/i,t:'ankle',x:[
+  {n:'Ankle alphabet',d:'1 round each foot',s:['Sit with your foot off the floor.','Trace the alphabet in the air with your big toe.','Move from the ankle, not the knee.']},
+  {n:'Single-leg balance',d:'3 holds of 30 seconds',s:['Stand near a counter for support.','Lift one foot and balance on the other.','Make it harder by closing your eyes when it feels easy.']},
+  {n:'Heel raises',d:'2 sets of 15',s:['Stand holding a counter.','Rise up onto your toes.','Lower slowly over 3 seconds.']}]},
+ hip:{k:/hip|glute|piriformis|it band/i,t:'hip',x:[
+  {n:'Clamshells',d:'2 sets of 15 each side',s:['Lie on your side, knees bent, heels together.','Lift the top knee while keeping your feet together.','Lower slowly without rolling back.']},
+  {n:'Glute bridge',d:'2 sets of 12',s:['Lie on your back, knees bent.','Squeeze your glutes and lift your hips.','Lower slowly.']},
+  {n:'Kneeling hip flexor stretch',d:'30 seconds each side',s:['Kneel on one knee with the other foot in front.','Tuck your pelvis and shift gently forward.','Feel the stretch at the front of the hip.']}]},
+ posture:{k:/posture|upper back|thoracic|hunch|desk/i,t:'posture and upper back',x:[
+  {n:'Wall angels',d:'2 sets of 10',s:['Stand with your back, head and arms against a wall, elbows bent.','Slide your arms up and down slowly.','Keep your lower back and arms in contact as much as you can.']},
+  {n:'Chair back extension',d:'10 slow reps',s:['Sit with your upper back against the top of a chair back.','Hands behind your head, gently arch back over the chair.','Return slowly.']},
+  {n:'Doorway chest stretch',d:'3 holds of 30 seconds',s:['Place your forearms on a door frame at shoulder height.','Step one foot through gently.','Feel the stretch across your chest.']}]},
+ wrist:{k:/wrist|carpal|hand/i,t:'wrist and hand',x:[
+  {n:'Tendon glides',d:'5 rounds',s:['Start with fingers straight.','Move through a hook fist, full fist and straight fist.','Go slowly and stay pain-free.']},
+  {n:'Wrist flexor stretch',d:'3 holds of 30 seconds',s:['Hold your arm out, palm up.','Gently pull the fingers back with your other hand.','Feel the stretch along the inner forearm.']},
+  {n:'Nerve glide',d:'10 slow reps',s:['Hold your arm out to the side, palm up.','Gently bend the wrist back and tilt your head away.','Return to neutral. Keep it gentle.']}]},
+ general:{k:/./,t:'general mobility',x:[
+  {n:'Cat-cow',d:'10 slow reps',s:['Start on hands and knees.','Arch and lift your chest as you breathe in.','Round your back as you breathe out.']},
+  {n:'Glute bridge',d:'2 sets of 12',s:['Lie on your back, knees bent.','Lift your hips by squeezing your glutes.','Lower slowly.']},
+  {n:'Shoulder rolls',d:'10 each direction',s:['Sit or stand tall.','Roll your shoulders up, back and down in slow circles.','Reverse direction.']}]}
+};
+const exGroup=()=>{const t=(P.issue||'').trim();if(!t)return EX.general;return Object.values(EX).find(g=>g!==EX.general&&g.k.test(t))||EX.general};
+const exercises=()=>exGroup().x;
+const phCount=r=>((r&&r.ph)||[]).filter(Boolean).length;
+function phView(){
+ const g=exGroup(),r=rec(todayKey()),t=(P.issue||'').trim();
+ $('phTitle').textContent=t?'For your '+t.toLowerCase():'Your physio';
+ $('phIntro').textContent=t?(g===EX.general?'We don\'t have a set for that issue yet, so here are three gentle general mobility exercises. Tick each one off as you do it.':'Three exercises for your '+g.t+'. Tick each one off as you do it.'):'Tell us what you are working on in Settings to get exercises for it. Until then, here are three gentle general ones.';
+ const box=$('phList');box.innerHTML='';
+ g.x.forEach((e,i)=>{const c=document.createElement('label');c.className='card ex'+(r.ph[i]?' done':'');
+  const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!r.ph[i];cb.setAttribute('aria-label','Done: '+e.n);
+  const d=document.createElement('div'),h=document.createElement('h3'),dose=document.createElement('span'),ol=document.createElement('ol');
+  h.textContent=(i+1)+'. '+e.n;dose.className='dose';dose.textContent=e.d;e.s.forEach(x=>{const li=document.createElement('li');li.textContent=x;ol.append(li)});
+  d.append(h,dose,ol);c.append(cb,d);box.append(c);
+  cb.addEventListener('change',()=>{const before=phCount(r);r.ph[i]=cb.checked;c.classList.toggle('done',cb.checked);touch(todayKey());phStats();if(before<3&&phCount(r)>=3)celebrate('Physio done','Three exercises done. Your body thanks you.')});
+ });
+ phStats();
+}
+function phStats(){$('phToday').textContent=phCount(days[todayKey()]);}
+
 /* ---------- saving ---------- */
 let db=null,uid=null;const st8={},busy={};
 function queue(d){saveLocal();clearTimeout(st8[d]);st8[d]=setTimeout(()=>push(d),700)}
@@ -789,13 +964,13 @@ async function push(d){
  busy[d]=1;$('status').textContent='Saving…';
  try{
   if(d==='_settings')await db.doc('data/users/'+uid+'/settings').set({statement,prefs:P,updated:Date.now()});
-  else{const r=rec(d);await db.doc('data/users/'+uid+'/d'+d).set({date:d,morning:r.morning,afternoon:r.afternoon,evening:r.evening,wpm:r.wpm,acc:r.acc,med:r.med,br:r.br,why:r.why||'',updated:r.updated||Date.now()})}
+  else{const r=rec(d);await db.doc('data/users/'+uid+'/d'+d).set({date:d,morning:r.morning,afternoon:r.afternoon,evening:r.evening,wpm:r.wpm,acc:r.acc,med:r.med,br:r.br,ph:r.ph,why:r.why||'',updated:r.updated||Date.now()})}
   $('status').textContent='Saved';
  }catch(e){$('status').textContent='Saved on this device only'}
  busy[d]=0;
 }
 
-function renderAll(){applyPrefs();tabs();sun();lines();showQ();showT();fillPrefs();tick();brView();route()}
+function renderAll(){applyPrefs();tabs();sun();lines();showQ();showT();fillPrefs();tick();brView();phView();affirm();route()}
 renderAll();
 
 const CFG=window.FIREBASE_CONFIG;
@@ -824,9 +999,9 @@ async function sync(){
   const clone=o=>JSON.parse(JSON.stringify(o??{}));
   snap.docs.forEach(x=>{const v=x.data();
    if(v.date){remote.add(v.date);const loc=days[v.date];
-    const score=r=>r?SESS.reduce((a,s)=>a+filled(r,s.k),0)+((r.med||[]).length)+((r.br||[]).length)+(r.why?1:0):0;
+    const score=r=>r?SESS.reduce((a,s)=>a+filled(r,s.k),0)+((r.med||[]).length)+((r.br||[]).length)+((r.ph||[]).filter(Boolean).length)+(r.why?1:0):0;
     const takeRemote=!loc||(v.updated&&loc.updated?v.updated>=loc.updated:score(v)>=score(loc));
-    if(takeRemote)days[v.date]={morning:[...(v.morning||[])],afternoon:[...(v.afternoon||[])],evening:[...(v.evening||[])],wpm:clone(v.wpm),acc:clone(v.acc),med:[...(v.med||[])],br:clone(v.br||[]),why:v.why||'',updated:v.updated};
+    if(takeRemote)days[v.date]={morning:[...(v.morning||[])],afternoon:[...(v.afternoon||[])],evening:[...(v.evening||[])],wpm:clone(v.wpm),acc:clone(v.acc),med:[...(v.med||[])],br:clone(v.br||[]),ph:[...(v.ph||[])],why:v.why||'',updated:v.updated};
     else queue(v.date);
    }else if('statement' in v||'prefs' in v){hadSettings=true;
     if(v.statement&&!statement)statement=v.statement;
