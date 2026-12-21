@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>369 manifestation journal</title>
+<meta name="description" content="A free daily journal for the 369 manifestation method, with typing practice, a 20-minute meditation timer and streaks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--ink:light-dark(#1f2d35,#eef2f3);--soft:light-dark(#56656d,#a9b6bb);
+--glass:light-dark(rgba(250,250,252,.66),rgba(16,22,26,.6));--glass2:light-dark(rgba(250,250,252,.82),rgba(16,22,26,.78));
+--line:light-dark(rgba(31,45,53,.12),rgba(255,255,255,.13));--acc:light-dark(#b8463c,#e27a6e);--sage:light-dark(#5f7f5c,#9fbf96);
+--done:light-dark(rgba(95,127,92,.13),rgba(159,191,150,.14));--veil:light-dark(rgba(236,236,242,.12),rgba(8,12,15,.4));--veil2:light-dark(rgba(236,236,242,.86),rgba(8,12,15,.86))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:#c9ccd2}
+body{margin:0;color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip;min-height:100vh;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:#c9ccd2 url(bg.jpg) 58% 60%/cover no-repeat}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,var(--veil) 0,var(--veil) 30vh,var(--veil2) 75vh)}
+h1,h2,h3{font-family:Jost,system-ui,sans-serif;font-weight:300;line-height:1.1;margin:0;letter-spacing:-.01em}
+header{padding:40px 16px 8px}
+.wrap{max-width:820px;margin:0 auto}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;min-height:22vh}
+h1{font-size:clamp(36px,7vw,52px);font-weight:300}
+header p{margin:8px 0 0;color:var(--soft);max-width:42ch}
+#sky{display:none}
+#sky path{stroke:var(--ink);opacity:.35}#sky line{stroke:var(--ink);opacity:.25;stroke-width:1}#sky circle{fill:var(--acc)}
+@media(max-width:560px){#sky{width:96px;height:48px}}
+.views{display:flex;gap:4px;margin-top:22px;padding:5px;border-radius:999px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow-x:auto;width:fit-content;max-width:100%;border:1px solid var(--line)}
+.views a{color:var(--soft);text-decoration:none;font-weight:500;padding:8px 18px;border-radius:999px;min-height:44px;display:flex;align-items:center;white-space:nowrap;transition:background .3s,color .3s}
+.views a small{display:block;font-weight:400;font-size:12px;opacity:.75;margin-top:-3px}
+.views a.nv{flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.2}
+.views a[aria-current=page]{background:var(--ink);color:light-dark(#f4f5f7,#121a1e)}
+main{padding:16px 16px 64px}
+section[data-v]{display:none}section[data-v].on{display:block;animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--glass);backdrop-filter:blur(18px) saturate(1.1);-webkit-backdrop-filter:blur(18px) saturate(1.1);border:1px solid var(--line);border-radius:22px;padding:20px}
+label,.lab{font-weight:500;font-size:14px;color:var(--soft)}
+textarea,input{font:16px/1.5 Jost,sans-serif;color:var(--ink)}
+#why{width:100%;background:transparent;border:0;outline:none;font:300 22px/1.4 Jost,sans-serif;resize:vertical;margin-top:6px;min-height:84px}
+#why::placeholder,#lines input::placeholder{color:var(--soft);opacity:.7}
+#statement{width:100%;margin:6px 0 8px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--glass2);font:300 20px/1.4 Jost,sans-serif}
+.streakband{display:flex;gap:16px;align-items:center;margin-bottom:12px;padding:16px 20px;border-radius:22px;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);line-height:1.35}
+.streakband>span:last-child{font-weight:500}
+.streakband small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.big{font:300 52px/1 Jost,sans-serif;color:var(--acc)}
+.past{margin-top:10px;padding:0 6px}.past summary{cursor:pointer;font-weight:500;color:var(--soft);min-height:44px;display:flex;align-items:center}
+.past div div{padding:10px 0;border-top:1px solid var(--line)}.past b{display:block;font-size:13px;font-weight:500;color:var(--soft)}
+.sess{display:flex;gap:8px;margin:24px 0 0}
+.sess button{flex:1;font:500 15px Jost,sans-serif;padding:12px 8px;border:1px solid var(--line);border-radius:18px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);cursor:pointer;min-height:44px;transition:background .3s}
+.sess button b{display:block;font:300 30px Jost,sans-serif;line-height:1}
+.sess button[aria-selected=true]{background:var(--ink);color:light-dark(#f4f5f7,#121a1e);border-color:transparent}
+.sess button.ok::after{content:" ✓";color:var(--sage)}
+.bar{display:flex;align-items:end;gap:12px;margin:24px 4px 12px;flex-wrap:wrap}
+.bar h2{font-size:32px}
+.when{margin:4px 0 0;color:var(--acc);font-weight:500;font-size:14px}
+.meter{flex-basis:100%;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--sage);transition:width .5s}
+.count{font-weight:500;color:var(--soft)}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#lines li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;padding:4px 14px 4px 6px;transition:background .4s}
+#lines li>span{font:300 20px Jost,sans-serif;text-align:center;color:var(--soft)}
+#lines li.f{background:var(--done)}
+#lines li.f>span{color:var(--sage);font-weight:500}
+#lines li input{width:100%;background:transparent;border:0;outline:none;padding:10px 4px;min-height:46px;font-size:17px}
+#lines li small{font-weight:500;color:var(--soft);font-size:13px;white-space:nowrap}
+#lines li:focus-within,.card:focus-within{border-color:var(--acc)}
+.btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.btn{font:500 15px Jost,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--glass2);color:var(--ink);cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--glass)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:light-dark(#f4f5f7,#121a1e)}
+.btn:focus-visible,.sess button:focus-visible,.views a:focus-visible,.d:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.celebrate{display:none;margin-top:14px;padding:16px 20px;border-radius:18px;background:var(--done);border:1px solid var(--line);color:var(--ink);font-weight:500}
+.celebrate.on{display:block}
+.tesla{margin-top:28px}
+.tesla h3{font-size:24px}.tesla p{margin:10px 0 0;color:var(--soft)}
+.insp{margin-top:12px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+blockquote{margin:8px 0 0;font:300 23px/1.35 Jost,sans-serif}
+cite{display:block;margin-top:10px;font-style:normal;color:var(--soft);font-size:14px}
+.tip{margin:8px 0 0;font-size:17px}
+h2.s{font-size:28px;margin:32px 4px 12px}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.stats p{margin:6px 0 0;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;margin-top:12px}
+.d{aspect-ratio:1;border-radius:50%;background:var(--line);display:grid;place-items:center;font:500 13px Jost,sans-serif;color:var(--soft);cursor:pointer;border:0}
+.d.p1{background:light-dark(rgba(95,127,92,.25),rgba(159,191,150,.25))}.d.p2{background:light-dark(rgba(95,127,92,.5),rgba(159,191,150,.5));color:var(--ink)}.d.p3{background:var(--sage);color:light-dark(#fff,#121a1e)}
+.d.t{box-shadow:0 0 0 2px var(--acc)}
+.rows{display:grid;gap:8px;margin-top:10px}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.row i{display:block;height:8px;border-radius:4px;background:var(--sage)}
+.row b{text-align:end;font-weight:500}
+ul.sug{margin:6px 0 0;padding-left:20px;display:grid;gap:10px}
+.meaning{text-align:center;padding:24px 20px}
+.meaning h2{font-size:30px}
+.meaning p{margin:10px auto 0;max-width:46ch;color:var(--soft);font-size:17px}
+.steps{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px;padding:0;list-style:none}
+.steps li{padding:8px 16px;border-radius:999px;background:var(--glass2);border:1px solid var(--line);font-weight:500;font-size:15px}
+.timer{display:grid;place-items:center;text-align:center;padding:28px 16px;margin-top:12px}
+.dial{width:min(280px,70vw);aspect-ratio:1;position:relative}
+.dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dial svg circle:first-child{stroke:var(--line)}
+#arc{stroke:var(--sage);stroke-width:3;transition:stroke-dashoffset .5s linear}
+.dial div{position:absolute;inset:0;display:grid;place-content:center}
+#clock{font:200 64px/1 Jost,sans-serif;letter-spacing:.02em}
+#clockSub{color:var(--soft);margin-top:8px}
+.log{margin-top:10px;display:grid;gap:6px}
+.log div{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:14px;background:var(--done)}
+.prefs{display:grid;gap:14px}
+.prefs fieldset{border:1px solid var(--line);border-radius:22px;padding:14px 20px 18px;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);margin:0}
+.prefs legend{font:400 20px Jost,sans-serif;padding:0 6px}
+.chk{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:400;color:var(--ink);font-size:16px}
+.chk input{width:20px;height:20px;accent-color:var(--sage)}
+.num{display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:44px;color:var(--ink);font-size:16px}
+.num input{width:5em;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--glass2)}
+.hint{font-size:13px;color:var(--soft);margin:6px 0 0}
+#status{font-size:13px;color:var(--soft)}
+dialog{border:1px solid var(--line);border-radius:26px;padding:28px;max-width:440px;width:calc(100% - 32px);background:var(--glass2);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(20,28,34,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+dialog h2{font-size:34px}
+dialog p{color:var(--soft)}
+#gate{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:16px;background:var(--veil);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#gate.on{display:grid}
+#gate .card{max-width:440px;width:100%;text-align:center;padding:32px 24px;background:var(--glass2)}
+#gate h2{font-size:40px}#gate p{color:var(--soft);margin:12px 0 22px}
+.gbtn{display:inline-flex;align-items:center;gap:10px;font:500 16px Jost,sans-serif;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#1f2d35;cursor:pointer}
+.gbtn svg{width:20px;height:20px}
+.acct{display:none;align-items:center;gap:10px;font-size:14px;color:var(--soft);margin-top:10px}
+.acct.on{display:flex}.acct button{font:500 14px Jost,sans-serif;background:none;border:0;color:var(--acc);cursor:pointer;min-height:44px;padding:0 4px}
+.home{color:var(--soft);text-decoration:none;font-size:14px;font-weight:500}.home:hover{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a class="home" href="/">← Digital Lifeguards</a>
+  <div class="top">
+   <div>
+    <h1>369 journal</h1>
+    <p>Every day, type your manifestation 3 times within an hour of waking, 6 times at midday and 9 times before bed. Track your typing, track your daily meditations and keep your streak alive.</p>
+   </div>
+   <svg id="sky" viewBox="0 0 220 110" aria-hidden="true">
+    <path d="M10 104 A100 100 0 0 1 210 104" fill="none" stroke="#5b4475" stroke-width="2" stroke-dasharray="4 6"/>
+    <circle id="sunc" cx="30" cy="70" r="14" fill="#ffc23c"/>
+    <line x1="0" y1="105" x2="220" y2="105" stroke="#f2706b" stroke-width="3"/>
+   </svg>
+  </div>
+  <div class="acct" id="acct"><span id="who2"></span><button id="signout">Sign out</button></div>
+  <nav class="views" id="views">
+   <a href="#nirvana" class="nv">Nirvana<small>manifest</small></a><a href="#meditate">Meditate</a><a href="#progress">Progress</a><a href="#preferences">Preferences</a>
+  </nav>
+ </div>
+</header>
+
+<main class="wrap">
+ <!-- WRITE -->
+ <section data-v="nirvana">
+  <div class="streakband" id="sband"><span class="big" id="nStreak">0</span><span>day streak<br><small id="nStreakSub">Finish all three sessions today to start one</small></span></div>
+  <div class="card">
+   <label for="why">Reminders: why is this important? What does it mean to you?</label>
+   <textarea id="why" rows="3" placeholder="This matters to me because…"></textarea>
+   <span class="hint" id="whyDate"></span>
+  </div>
+  <details class="past" id="pastWrap"><summary>Past reminders</summary><div id="past"></div></details>
+  <div id="w369">
+   <div class="sess" role="tablist" id="tabs"></div>
+   <div class="bar">
+    <div style="flex:1"><h2 id="sessTitle">Morning</h2><p class="when" id="sessWhen"></p></div>
+    <span class="count" id="count">0 of 3</span>
+    <div class="meter"><i id="meter"></i></div>
+   </div>
+   <ol id="lines"></ol>
+   <div class="btns">
+    <button class="btn" id="prev">Earlier day</button>
+    <button class="btn" id="today">Today</button>
+    <span id="status"></span>
+   </div>
+   <div class="celebrate" id="cele"></div>
+  </div>
+  <div class="card tesla">
+   <h3>Nikola Tesla's theory</h3>
+   <p>Tesla believed that 3, 6, and 9 were the fundamental numbers of the universe. These numbers appear throughout nature and mathematics in sacred geometry, and they're said to hold special energetic properties.</p>
+  </div>
+  <div class="insp" id="insp">
+   <div class="card"><span class="lab" id="qCat">Quote</span><blockquote id="quote"></blockquote><cite id="who"></cite></div>
+   <div class="card"><span class="lab" id="tCat">Tip</span><p class="tip" id="tip"></p>
+    <div class="btns"><button class="btn" id="moreQ">Another quote</button><button class="btn" id="moreT">Another tip</button></div></div>
+  </div>
+ </section>
+
+ <!-- MEDITATE -->
+ <section data-v="meditate">
+  <div class="card meaning">
+   <h2>What meditation means</h2>
+   <p>Meditation is a workout for the brain. Clear your mind, focus on your breathing and let your brain slow down, so you can focus on what's important: thinking and planning.</p>
+   <ul class="steps"><li>Clear your mind</li><li>Focus on breathing</li><li>Slow down</li><li>Think and plan</li></ul>
+  </div>
+  <div class="card timer">
+   <div class="dial">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="var(--line)" stroke-width="6"/><circle id="arc" cx="50" cy="50" r="45" fill="none" stroke="var(--coral)" stroke-width="6" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="282.7"/></svg>
+    <div><span id="clock">20:00</span><span id="clockSub">of 20 minutes</span></div>
+   </div>
+   <div class="btns">
+    <button class="btn pri" id="tStart">Start</button>
+    <button class="btn" id="tDone">Finish and log</button>
+    <button class="btn" id="tReset">Reset</button>
+   </div>
+   <p class="hint">A soft chime plays when your time is up. Keep this tab open while you sit.</p>
+  </div>
+  <h2 class="s">Today</h2>
+  <div class="stats">
+   <div class="card"><span class="big" id="medToday">0</span><p id="medGoal">of 20 minutes</p></div>
+   <div class="card"><span class="big" id="medStreak">0</span><p>days in a row at your goal</p></div>
+  </div>
+  <div class="card" style="margin-top:12px">
+   <label for="manual">Sat without the timer? Log it here</label>
+   <div class="btns"><div class="num"><input id="manual" type="number" min="1" max="240" value="20" inputmode="numeric"> minutes</div><button class="btn" id="addMed">Add</button></div>
+   <div class="log" id="medLog"></div>
+  </div>
+ </section>
+
+ <!-- PROGRESS -->
+ <section data-v="progress">
+  <div class="stats">
+   <div class="card" data-t="w369"><span class="big" id="streak">0</span><p>days in a row with all three writing sessions</p></div>
+   <div class="card" data-t="med"><span class="big" id="medStreak2">0</span><p>days in a row meditating to your goal</p></div>
+   <div class="card" data-t="typing"><span class="big" id="wpmAvg">–</span><p>words per minute, last 7 days</p></div>
+   <div class="card" data-t="typing"><span class="big" id="accAvg">–</span><p>accuracy against your statement</p></div>
+  </div>
+  <div data-t="typing">
+   <h2 class="s">How to type faster</h2>
+   <div class="card"><ul class="sug" id="sug"></ul></div>
+   <h2 class="s">Typing speed by day</h2>
+   <div class="card"><div class="rows" id="wpmRows"></div></div>
+  </div>
+  <div data-t="w369">
+   <h2 class="s">Writing, last 45 days</h2>
+   <div class="card"><span class="hint">Warmer means more sessions done. Tap a day to open it.</span><div class="grid" id="grid"></div></div>
+  </div>
+  <div data-t="med">
+   <h2 class="s">Meditation, last 45 days</h2>
+   <div class="card"><span class="hint">Gold means you reached your goal; pale means you sat a little.</span><div class="grid" id="mgrid"></div></div>
+  </div>
+ </section>
+
+ <!-- PREFERENCES -->
+ <section data-v="preferences">
+  <form class="prefs" id="prefs">
+   <fieldset><legend>What to track</legend>
+    <label class="chk"><input type="checkbox" id="p_w369"> 369 writing sessions</label>
+    <label class="chk"><input type="checkbox" id="p_typing"> Typing speed and accuracy</label>
+    <label class="chk"><input type="checkbox" id="p_med"> Meditation</label>
+    <label class="chk"><input type="checkbox" id="p_insp"> Quotes and tips</label>
+   </fieldset>
+   <fieldset><legend>Writing</legend>
+    <label for="statement">Your manifestation statement</label>
+    <textarea id="statement" rows="2" placeholder="I am so grateful that I now…"></textarea>
+    <p class="hint" style="margin-top:0">Shown as a guide on line 1 and used to measure typing accuracy.</p>
+    <div class="num"><label for="p_c0">Morning lines</label><input id="p_c0" type="number" min="1" max="30"></div>
+    <div class="num"><label for="p_c1">Afternoon lines</label><input id="p_c1" type="number" min="1" max="30"></div>
+    <div class="num"><label for="p_c2">Evening lines</label><input id="p_c2" type="number" min="1" max="30"></div>
+    <p class="hint">The classic method is 3, 6 and 9.</p>
+   </fieldset>
+   <fieldset><legend>Meditation</legend>
+    <div class="num"><label for="p_medMin">Minutes per sit</label><input id="p_medMin" type="number" min="1" max="180"></div>
+    <div class="num"><label for="p_medPer">Sits per day</label><input id="p_medPer" type="number" min="1" max="10"></div>
+    <label class="chk"><input type="checkbox" id="p_remind"> Remind me to meditate every time I open the journal</label>
+    <label class="chk"><input type="checkbox" id="p_remindSkip"> Skip the reminder once today's goal is met</label>
+   </fieldset>
+   <fieldset><legend>Quotes and tips about</legend>
+    <label class="chk"><input type="checkbox" id="p_cat_mindfulness"> Mindfulness</label>
+    <label class="chk"><input type="checkbox" id="p_cat_manifestation"> Manifestation</label>
+    <label class="chk"><input type="checkbox" id="p_cat_gratitude"> Gratitude</label>
+    <label class="chk"><input type="checkbox" id="p_cat_meditation"> Meditation</label>
+   </fieldset>
+   <p class="hint">Changes save as you make them.</p>
+  </form>
+ </section>
+</main>
+
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT">
+ <div class="card">
+  <h2 id="gateT">369 journal</h2>
+  <p>Type your manifestation 3, 6 and 9 times a day, track your daily meditations and keep your streak. Sign in so your journal is private to you and follows you to every device.</p>
+  <button class="gbtn" id="gsign"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.4 5.7c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C1 16.5 0 20.1 0 24s1 7.5 2.7 10.7l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>
+  <p class="hint" id="gateErr"></p>
+ </div>
+</div>
+
+<dialog id="remind">
+ <h2>Daily meditation</h2>
+ <p id="remindTxt">Before anything else, give yourself 20 minutes of meditation today.</p>
+ <div class="btns"><button class="btn pri" id="rGo">Start 20 minutes</button><button class="btn" id="rS1">In 1 hour</button><button class="btn" id="rS6">In 6 hours</button></div>
+</dialog>
+
+<script src="firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const todayKey=()=>key(new Date());
+
+const QUOTES=[
+ ['mindfulness','The present moment is the only time over which we have dominion.','Thich Nhat Hanh'],
+ ['mindfulness','Wherever you go, there you are.','Jon Kabat-Zinn'],
+ ['mindfulness','Realize deeply that the present moment is all you ever have.','Eckhart Tolle'],
+ ['mindfulness','Almost everything will work again if you unplug it for a few minutes, including you.','Anne Lamott'],
+ ['manifestation','If you want to find the secrets of the universe, think in terms of energy, frequency and vibration.','Often attributed to Nikola Tesla'],
+ ['manifestation','Act as if what you do makes a difference. It does.','William James'],
+ ['manifestation','The future depends on what you do today.','Mahatma Gandhi'],
+ ['gratitude','Gratitude is not only the greatest of virtues, but the parent of all others.','Cicero'],
+ ['gratitude','Acknowledging the good that you already have in your life is the foundation for all abundance.','Eckhart Tolle'],
+ ['gratitude','Enjoy the little things, for one day you may look back and realize they were the big things.','Robert Brault'],
+ ['gratitude','Gratitude turns what we have into enough.','Proverb'],
+ ['meditation','You should sit in meditation for twenty minutes every day, unless you are too busy. Then you should sit for an hour.','Zen saying'],
+ ['meditation','Meditation is not evasion; it is a serene encounter with reality.','Thich Nhat Hanh'],
+ ['meditation','Quiet the mind, and the soul will speak.','Ma Jaya Sati Bhagavati'],
+ ['meditation','Feelings come and go like clouds in a windy sky. Conscious breathing is my anchor.','Thich Nhat Hanh']
+];
+const TIPS=[
+ ['mindfulness','Before you open your phone, take three slow breaths and notice five things you can see.'],
+ ['mindfulness','Pick one daily task, like brushing your teeth, and do it with full attention to every sensation.'],
+ ['mindfulness','When your mind wanders, name it gently ("planning", "worrying") and come back. Noticing is the practice.'],
+ ['manifestation','Write in the present tense as if it has already happened: "I am", "I have", not "I will".'],
+ ['manifestation','Keep one statement for the whole cycle (21, 33 or 45 days) instead of changing it daily.'],
+ ['manifestation','As you write each line, picture one specific scene of it coming true and feel it for a breath.'],
+ ['manifestation','Pair the intention with one small real action today that moves you toward it.'],
+ ['gratitude','Start your statement with "I am so grateful that…" so each line doubles as gratitude.'],
+ ['gratitude','Name three specific things you are thankful for, and why each one mattered today.'],
+ ['gratitude','Thank one person today in a message, for something specific they did.'],
+ ['meditation','Sit at the same time and place each day. The cue does half the work of starting.'],
+ ['meditation','Count breaths from one to ten, then start again. Lost count? Simply begin at one.'],
+ ['meditation','If 20 minutes feels long, start with 10 and add 2 minutes each week.'],
+ ['meditation','Keep a soft gaze or closed eyes, relax your jaw and shoulders, and let the breath set its own pace.']
+];
+const SESS=[{k:'morning',n:'Morning',w:'Within 1 hour of waking',h:[0,12]},{k:'afternoon',n:'Afternoon',w:'Noon to 2 pm',h:[12,18]},{k:'evening',n:'Evening',w:'Before bed',h:[18,24]}];
+const DEF={w369:true,typing:true,med:true,insp:true,remind:true,remindSkip:false,snooze:0,c:[3,6,9],medMin:20,medPer:1,cats:{mindfulness:true,manifestation:true,gratitude:true,meditation:true}};
+
+let P=JSON.parse(JSON.stringify(DEF)), days={}, statement='';
+const LS='m369', LT='m369timer';
+try{const o=JSON.parse(localStorage.getItem(LS)||'{}');days=o.days||{};statement=o.statement||'';if(o.prefs)P=merge(o.prefs)}catch(e){}
+function merge(p){const o=JSON.parse(JSON.stringify(DEF));for(const k in p)if(k in o)o[k]=p[k];o.cats={...DEF.cats,...(p.cats||{})};return o}
+const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({days,statement,prefs:P}))}catch(e){}};
+
+let now=new Date(), day=todayKey(), sess=SESS.find(s=>now.getHours()>=s.h[0]&&now.getHours()<s.h[1]).k;
+const cnt=s=>P.c[SESS.findIndex(x=>x.k===s)]||1;
+const rec=d=>{const r=days[d]||(days[d]={});for(const s of SESS){r[s.k]=r[s.k]||[]}r.wpm=r.wpm||{};r.acc=r.acc||{};r.med=r.med||[];return r};
+const filled=(r,k)=>((r&&r[k])||[]).filter(x=>x&&x.trim()).length;
+const doneCount=r=>r?SESS.filter(s=>filled(r,s.k)>=cnt(s.k)).length:0;
+const medMins=r=>((r&&r.med)||[]).reduce((a,b)=>a+(+b||0),0);
+const medGoal=()=>P.medMin*P.medPer;
+const touch=d=>{rec(d).updated=Date.now();queue(d)};
+
+/* ---------- views ---------- */
+const VIEWS=['nirvana','meditate','progress','preferences'];
+function route(){
+ let h=location.hash.slice(1);if(h==='write')h='nirvana';
+ const v=VIEWS.includes(h)?h:'nirvana';
+ document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
+ document.querySelectorAll('#views a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(v==='progress')progress();
+ if(v==='meditate')medView();
+}
+addEventListener('hashchange',route);
+function applyPrefs(){
+ $('w369').hidden=!P.w369;$('insp').style.display=P.insp?'':'none';
+ document.querySelector('#views a[href="#meditate"]').hidden=!P.med;
+ document.querySelectorAll('[data-t]').forEach(e=>e.hidden=!P[e.dataset.t]);
+ $('rGo').textContent='Start '+P.medMin+' minutes';
+}
+
+/* ---------- writing ---------- */
+function tabs(){
+ const r=days[day];
+ $('tabs').innerHTML=SESS.map(s=>`<button role="tab" data-k="${s.k}" aria-selected="${s.k===sess}" class="${r&&filled(r,s.k)>=cnt(s.k)?'ok':''}"><b>${cnt(s.k)}</b>${s.n}</button>`).join('');
+}
+function sun(){
+ const i=SESS.findIndex(s=>s.k===sess),a=Math.PI*(1-(i*2+1)/6),c=$('sunc');
+ c.setAttribute('cx',110+100*Math.cos(a));c.setAttribute('cy',104-100*Math.sin(a));
+}
+function lines(){
+ const s=SESS.find(x=>x.k===sess),r=rec(day),arr=r[sess],n=cnt(sess);
+ $('sessWhen').textContent=s.w;
+ whyShow();
+ $('sessTitle').textContent=s.n+(day===todayKey()?'':' · '+new Date(day+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}));
+ const ol=$('lines');ol.innerHTML='';
+ for(let i=0;i<n;i++){
+  const li=document.createElement('li'),sp=document.createElement('span'),inp=document.createElement('input'),sm=document.createElement('small');
+  sp.textContent=i+1;inp.id='l'+i;inp.placeholder=i===0?(statement||'Write your manifestation…'):'';
+  inp.value=arr[i]||'';inp.setAttribute('aria-label',s.n+' line '+(i+1));inp.autocomplete='off';inp.spellcheck=false;
+  sm.id='w'+i;sm.textContent=lineStat(r,i);
+  if(inp.value.trim())li.className='f';
+  li.append(sp,inp,sm);ol.append(li);
+ }
+ meter();
+}
+function lineStat(r,i){
+ if(!P.typing)return'';const w=(r.wpm[sess]||[])[i];if(!w)return'';
+ const a=(r.acc[sess]||[])[i];return w+' wpm'+(a!=null?' · '+Math.round(a*100)+'%':'');
+}
+function meter(){
+ const s=SESS.find(x=>x.k===sess),n=filled(rec(day),sess),c=cnt(sess);
+ $('count').textContent=n+' of '+c;$('meter').style.width=Math.min(100,100*n/c)+'%';
+ const el=$('cele');
+ if(n>=c){el.classList.add('on');el.textContent=doneCount(days[day])===3?'All three sessions done today. Let it go and trust it is on its way.':s.n+' session complete. Come back for the next one.'}
+ else el.classList.remove('on');
+ nStreak();
+}
+// typing speed
+const norm=s=>s.toLowerCase().replace(/\s+/g,' ').trim();
+function sim(a,b){a=norm(a);b=norm(b);if(!a||!b)return null;const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);
+ for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}
+ return Math.max(0,1-p[n]/Math.max(m,n))}
+const tm={};
+function startLine(i){if(!tm[i])tm[i]={t0:0,t1:0,paste:false}}
+function finishLine(i){
+ const t=tm[i];delete tm[i];if(!t||!P.typing||t.paste||!t.t0)return;
+ const v=$('l'+i)?.value||'',ms=t.t1-t.t0;
+ if(v.trim().length<8||ms<1500)return;
+ const r=rec(day);(r.wpm[sess]=r.wpm[sess]||[])[i]=Math.round(v.length/5/(ms/60000));
+ const a=sim(v,statement);if(a!=null)(r.acc[sess]=r.acc[sess]||[])[i]=Math.round(a*100)/100;
+ const sm=$('w'+i);if(sm)sm.textContent=lineStat(r,i);touch(day);
+}
+$('lines').addEventListener('focusin',e=>{const i=+e.target.id.slice(1);tm[i]={t0:0,t1:0,paste:false}});
+$('lines').addEventListener('focusout',e=>finishLine(+e.target.id.slice(1)));
+$('lines').addEventListener('paste',e=>{const i=+e.target.id.slice(1);startLine(i);tm[i].paste=true});
+$('lines').addEventListener('keydown',e=>{
+ const i=+e.target.id.slice(1);startLine(i);
+ if(e.key==='Enter'){e.preventDefault();const n=$('l'+(i+1));if(n)n.focus();else e.target.blur();return}
+ if(!tm[i].t0&&e.key.length===1)tm[i].t0=performance.now();
+});
+$('lines').addEventListener('input',e=>{
+ const i=+e.target.id.slice(1),r=rec(day);startLine(i);tm[i].t1=performance.now();
+ r[sess][i]=e.target.value;e.target.parentNode.classList.toggle('f',!!e.target.value.trim());
+ meter();tabs();touch(day);
+});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sess=b.dataset.k;tabs();sun();lines()});
+const st=$('statement');st.value=statement;
+st.addEventListener('input',()=>{statement=st.value;const f=$('l0');if(f)f.placeholder=statement||'Write your manifestation…';queue('_settings')});
+$('prev').addEventListener('click',()=>{const d=new Date(day+'T12:00');d.setDate(d.getDate()-1);day=key(d);tabs();lines()});
+$('today').addEventListener('click',()=>{day=todayKey();tabs();lines()});
+
+// reminders (why) per date
+const why=$('why');
+function whyShow(){
+ if(document.activeElement!==why)why.value=rec(day).why||'';
+ $('whyDate').textContent=day===todayKey()?'Saved for today':'Saved for '+new Date(day+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});
+ pastShow();
+}
+function pastShow(){
+ const ks=Object.keys(days).filter(k=>k!==day&&days[k].why&&days[k].why.trim()).sort().reverse().slice(0,30);
+ $('pastWrap').hidden=!ks.length;const box=$('past');box.innerHTML='';
+ ks.forEach(k=>{const d=document.createElement('div'),b=document.createElement('b'),t=document.createElement('span');
+  b.textContent=new Date(k+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});t.textContent=days[k].why;d.append(b,t);box.append(d)});
+}
+why.addEventListener('input',()=>{rec(day).why=why.value;touch(day)});
+function streak369(){let s=0;const t=new Date();for(let i=0;i<400;i++){const d=new Date(t);d.setDate(t.getDate()-i);if(doneCount(days[key(d)])===3)s++;else if(i>0)break}return s}
+function nStreak(){const s=streak369(),td=doneCount(days[todayKey()]);$('nStreak').textContent=s;
+ $('nStreakSub').textContent=td===3?'All three sessions done today':s?`${3-td} session${3-td===1?'':'s'} left today to keep it going`:'Finish all three sessions today to start one';
+ $('sband').hidden=!P.w369}
+
+/* ---------- inspiration ---------- */
+let qi=-1,ti=-1;
+const pool=a=>a.filter(x=>P.cats[x[0]]);
+const dayNum=()=>Math.floor(new Date(todayKey()+'T12:00')/864e5);
+function showQ(step){const p=pool(QUOTES);if(!p.length){$('quote').textContent='Pick a topic in Preferences.';$('who').textContent='';return}
+ qi=step?(qi+1)%p.length:dayNum()%p.length;const q=p[qi];$('qCat').textContent='Quote on '+q[0];$('quote').textContent='“'+q[1]+'”';$('who').textContent=q[2]}
+function showT(step){const p=pool(TIPS);if(!p.length){$('tip').textContent='Pick a topic in Preferences.';return}
+ ti=step?(ti+1)%p.length:(dayNum()*7)%p.length;const t=p[ti];$('tCat').textContent='Tip for '+t[0];$('tip').textContent=t[1]}
+$('moreQ').addEventListener('click',()=>showQ(1));$('moreT').addEventListener('click',()=>showT(1));
+
+/* ---------- meditation ---------- */
+let T={acc:0,start:0,run:false,logged:false};
+try{T={...T,...JSON.parse(localStorage.getItem(LT)||'{}')}}catch(e){}
+const saveT=()=>{try{localStorage.setItem(LT,JSON.stringify(T))}catch(e){}};
+const elapsed=()=>T.acc+(T.run?Date.now()-T.start:0);
+let actx=null;
+function chime(){try{if(!actx)return;[0,0.9,1.8].forEach(d=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=528;o.type='sine';g.gain.setValueAtTime(0.001,actx.currentTime+d);g.gain.exponentialRampToValueAtTime(0.3,actx.currentTime+d+0.05);g.gain.exponentialRampToValueAtTime(0.001,actx.currentTime+d+2.5);o.connect(g).connect(actx.destination);o.start(actx.currentTime+d);o.stop(actx.currentTime+d+2.6)})}catch(e){}}
+function startTimer(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}
+ if(T.run){T.acc=elapsed();T.run=false}else{T.start=Date.now();T.run=true}saveT();tick()}
+function logMed(min){if(min<1)return;const r=rec(todayKey());r.med.push(min);touch(todayKey());medView()}
+function finishTimer(){const m=Math.round(elapsed()/60000);if(m>=1)logMed(m);T={acc:0,start:0,run:false};saveT();tick()}
+function tick(){
+ const goal=P.medMin*60000,e=elapsed(),left=Math.max(0,goal-e);
+ $('clock').textContent=pad(Math.floor(left/60000))+':'+pad(Math.floor(left/1000)%60);
+ $('clockSub').textContent=T.run?'of '+P.medMin+' minutes · breathe':(e?'paused':'of '+P.medMin+' minutes');
+ $('arc').style.strokeDashoffset=282.7*(1-Math.min(1,e/goal));
+ $('tStart').textContent=T.run?'Pause':(e?'Resume':'Start');
+ if(T.run&&e>=goal){chime();T={acc:0,start:0,run:false};saveT();logMed(P.medMin);$('clockSub').textContent='Done. Well sat.'}
+}
+setInterval(()=>{if(T.run)tick()},500);
+$('tStart').addEventListener('click',startTimer);
+$('tDone').addEventListener('click',finishTimer);
+$('tReset').addEventListener('click',()=>{T={acc:0,start:0,run:false};saveT();tick()});
+$('addMed').addEventListener('click',()=>{const m=Math.round(+$('manual').value);if(m>=1&&m<=240)logMed(m)});
+function medStreak(){let s=0;const t=new Date();for(let i=0;i<400;i++){const d=new Date(t);d.setDate(t.getDate()-i);const ok=medMins(days[key(d)])>=medGoal();if(ok)s++;else if(i>0)break}return s}
+function medView(){
+ const r=rec(todayKey());$('medToday').textContent=medMins(r);$('medGoal').textContent='of '+medGoal()+' minutes today';
+ $('medStreak').textContent=medStreak();
+ const log=$('medLog');log.innerHTML='';
+ r.med.forEach((m,i)=>{const d=document.createElement('div'),s=document.createElement('span'),b=document.createElement('button');
+  s.textContent='Sit '+(i+1)+': '+m+' min';b.className='btn';b.textContent='Remove';b.style.minHeight='36px';
+  b.onclick=()=>{r.med.splice(i,1);touch(todayKey());medView()};d.append(s,b);log.append(d)});
+ $('manual').value=P.medMin;tick();
+}
+
+/* ---------- progress ---------- */
+function gridHTML(fn){const t=new Date(),o=[];for(let i=44;i>=0;i--){const d=new Date(t);d.setDate(t.getDate()-i);const k=key(d);o.push(`<button class="d p${fn(k)} ${k===todayKey()?'t':''}" data-k="${k}" title="${k}">${d.getDate()}</button>`)}return o.join('')}
+function typingDays(n){const t=new Date(),o=[];for(let i=0;i<n;i++){const d=new Date(t);d.setDate(t.getDate()-i);const r=days[key(d)];
+ const w=[],a=[];if(r){SESS.forEach(s=>{(r.wpm?.[s.k]||[]).forEach(x=>x&&w.push(x));(r.acc?.[s.k]||[]).forEach(x=>x!=null&&a.push(x))})}
+ o.push({d,w,a})}return o}
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+function suggestions(w7,a7,wPrev){
+ const s=[];
+ if(w7==null)return['Write a few lines on the Write tab and your speed and accuracy will show up here. Typing each line in one go, without pausing mid-line, gives the truest reading.'];
+ if(a7!=null&&a7<0.9)s.push(`Your lines match your statement about ${Math.round(a7*100)}% of the time. Slow down slightly and say each word in your head as you type: accuracy first, speed follows.`);
+ if(w7<25){s.push('Rest your fingers on the home row (A S D F and J K L ;) and keep your eyes on the screen, not the keyboard.');s.push('Five minutes a day on a free typing trainer such as monkeytype.com or keybr.com builds speed quickly.')}
+ else if(w7<45){s.push('Aim for an even rhythm rather than fast bursts and pauses. A steady pace is faster overall.');s.push('Your statement repeats, so it is perfect practice: try to type a full line without looking down once.')}
+ else s.push('That is a strong speed. For manifesting, the feeling matters more than speed, so try one line each session slowly, picturing it as you go.');
+ s.push('Sit upright with relaxed wrists that float above the keys, and use all ten fingers, including the right thumb for the space bar.');
+ if(wPrev!=null){const d=Math.round(w7-wPrev);s.push(d>0?`You are ${d} wpm faster than the week before. Keep going.`:d<0?`You are ${-d} wpm slower than the week before, which often happens when you write more mindfully. That is fine.`:'Your speed is steady compared with the week before.')}
+ return s;
+}
+function progress(){
+ const streak=streak369();
+ $('streak').textContent=streak;$('medStreak2').textContent=medStreak();
+ $('grid').innerHTML=gridHTML(k=>doneCount(days[k]));
+ $('mgrid').innerHTML=gridHTML(k=>{const m=medMins(days[k]);return m>=medGoal()?3:m>0?1:0});
+ const td=typingDays(14),last=td.slice(0,7),prev=td.slice(7);
+ const w7=avg(last.flatMap(x=>x.w)),a7=avg(last.flatMap(x=>x.a)),wp=avg(prev.flatMap(x=>x.w));
+ $('wpmAvg').textContent=w7==null?'–':Math.round(w7);$('accAvg').textContent=a7==null?'–':Math.round(a7*100)+'%';
+ const ul=$('sug');ul.innerHTML='';suggestions(w7,a7,wp).forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.append(li)});
+ const mx=Math.max(1,...td.map(x=>avg(x.w)||0));
+ $('wpmRows').innerHTML=td.slice().reverse().map(x=>{const v=avg(x.w);return`<div class="row"><span>${x.d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span><span>${v?`<i style="width:${100*v/mx}%"></i>`:''}</span><b>${v?Math.round(v)+' wpm':'–'}</b></div>`}).join('');
+}
+document.querySelector('[data-v=progress]').addEventListener('click',e=>{const b=e.target.closest('.d');if(b){day=b.dataset.k;location.hash='nirvana';tabs();lines()}});
+
+/* ---------- preferences ---------- */
+const BOOL=['w369','typing','med','insp','remind','remindSkip'];
+function fillPrefs(){BOOL.forEach(k=>$('p_'+k).checked=!!P[k]);[0,1,2].forEach(i=>$('p_c'+i).value=P.c[i]);$('p_medMin').value=P.medMin;$('p_medPer').value=P.medPer;Object.keys(DEF.cats).forEach(c=>$('p_cat_'+c).checked=!!P.cats[c])}
+$('prefs').addEventListener('submit',e=>e.preventDefault());
+$('prefs').addEventListener('change',e=>{
+ BOOL.forEach(k=>P[k]=$('p_'+k).checked);
+ const n=(id,lo,hi,d)=>{const v=Math.round(+$(id).value);return v>=lo&&v<=hi?v:d};
+ P.c=[0,1,2].map(i=>n('p_c'+i,1,30,P.c[i]));P.medMin=n('p_medMin',1,180,P.medMin);P.medPer=n('p_medPer',1,10,P.medPer);
+ Object.keys(DEF.cats).forEach(c=>P.cats[c]=$('p_cat_'+c).checked);
+ applyPrefs();tabs();lines();showQ();showT();tick();queue('_settings');
+});
+
+/* ---------- reminder ---------- */
+function maybeRemind(){
+ if(!P.med||!P.remind)return;const m=medMins(days[todayKey()]);
+ if(P.remindSkip&&m>=medGoal())return;
+ if(Date.now()<(P.snooze||0)){clearTimeout(snT);snT=setTimeout(maybeRemind,Math.min(P.snooze-Date.now()+500,2**31-1));return}
+ $('remindTxt').textContent=m>=medGoal()?`You already sat ${m} minutes today. A few more never hurts.`:m>0?`You've sat ${m} of ${medGoal()} minutes today. Take a moment for the rest.`:`Before anything else, give yourself ${P.medMin} minutes of meditation today.`;
+ try{$('remind').showModal()}catch(e){}
+}
+$('rGo').addEventListener('click',()=>{$('remind').close();location.hash='meditate';if(!T.run)startTimer()});
+let snT=0;
+const snooze=h=>{P.snooze=Date.now()+h*36e5;queue('_settings');$('remind').close();clearTimeout(snT);snT=setTimeout(maybeRemind,h*36e5+500)};
+$('rS1').addEventListener('click',()=>snooze(1));$('rS6').addEventListener('click',()=>snooze(6));
+
+/* ---------- saving ---------- */
+let db=null,uid=null;const st8={},busy={};
+function queue(d){saveLocal();clearTimeout(st8[d]);st8[d]=setTimeout(()=>push(d),700)}
+async function push(d){
+ if(!db||!uid){$('status').textContent='Saved on this device';return}
+ if(busy[d]){st8[d]=setTimeout(()=>push(d),400);return}
+ busy[d]=1;$('status').textContent='Saving…';
+ try{
+  if(d==='_settings')await db.doc('data/users/'+uid+'/settings').set({statement,prefs:P,updated:Date.now()});
+  else{const r=rec(d);await db.doc('data/users/'+uid+'/d'+d).set({date:d,morning:r.morning,afternoon:r.afternoon,evening:r.evening,wpm:r.wpm,acc:r.acc,med:r.med,why:r.why||'',updated:r.updated||Date.now()})}
+  $('status').textContent='Saved';
+ }catch(e){$('status').textContent='Saved on this device only'}
+ busy[d]=0;
+}
+
+function renderAll(){applyPrefs();tabs();sun();lines();showQ();showT();fillPrefs();tick();route()}
+renderAll();
+
+const CFG=window.FIREBASE_CONFIG;
+if(!CFG||!window.firebase){maybeRemind()}
+else{
+ firebase.initializeApp(CFG);const auth=firebase.auth();
+ $('gsign').addEventListener('click',async()=>{$('gateErr').textContent='';try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){$('gateErr').textContent='Sign-in did not finish. Please try again.'}});
+ $('signout').addEventListener('click',()=>auth.signOut().then(()=>location.reload()));
+ let first=true;
+ auth.onAuthStateChanged(async u=>{
+  $('gate').classList.toggle('on',!u);$('acct').classList.toggle('on',!!u);
+  if(!u)return;
+  $('who2').textContent='Signed in as '+(u.displayName||u.email||'you');
+  try{const o=localStorage.getItem('m369owner');if(o!==u.uid){days={};statement='';P=merge({});localStorage.setItem('m369owner',u.uid);saveLocal();st.value='';renderAll()}}catch(e){}
+  db=firebase.firestore();uid=u.uid;
+  await sync();
+  if(first){first=false;maybeRemind()}
+ });
+}
+
+async function sync(){
+ try{
+  const timer=setTimeout(()=>{$('status').textContent='Still loading your saved days…'},10000);
+  const snap=await db.collection('data/users/'+uid).get();clearTimeout(timer);
+  const remote=new Set();let hadSettings=false;
+  const clone=o=>JSON.parse(JSON.stringify(o||{}));
+  snap.docs.forEach(x=>{const v=x.data();
+   if(v.date){remote.add(v.date);const loc=days[v.date];
+    const score=r=>r?SESS.reduce((a,s)=>a+filled(r,s.k),0)+((r.med||[]).length)+(r.why?1:0):0;
+    const takeRemote=!loc||(v.updated&&loc.updated?v.updated>=loc.updated:score(v)>=score(loc));
+    if(takeRemote)days[v.date]={morning:[...(v.morning||[])],afternoon:[...(v.afternoon||[])],evening:[...(v.evening||[])],wpm:clone(v.wpm),acc:clone(v.acc),med:[...(v.med||[])],why:v.why||'',updated:v.updated};
+    else queue(v.date);
+   }else if('statement' in v||'prefs' in v){hadSettings=true;
+    if(v.statement&&!statement)statement=v.statement;
+    if(v.prefs)P=merge(v.prefs);
+   }
+  });
+  Object.keys(days).forEach(k=>{if(!remote.has(k)&&days[k].updated)queue(k)});
+  if(!hadSettings&&(statement||JSON.stringify(P)!==JSON.stringify(DEF)))queue('_settings');
+  saveLocal();
+  const f=document.activeElement?.id||'';
+  if(f!=='statement')st.value=statement;
+  applyPrefs();tabs();if(!/^l\d/.test(f)&&f!=='why')lines();showQ();showT();if(!f.startsWith('p_'))fillPrefs();route();
+  $('status').textContent='Synced';
+ }catch(e){$('status').textContent='Saved on this device'}
+}
+}
+</script>
+</body>
+</html>
