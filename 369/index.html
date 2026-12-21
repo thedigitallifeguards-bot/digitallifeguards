@@ -139,6 +139,42 @@ dialog p{color:var(--soft)}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 .hold{font:200 64px/1 Jost,sans-serif}
 .safety{font-size:14px;color:var(--soft);margin-top:12px}
+.calcard{position:relative;overflow:hidden;padding:20px 14px}
+:root{--c1:light-dark(#5f7f5c,#9fbf96);--c2:light-dark(#3f7896,#7fb4cf);--c3:light-dark(#b8463c,#e27a6e)}
+.flyers img{position:absolute;height:64px;opacity:.9;pointer-events:none}
+.flyers .f1{left:10px;top:6px;animation:drift 7s ease-in-out infinite}
+.flyers .f2{right:10px;top:10px;height:52px;animation:drift 8s ease-in-out -3s infinite}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(-3deg)}50%{transform:translate(6px,-8px) rotate(3deg)}}
+.calhead{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;text-align:center;padding:56px 0 6px}
+.calhead h2{font-size:34px}.calhead .hint{margin-top:4px}
+.calhead .btn{font-size:22px;padding:0 16px}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:8px 0 14px;font-size:14px;color:var(--soft)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:16px;height:6px;border-radius:3px;background:var(--c)}
+.legend img{height:22px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wd{font-size:12px;font-weight:500;color:var(--soft);text-align:center;padding-bottom:2px}
+.cd{position:relative;min-height:64px;aspect-ratio:1/1.08;border-radius:14px;border:1px solid var(--line);background:var(--glass2);padding:5px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;font:500 13px Jost,sans-serif;color:var(--ink);overflow:hidden;text-align:left}
+.cd.out{visibility:hidden}
+.cd.fut{opacity:.4;cursor:default}
+.cd .n{position:relative;z-index:1;align-self:flex-start;line-height:1.5;padding:0 5px;border-radius:999px}
+.cd.today .n{background:var(--ink);color:light-dark(#f4f5f7,#121a1e)}
+.cd.full{background:light-dark(#f6f1e4,#3a3122);border-color:light-dark(#e8d9b0,#6b5a35)}
+.cd img{position:absolute;left:8%;right:8%;top:22%;width:84%;height:58%;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.15))}
+.cd img.sm{left:30%;right:6%;top:30%;width:64%;height:44%;opacity:.5}
+.cd.sel{box-shadow:0 0 0 2px var(--acc)}
+.bars{position:relative;z-index:1;display:grid;gap:2px}
+.bars i{display:block;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.bars i b{display:block;height:100%;border-radius:2px;background:var(--c)}
+@media(max-width:480px){.cd{padding:3px;border-radius:10px;min-height:52px}.cal{gap:4px}.bars i{height:3px}.flyers img{height:48px}.flyers .f2{height:40px}.calhead{padding-top:42px}}
+.dayinfo h3{font-size:24px}
+.dayinfo ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.dayinfo li{display:flex;gap:10px;align-items:baseline}
+.dayinfo li i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.dayinfo q{display:block;margin-top:10px;color:var(--soft);font-style:italic}
+.dayinfo .cheer{display:flex;gap:12px;align-items:center;margin-top:12px;padding:10px 14px;border-radius:16px;background:light-dark(#f6f1e4,#3a3122)}
+.dayinfo .cheer img{height:56px}
+details.more summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center}
 #gate{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:16px;background:var(--veil);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 #gate.on{display:grid}
 #gate .card{max-width:440px;width:100%;text-align:center;padding:32px 24px;background:var(--glass2)}
@@ -168,7 +204,7 @@ dialog p{color:var(--soft)}
   </div>
   <div class="acct" id="acct"><span id="who2"></span><button id="signout">Sign out</button></div>
   <nav class="views" id="views">
-   <a href="#nirvana" class="nv" title="Write your daily manifestations">Nirvana<small>manifest</small></a><a href="#meditate" class="nv" title="Meditation timer and guided sessions">Meditate<small>recharge</small></a><a href="#breathe" class="nv" title="Daily Wim Hof breathing">Breathe<small>Wim Hof</small></a><a href="#habit" title="Your streaks and typing progress">Habit</a><a href="#setup" class="set" title="Choose what to track">Settings</a>
+   <a href="#nirvana" class="nv" title="Write your daily manifestations">Nirvana<small>manifest</small></a><a href="#meditate" class="nv" title="Meditation timer and guided sessions">Meditate<small>recharge</small></a><a href="#breathe" class="nv" title="Daily Wim Hof breathing">Breathe<small>Wim Hof</small></a><a href="#habit" class="nv" title="A calendar of everything you did">Habit<small>progress</small></a><a href="#setup" class="set" title="Choose what to track">Settings</a>
   </nav>
  </div>
 </header>
@@ -281,31 +317,34 @@ dialog p{color:var(--soft)}
  </section>
  <!-- PROGRESS -->
  <section data-v="habit">
-  <div class="stats">
+  <div class="card calcard">
+   <div class="flyers" aria-hidden="true"><img src="b1.png" alt="" class="f1"><img src="b2.png" alt="" class="f2"></div>
+   <div class="calhead">
+    <button class="btn" id="calPrev" aria-label="Previous month" data-tip="Previous month">‹</button>
+    <div><h2 id="calTitle">December</h2><p class="hint" id="calSum"></p></div>
+    <button class="btn" id="calNext" aria-label="Next month" data-tip="Next month">›</button>
+   </div>
+   <div class="legend">
+    <span data-t="w369"><i style="--c:var(--c1)"></i>Manifest</span>
+    <span data-t="med"><i style="--c:var(--c2)"></i>Meditate</span>
+    <span data-t="breath"><i style="--c:var(--c3)"></i>Breathe</span>
+    <span><img src="b1.png" alt="">Every habit done</span>
+   </div>
+   <div class="cal" id="cal"></div>
+  </div>
+  <div class="card dayinfo" id="dayInfo" style="margin-top:12px"></div>
+  <div class="stats" style="margin-top:12px">
    <div class="card" data-t="w369" data-tip="Days in a row you finished all three daily manifestations."><span class="big" id="streak">0</span><p>days in a row with all three daily manifestations</p></div>
    <div class="card" data-t="med" data-tip="Days in a row you reached your meditation goal."><span class="big" id="medStreak2">0</span><p>days in a row meditating to your goal</p></div>
    <div class="card" data-t="breath" data-tip="Days in a row you reached your breathing goal."><span class="big" id="brStreak2">0</span><p>days in a row of Wim Hof breathing</p></div>
    <div class="card" data-t="typing" data-tip="Average typing speed on your manifestation lines over the last 7 days. Pasted lines are not counted."><span class="big" id="wpmAvg">–</span><p>words per minute, last 7 days</p></div>
    <div class="card" data-t="typing" data-tip="How closely your typed lines match your manifestation statement from Settings."><span class="big" id="accAvg">–</span><p>accuracy against your statement</p></div>
   </div>
-  <div data-t="typing">
-   <h2 class="s">How to type faster</h2>
-   <div class="card"><ul class="sug" id="sug"></ul></div>
-   <h2 class="s">Typing speed by day</h2>
-   <div class="card"><div class="rows" id="wpmRows"></div></div>
-  </div>
-  <div data-t="w369">
-   <h2 class="s">Daily manifestations, last 45 days</h2>
-   <div class="card"><span class="hint">Darker means more sessions done. Tap a day to open it.</span><div class="grid" id="grid"></div></div>
-  </div>
-  <div data-t="med">
-   <h2 class="s">Meditation, last 45 days</h2>
-   <div class="card"><span class="hint">Solid green means you reached your goal; pale means you sat a little.</span><div class="grid" id="mgrid"></div></div>
-  </div>
-  <div data-t="breath">
-   <h2 class="s">Breathing, last 45 days</h2>
-   <div class="card"><span class="hint">Solid green means you reached your goal; pale means you did some.</span><div class="grid" id="bgrid"></div></div>
-  </div>
+  <details class="card more" data-t="typing" style="margin-top:12px">
+   <summary>Typing progress and tips</summary>
+   <ul class="sug" id="sug"></ul>
+   <div class="rows" id="wpmRows" style="margin-top:16px"></div>
+  </details>
  </section>
 
  <!-- SETTINGS -->
@@ -357,7 +396,7 @@ dialog p{color:var(--soft)}
 </main>
 
 <div id="tipbox" role="tooltip"></div>
-<div id="party" aria-live="polite"><div><img src="buddha.svg" alt="Flying Buddha"><div class="msg"><h2 id="partyT">Well done</h2><p id="partyS"></p></div></div></div>
+<div id="party" aria-live="polite"><div><img id="partyImg" src="b1.png" alt="Flying Buddha"><div class="msg"><h2 id="partyT">Well done</h2><p id="partyS"></p></div></div></div>
 
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT">
  <div class="card">
@@ -611,13 +650,52 @@ function suggestions(w7,a7,wPrev){
  if(wPrev!=null){const d=Math.round(w7-wPrev);s.push(d>0?`You are ${d} wpm faster than the week before. Keep going.`:d<0?`You are ${-d} wpm slower than the week before, which often happens when you write more mindfully. That is fine.`:'Your speed is steady compared with the week before.')}
  return s;
 }
+let calM=new Date();calM.setDate(1);let selDay=todayKey();
+const dayDone=r=>{const g=[];if(P.w369)g.push(doneCount(r)===3);if(P.med)g.push(medMins(r)>=medGoal());if(P.breath)g.push(brCount(r)>=P.brPer);return{all:g.length>0&&g.every(Boolean),any:g.some(Boolean),n:g.filter(Boolean).length}};
+function calendar(){
+ const y=calM.getFullYear(),m=calM.getMonth(),first=new Date(y,m,1),dim=new Date(y,m+1,0).getDate(),tk=todayKey();
+ $('calTitle').textContent=first.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+ const wd=[];for(let i=0;i<7;i++){const d=new Date(2026,10,1+i);wd[d.getDay()]=d.toLocaleDateString(undefined,{weekday:'short'})}
+ let h=wd.map(w=>`<div class="wd">${w}</div>`).join('');
+ for(let i=0;i<first.getDay();i++)h+='<div class="cd out"></div>';
+ let full=0,act=0;
+ for(let d=1;d<=dim;d++){
+  const k=y+'-'+pad(m+1)+'-'+pad(d),r=days[k],fut=k>tk,st=r?dayDone(r):{all:false,any:false};
+  if(st.all)full++;if(st.any)act++;
+  const bars=[];
+  if(P.w369)bars.push(['--c1',r?SESS.reduce((a,s)=>a+Math.min(filled(r,s.k),cnt(s.k)),0)/P.c.reduce((a,b)=>a+b,0):0]);
+  if(P.med)bars.push(['--c2',r?Math.min(1,medMins(r)/medGoal()):0]);
+  if(P.breath)bars.push(['--c3',r?Math.min(1,brCount(r)/P.brPer):0]);
+  const img=st.all?`<img src="${d%2?'b1':'b2'}.png" alt="">`:st.any?`<img class="sm" src="${d%2?'b2':'b1'}.png" alt="">`:'';
+  h+=`<button class="cd${st.all?' full':''}${k===tk?' today':''}${k===selDay?' sel':''}${fut?' fut':''}" data-k="${k}" ${fut?'disabled':''} aria-label="${first.toLocaleDateString(undefined,{month:'long'})} ${d}${st.all?', every habit done':st.any?', some habits done':''}"><span class="n">${d}</span>${img}<span class="bars">${bars.map(([c,v])=>`<i><b style="--c:var(${c});width:${Math.round(v*100)}%"></b></i>`).join('')}</span></button>`;
+ }
+ $('cal').innerHTML=h;
+ const cur=y===new Date().getFullYear()&&m===new Date().getMonth();
+ $('calSum').textContent=full?`${full} flying Buddha day${full===1?'':'s'} ${cur?'so far this month':'this month'}. ${full>=act?'Keep soaring.':'Every day you show up counts.'}`:act?`You showed up on ${act} day${act===1?'':'s'}. Finish every habit in a day to earn a flying Buddha.`:'Finish every habit in a day to earn a flying Buddha.';
+ $('calNext').disabled=cur;
+ dayInfo();
+}
+function dayInfo(){
+ const k=selDay,r=days[k],box=$('dayInfo');box.innerHTML='';
+ const h=document.createElement('h3');h.textContent=new Date(k+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});box.append(h);
+ const ul=document.createElement('ul');
+ const add=(c,t)=>{const li=document.createElement('li'),i=document.createElement('i'),s=document.createElement('span');i.style.setProperty('--c','var('+c+')');s.textContent=t;li.append(i,s);ul.append(li)};
+ if(P.w369)add('--c1','Daily manifestations: '+SESS.map(s=>s.n+' '+Math.min(filled(r,s.k),cnt(s.k))+'/'+cnt(s.k)).join(', '));
+ if(P.med)add('--c2','Meditation: '+medMins(r)+' of '+medGoal()+' minutes');
+ if(P.breath){const hs=((r&&r.br)||[]).flatMap(e=>e.h||[]);add('--c3','Wim Hof breathing: '+brCount(r)+' of '+P.brPer+' session'+(P.brPer===1?'':'s')+(hs.length?', longest hold '+fmt(Math.max(...hs)):''))}
+ if(P.typing&&r){const w=[];SESS.forEach(s=>(r.wpm?.[s.k]||[]).forEach(x=>x&&w.push(x)));if(w.length)add('--soft','Typing: '+Math.round(avg(w))+' words per minute')}
+ box.append(ul);
+ if(r&&r.why&&r.why.trim()){const q=document.createElement('q');q.textContent=r.why;box.append(q)}
+ const st=r?dayDone(r):{all:false,any:false};
+ if(st.all||st.any){const c=document.createElement('div'),im=document.createElement('img'),t=document.createElement('span');c.className='cheer';im.src=st.all?'b2.png':'b1.png';im.alt='';t.textContent=st.all?'Every habit done. A flying Buddha day.':'Good work showing up. Finish the rest to earn a flying Buddha.';c.append(im,t);box.append(c)}
+ const btn=document.createElement('button');btn.className='btn';btn.style.marginTop='12px';btn.textContent='Open this day';btn.onclick=()=>{day=k;location.hash='nirvana';tabs();lines()};box.append(btn);
+}
+$('cal').addEventListener('click',e=>{const b=e.target.closest('.cd[data-k]');if(!b||b.disabled)return;selDay=b.dataset.k;document.querySelectorAll('.cd.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');dayInfo()});
+$('calPrev').addEventListener('click',()=>{calM.setMonth(calM.getMonth()-1);calendar()});
+$('calNext').addEventListener('click',()=>{calM.setMonth(calM.getMonth()+1);calendar()});
 function progress(){
- const streak=streak369();
- $('streak').textContent=streak;$('medStreak2').textContent=medStreak();
- $('grid').innerHTML=gridHTML(k=>doneCount(days[k]));
- $('brStreak2').textContent=brStreak();
- $('bgrid').innerHTML=gridHTML(k=>{const n=brCount(days[k]);return n>=P.brPer?3:n>0?1:0});
- $('mgrid').innerHTML=gridHTML(k=>{const m=medMins(days[k]);return m>=medGoal()?3:m>0?1:0});
+ $('streak').textContent=streak369();$('medStreak2').textContent=medStreak();$('brStreak2').textContent=brStreak();
+ calendar();
  const td=typingDays(14),last=td.slice(0,7),prev=td.slice(7);
  const w7=avg(last.flatMap(x=>x.w)),a7=avg(last.flatMap(x=>x.a)),wp=avg(prev.flatMap(x=>x.w));
  $('wpmAvg').textContent=w7==null?'–':Math.round(w7);$('accAvg').textContent=a7==null?'–':Math.round(a7*100)+'%';
@@ -625,7 +703,6 @@ function progress(){
  const mx=Math.max(1,...td.map(x=>avg(x.w)||0));
  $('wpmRows').innerHTML=td.slice().reverse().map(x=>{const v=avg(x.w);return`<div class="row"><span>${x.d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span><span>${v?`<i style="width:${100*v/mx}%"></i>`:''}</span><b>${v?Math.round(v)+' wpm':'–'}</b></div>`}).join('');
 }
-document.querySelector('[data-v=habit]').addEventListener('click',e=>{const b=e.target.closest('.d');if(b){day=b.dataset.k;location.hash='nirvana';tabs();lines()}});
 
 /* ---------- preferences ---------- */
 const BOOL=['w369','typing','med','breath','insp','remind','remindSkip'];
@@ -654,7 +731,7 @@ $('rS1').addEventListener('click',()=>snooze(1));$('rS6').addEventListener('clic
 
 /* ---------- celebration ---------- */
 let partyT=0;
-function celebrate(t,sub){$('partyT').textContent=t;$('partyS').textContent=sub||'';const p=$('party');p.classList.remove('on');void p.offsetWidth;p.classList.add('on');clearTimeout(partyT);partyT=setTimeout(()=>p.classList.remove('on'),5000)}
+function celebrate(t,sub){$('partyImg').src=Math.random()<.5?'b1.png':'b2.png';$('partyT').textContent=t;$('partyS').textContent=sub||'';const p=$('party');p.classList.remove('on');void p.offsetWidth;p.classList.add('on');clearTimeout(partyT);partyT=setTimeout(()=>p.classList.remove('on'),5000)}
 $('party').addEventListener('click',()=>$('party').classList.remove('on'));
 
 /* ---------- tooltips ---------- */
