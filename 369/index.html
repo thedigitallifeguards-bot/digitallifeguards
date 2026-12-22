@@ -245,6 +245,15 @@ details.more summary{cursor:pointer;font-weight:500;min-height:44px;display:flex
 .fi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center}
 .fi .av{width:38px;height:38px}
 .fi p{margin:0}.fi small{color:var(--soft)}
+.easynote{margin:12px 0 0;font-size:15px;color:var(--soft)}
+:root{--c6:light-dark(#2f7d74,#6cc0b4)}
+.wg h3{font-size:22px}
+.wg.cur{box-shadow:0 0 0 2px var(--c6)}
+.mv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.mv:first-of-type{border-top:0}
+.mv input{width:24px;height:24px;margin-top:2px;accent-color:var(--c6)}
+.mv b{font-weight:500}.mv p{margin:2px 0 0;font-size:15px;color:var(--soft)}
+.mv .easy{color:var(--c6)}
 #gate{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:16px;background:var(--veil);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 #gate.on{display:grid}
 #gate .card{max-width:440px;width:100%;text-align:center;padding:32px 24px;background:var(--glass2)}
@@ -275,7 +284,7 @@ details.more summary{cursor:pointer;font-weight:500;min-height:44px;display:flex
   </div>
   <div class="acct" id="acct"><span id="who2"></span><button id="signout">Sign out</button></div>
   <nav class="views" id="views">
-   <a href="#home" class="nv" title="Start something">Home<small>start</small></a><a href="#nirvana" class="nv" title="Write your daily manifestations">Nirvana<small>manifest</small></a><a href="#meditate" class="nv" title="Meditation timer and guided sessions">Meditate<small>recharge</small></a><a href="#breathe" class="nv" title="Daily Wim Hof breathing">Breathe<small>O2</small></a><a href="#fast" class="nv" title="Intermittent fasting timer">Fast<small>fuel</small></a><a href="#physio" class="nv" title="Daily physio exercises for your issue">Physio<small>regen</small></a><a href="#habit" class="nv" title="A calendar of everything you did">Habit<small>progress</small></a><a href="#feed" class="nv" title="See what your friends are doing">Feed<small>friends</small></a><a href="#setup" class="set" title="Choose what to track">Settings</a>
+   <a href="#home" class="nv" title="Start something">Home<small>start</small></a><a href="#nirvana" class="nv" title="Write your daily manifestations">Nirvana<small>manifest</small></a><a href="#meditate" class="nv" title="Meditation timer and guided sessions">Meditate<small>recharge</small></a><a href="#breathe" class="nv" title="Daily Wim Hof breathing">Breathe<small>O2</small></a><a href="#fast" class="nv" title="Intermittent fasting timer">Fast<small>fuel</small></a><a href="#workout" class="nv" title="Your 10-minute daily workout">Workout<small>strength</small></a><a href="#physio" class="nv" title="Daily physio exercises for your issue">Physio<small>regen</small></a><a href="#habit" class="nv" title="A calendar of everything you did">Habit<small>progress</small></a><a href="#feed" class="nv" title="See what your friends are doing">Feed<small>friends</small></a><a href="#setup" class="set" title="Choose what to track">Settings</a>
   </nav>
   <button class="card buddy" id="buddy" aria-haspopup="dialog" data-tip="Your monk eats when you finish habits. Tap to see how it works.">
    <span class="kids" id="kids"></span>
@@ -442,6 +451,33 @@ details.more summary{cursor:pointer;font-weight:500;min-height:44px;display:flex
     <p class="hint">Only finished habits are shared, never what you write. Turn sharing off in Settings.</p></div>
   </div>
  </section>
+ <!-- WORKOUT -->
+ <section data-v="workout">
+  <div class="card meaning">
+   <h2>10 minutes a day</h2>
+   <p>Five rounds of two minutes each. Move through each group, rest when you need to, and let the timer move you on.</p>
+  </div>
+  <div class="card" style="margin-top:12px">
+   <h3>Watch for inspiration</h3>
+   <div class="ytslot" data-embed="https://www.youtube-nocookie.com/embed/fjFi72HDEh8" data-watch="https://youtu.be/fjFi72HDEh8" data-title="Workout inspiration video"></div>
+  </div>
+  <div class="card timer" style="margin-top:12px">
+   <span class="lab" id="woRound">Round 1 of 5</span>
+   <span class="hold" id="woClock">10:00</span>
+   <span class="hint" id="woNow"></span>
+   <div class="btns">
+    <button class="btn pri" id="woStart" data-tip="Start or pause the 10-minute timer. It moves to the next round every 2 minutes.">Start</button>
+    <button class="btn" id="woDone" data-tip="Stop and log the minutes you've done so far.">Finish and log</button>
+    <button class="btn" id="woReset" data-tip="Clear the timer without saving.">Reset</button>
+   </div>
+  </div>
+  <p class="card easynote" id="woEasyNote" hidden>Because you're working on a shoulder issue, each move shows a shoulder-friendly option. Use it, or skip moves that hurt, and follow your physiotherapist's advice.</p>
+  <div class="phlist" id="woList"></div>
+  <div class="stats" style="margin-top:12px">
+   <div class="card" data-tip="Minutes worked out today, against your daily goal."><span class="big" id="woToday">0</span><p id="woGoal">of 10 minutes today</p></div>
+   <div class="card" data-tip="Days in a row you finished your workout."><span class="big" id="woStreak">0</span><p>days in a row</p></div>
+  </div>
+ </section>
  <!-- PHYSIO -->
  <section data-v="physio">
   <div class="card meaning">
@@ -470,6 +506,7 @@ details.more summary{cursor:pointer;font-weight:500;min-height:44px;display:flex
     <span data-t="breath"><i style="--c:var(--c3)"></i>Breathe</span>
     <span data-t="physio"><i style="--c:var(--c4)"></i>Physio</span>
     <span data-t="fast"><i style="--c:var(--c5)"></i>Fast</span>
+    <span data-t="wo"><i style="--c:var(--c6)"></i>Workout</span>
     <span><img src="b1.png" alt="">Every habit done</span>
    </div>
    <div class="cal" id="cal"></div>
@@ -527,6 +564,13 @@ details.more summary{cursor:pointer;font-weight:500;min-height:44px;display:flex
     <div class="num"><label for="p_brPer">Sessions per day</label><input id="p_brPer" type="number" min="1" max="10"></div>
     <div class="num"><label for="p_brRounds">Rounds per session</label><input id="p_brRounds" type="number" min="1" max="10"></div>
     <p class="hint">Most people do 1 session a day of 3 rounds.</p>
+   </fieldset>
+   <fieldset><legend>Workout</legend>
+    <label class="chk"><input type="checkbox" id="p_wo"> Track a daily workout</label>
+    <p class="hint">Shows the Workout tab. A day counts when you finish the timer or tick every move.</p>
+    <div class="num"><label for="p_woMin">Minutes a day</label><input id="p_woMin" type="number" min="5" max="60"></div>
+    <label class="chk"><input type="checkbox" id="p_woEasy"> Show shoulder-friendly options</label>
+    <p class="hint">Turned on automatically when your physio issue is a shoulder.</p>
    </fieldset>
    <fieldset><legend>Intermittent fasting</legend>
     <label class="chk"><input type="checkbox" id="p_fast"> Track intermittent fasting</label>
@@ -626,7 +670,7 @@ const TIPS=[
 ];
 const SESS=[{k:'morning',n:'Morning',w:'Within 1 hour of waking',h:[0,12]},{k:'afternoon',n:'Afternoon',w:'Noon to 2 pm',h:[12,18]},{k:'evening',n:'Evening',w:'Before bed',h:[18,24]}];
 const EMBED=true;
-const DEF={w369:true,typing:true,med:true,breath:true,physio:true,fast:true,fastH:16,fastStart:0,share:true,affirm:false,issue:'',brPer:1,brRounds:3,insp:true,remind:true,remindSkip:false,snooze:0,c:[3,6,9],medMin:20,medPer:1,cats:{mindfulness:true,manifestation:true,gratitude:true,meditation:true}};
+const DEF={wo:true,woMin:10,woEasy:null,w369:true,typing:true,med:true,breath:true,physio:true,fast:true,fastH:16,fastStart:0,share:true,affirm:false,issue:'',brPer:1,brRounds:3,insp:true,remind:true,remindSkip:false,snooze:0,c:[3,6,9],medMin:20,medPer:1,cats:{mindfulness:true,manifestation:true,gratitude:true,meditation:true}};
 
 let P=JSON.parse(JSON.stringify(DEF)), days={}, statement='';
 const LS='m369', LT='m369timer';
@@ -636,7 +680,7 @@ const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({days,statement,
 
 let now=new Date(), day=todayKey(), sess=SESS.find(s=>now.getHours()>=s.h[0]&&now.getHours()<s.h[1]).k;
 const cnt=s=>P.c[SESS.findIndex(x=>x.k===s)]||1;
-const rec=d=>{const r=days[d]||(days[d]={});for(const s of SESS){r[s.k]=r[s.k]||[]}r.wpm=r.wpm||{};r.acc=r.acc||{};r.med=r.med||[];r.br=r.br||[];r.ph=r.ph||[];r.fa=r.fa||[];return r};
+const rec=d=>{const r=days[d]||(days[d]={});for(const s of SESS){r[s.k]=r[s.k]||[]}r.wpm=r.wpm||{};r.acc=r.acc||{};r.med=r.med||[];r.br=r.br||[];r.ph=r.ph||[];r.fa=r.fa||[];r.wo=r.wo||{t:[],m:0};return r};
 const filled=(r,k)=>((r&&r[k])||[]).filter(x=>x&&x.trim()).length;
 const doneCount=r=>r?SESS.filter(s=>filled(r,s.k)>=cnt(s.k)).length:0;
 const medMins=r=>((r&&r.med)||[]).reduce((a,b)=>a+(+b||0),0);
@@ -644,7 +688,7 @@ const medGoal=()=>P.medMin*P.medPer;
 const touch=d=>{rec(d).updated=Date.now();queue(d);clearTimeout(window.__bt);window.__bt=setTimeout(()=>{try{buddy()}catch(e){}},150)};
 
 /* ---------- views ---------- */
-const VIEWS=['home','nirvana','meditate','breathe','fast','physio','habit','feed','setup'];
+const VIEWS=['home','nirvana','meditate','breathe','fast','workout','physio','habit','feed','setup'];
 function route(){
  let h=location.hash.slice(1);h={write:'nirvana',progress:'habit',preferences:'setup'}[h]||h;
  const v=VIEWS.includes(h)?h:'home';
@@ -656,6 +700,7 @@ function route(){
  if(v==='physio')phView();
  if(v==='home')homeView();
  if(v==='fast')fView();
+ if(v==='workout')woView();
  if(v==='feed')feedView();
  if(v==='meditate')medView();
 }
@@ -666,6 +711,7 @@ function applyPrefs(){
  document.querySelector('#views a[href="#breathe"]').hidden=!P.breath;
  document.querySelector('#views a[href="#physio"]').hidden=!P.physio;
  document.querySelector('#views a[href="#fast"]').hidden=!P.fast;
+ document.querySelector('#views a[href="#workout"]').hidden=!P.wo;
  document.querySelectorAll('[data-t]').forEach(e=>e.hidden=!P[e.dataset.t]);
  $('rGo').textContent='Start '+P.medMin+' minutes';
 }
@@ -825,7 +871,7 @@ function suggestions(w7,a7,wPrev){
  return s;
 }
 let calM=new Date();calM.setDate(1);let selDay=todayKey();
-const dayDone=r=>{const g=[];if(P.w369)g.push(doneCount(r)===3);if(P.med)g.push(medMins(r)>=medGoal());if(P.breath)g.push(brCount(r)>=P.brPer);if(P.physio)g.push(phCount(r)>=3);if(P.fast)g.push(fastDone(r));return{all:g.length>0&&g.every(Boolean),any:g.some(Boolean),n:g.filter(Boolean).length}};
+const dayDone=r=>{const g=[];if(P.w369)g.push(doneCount(r)===3);if(P.med)g.push(medMins(r)>=medGoal());if(P.breath)g.push(brCount(r)>=P.brPer);if(P.physio)g.push(phCount(r)>=3);if(P.fast)g.push(fastDone(r));if(P.wo)g.push(woDoneDay(r));return{all:g.length>0&&g.every(Boolean),any:g.some(Boolean),n:g.filter(Boolean).length}};
 function calendar(){
  const y=calM.getFullYear(),m=calM.getMonth(),first=new Date(y,m,1),dim=new Date(y,m+1,0).getDate(),tk=todayKey();
  $('calTitle').textContent=first.toLocaleDateString(undefined,{month:'long',year:'numeric'});
@@ -840,6 +886,7 @@ function calendar(){
   if(P.w369)bars.push(['--c1',r?SESS.reduce((a,s)=>a+Math.min(filled(r,s.k),cnt(s.k)),0)/P.c.reduce((a,b)=>a+b,0):0]);
   if(P.med)bars.push(['--c2',r?Math.min(1,medMins(r)/medGoal()):0]);
   if(P.breath)bars.push(['--c3',r?Math.min(1,brCount(r)/P.brPer):0]);
+  if(P.wo)bars.push(['--c6',r&&r.wo?Math.min(1,Math.max((r.wo.m||0)/P.woMin,(r.wo.t||[]).filter(Boolean).length/MOVES().length)):0]);
   if(P.fast)bars.push(['--c5',r?Math.min(1,fastBest(r)/P.fastH):0]);
   if(P.physio)bars.push(['--c4',r?(()=>{const ex=exercises();let a=0,t=0;ex.forEach((e,i)=>{a+=Math.min(setsDone(r,i),setsOf(e));t+=setsOf(e)});return t?a/t:0})():0]);
   const img=st.all?`<img src="${d%2?'b1':'b2'}.png" alt="">`:st.any?`<img class="sm" src="${d%2?'b2':'b1'}.png" alt="">`:'';
@@ -860,6 +907,7 @@ function dayInfo(){
  if(P.med)add('--c2','Meditation: '+medMins(r)+' of '+medGoal()+' minutes');
  if(P.breath){const hs=((r&&r.br)||[]).flatMap(e=>e.h||[]);add('--c3','O2 breathing: '+brCount(r)+' of '+P.brPer+' session'+(P.brPer===1?'':'s')+(hs.length?', longest hold '+fmt(Math.max(...hs)):''))}
  if(P.physio){const ex=exercises();add('--c4','Physio: '+phCount(r)+' of 3 exercises ('+ex.map((e,i)=>e.n+' '+Math.min(setsDone(r,i),setsOf(e))+'/'+setsOf(e)).join(', ')+' sets)')}
+ if(P.wo){const w=(r&&r.wo)||{t:[],m:0};add('--c6','Workout: '+(w.m||0)+' of '+P.woMin+' minutes, '+(w.t||[]).filter(Boolean).length+' of '+MOVES().length+' moves')}
  if(P.fast){const b=fastBest(r);add('--c5','Fasting: '+(b?b.toFixed(1)+' hours':'no fast logged')+' (goal '+P.fastH+')')}
  if(P.typing&&r){const w=[];SESS.forEach(s=>(r.wpm?.[s.k]||[]).forEach(x=>x&&w.push(x)));if(w.length)add('--soft','Typing: '+Math.round(avg(w))+' words per minute')}
  box.append(ul);
@@ -883,15 +931,15 @@ function progress(){
 }
 
 /* ---------- preferences ---------- */
-const BOOL=['w369','typing','med','breath','physio','fast','share','insp','remind','remindSkip'];
-function fillPrefs(){BOOL.forEach(k=>$('p_'+k).checked=!!P[k]);[0,1,2].forEach(i=>$('p_c'+i).value=P.c[i]);$('p_medMin').value=P.medMin;$('p_medPer').value=P.medPer;$('p_brPer').value=P.brPer;$('p_brRounds').value=P.brRounds;$('p_issue').value=P.issue||'';$('p_fastH').value=String(P.fastH);Object.keys(DEF.cats).forEach(c=>$('p_cat_'+c).checked=!!P.cats[c])}
+const BOOL=['wo','w369','typing','med','breath','physio','fast','share','insp','remind','remindSkip'];
+function fillPrefs(){BOOL.forEach(k=>$('p_'+k).checked=!!P[k]);[0,1,2].forEach(i=>$('p_c'+i).value=P.c[i]);$('p_medMin').value=P.medMin;$('p_medPer').value=P.medPer;$('p_brPer').value=P.brPer;$('p_brRounds').value=P.brRounds;$('p_issue').value=P.issue||'';$('p_fastH').value=String(P.fastH);$('p_woMin').value=P.woMin;$('p_woEasy').checked=woEasy();Object.keys(DEF.cats).forEach(c=>$('p_cat_'+c).checked=!!P.cats[c])}
 $('prefs').addEventListener('submit',e=>e.preventDefault());
 $('prefs').addEventListener('change',e=>{
  BOOL.forEach(k=>P[k]=$('p_'+k).checked);
  const n=(id,lo,hi,d)=>{const v=Math.round(+$(id).value);return v>=lo&&v<=hi?v:d};
- P.c=[0,1,2].map(i=>n('p_c'+i,1,30,P.c[i]));P.medMin=n('p_medMin',1,180,P.medMin);P.medPer=n('p_medPer',1,10,P.medPer);P.brPer=n('p_brPer',1,10,P.brPer);P.brRounds=n('p_brRounds',1,10,P.brRounds);P.issue=$('p_issue').value.trim().slice(0,80);P.fastH=+$('p_fastH').value||16;
+ P.c=[0,1,2].map(i=>n('p_c'+i,1,30,P.c[i]));P.medMin=n('p_medMin',1,180,P.medMin);P.medPer=n('p_medPer',1,10,P.medPer);P.brPer=n('p_brPer',1,10,P.brPer);P.brRounds=n('p_brRounds',1,10,P.brRounds);P.issue=$('p_issue').value.trim().slice(0,80);P.fastH=+$('p_fastH').value||16;P.woMin=n('p_woMin',5,60,P.woMin);P.woEasy=$('p_woEasy').checked;
  Object.keys(DEF.cats).forEach(c=>P.cats[c]=$('p_cat_'+c).checked);
- applyPrefs();tabs();lines();showQ();showT();tick();brView();phView();fView();homeView();buddy();queue('_settings');
+ applyPrefs();tabs();lines();showQ();showT();tick();brView();phView();fView();woView();homeView();buddy();queue('_settings');
 });
 
 /* ---------- reminder ---------- */
@@ -1008,7 +1056,7 @@ function kidSVG(mood,fed,w){
  ${pot}
  ${joy?'':''}</svg>`;
 }
-const HAB=[['w369','Manifest','nirvana',r=>doneCount(r)===3],['med','Meditate','meditate',r=>medMins(r)>=medGoal()],['breath','Breathe','breathe',r=>brCount(r)>=P.brPer],['physio','Physio','physio',r=>phCount(r)>=3],['fast','Fast','fast',r=>fastDone(r)]];
+const HAB=[['w369','Manifest','nirvana',r=>doneCount(r)===3],['med','Meditate','meditate',r=>medMins(r)>=medGoal()],['breath','Breathe','breathe',r=>brCount(r)>=P.brPer],['physio','Physio','physio',r=>phCount(r)>=3],['fast','Fast','fast',r=>fastDone(r)],['wo','Workout','workout',r=>woDoneDay(r)]];
 const habits=()=>HAB.filter(h=>P[h[0]]);
 const feed=r=>{const hs=habits();const d=hs.filter(h=>r&&h[3](r)).length;return{d,n:hs.length,f:hs.length?d/hs.length:0}};
 function growth(){
@@ -1148,18 +1196,72 @@ function endFast(){if(!P.fastStart)return;const e=Date.now(),h=Math.round((e-P.f
 $('fGo').addEventListener('click',()=>P.fastStart?endFast():startFast());
 $('fStartAt').addEventListener('change',e=>{const t=new Date(e.target.value).getTime();if(t&&t<Date.now()){P.fastStart=t;queue('_settings');fTick()}});
 
+/* ---------- workout ---------- */
+const WO=[
+ {g:'Pull',m:[['Pull-up','Hang from a bar with hands just wider than your shoulders. Pull your chest toward the bar, then lower slowly.','Shoulder-friendly: scapular pulls. Hang and just squeeze your shoulder blades down, or skip.'],
+  ['Dead hang','Hang from the bar with straight arms and relaxed shoulders, breathing slowly.','Shoulder-friendly: keep your toes on the floor or a box to take some weight, or skip.'],
+  ['Knee raises','Hanging or sitting on the edge of a bench, bring your knees up toward your chest and lower with control.','Shoulder-friendly: do them lying on your back instead of hanging.']]},
+ {g:'Legs and cardio',m:[['Lunges','Step forward, lower until both knees bend to about 90°, push back up. Alternate legs.',''],
+  ['Mountain climbers','From a high plank, drive your knees toward your chest one after the other, keeping your hips low.','Shoulder-friendly: hands on a bench or wall to take load off the shoulders, and go slower.']]},
+ {g:'Push and core',m:[['Pike push-ups','Hips high in an upside-down V, bend your elbows to lower your head toward the floor, press back up.','Shoulder-friendly: incline push-ups with hands on a wall or bench.'],
+  ['Side plank','On one forearm with feet stacked, lift your hips into a straight line and hold. Switch sides.','Shoulder-friendly: knees bent and down, or skip the sore side.'],
+  ['Starfishes','Star jumps: jump your feet wide as your arms sweep up, then back together.','Shoulder-friendly: keep your arms below shoulder height.']]},
+ {g:'Pull and hamstrings',m:[['Horizontal pull-ups','Lie under a sturdy table or low bar, hold the edge, and pull your chest up with your body straight.','Shoulder-friendly: stand more upright (higher bar or a band row) so it\'s lighter.'],
+  ['Hamstring curls','Lie on your back with heels on a towel or slider, lift your hips and curl your heels toward you, then slide them back out.','']]},
+ {g:'Finisher',m:[['Burpees','Squat, jump or step your feet back to a plank, return, and stand or jump up.','Shoulder-friendly: step back instead of jumping and leave out the push-up.']]}
+];
+const MOVES=()=>WO.flatMap(x=>x.m);
+const woEasy=()=>P.woEasy===null||P.woEasy===undefined?/rotator|shoulder|cuff|impinge|frozen/i.test(P.issue||''):!!P.woEasy;
+const woDoneDay=r=>!!(r&&r.wo&&((r.wo.m||0)>=P.woMin||((r.wo.t||[]).filter(Boolean).length>=MOVES().length)));
+function woStreak(){let s=0;const t=new Date();for(let i=0;i<800;i++){const d=new Date(t);d.setDate(t.getDate()-i);if(woDoneDay(days[key(d)]))s++;else if(i>0)break}return s}
+let W={acc:0,start:0,run:false};
+try{W={...W,...JSON.parse(localStorage.getItem('m369wo')||'{}')}}catch(e){}
+const saveW=()=>{try{localStorage.setItem('m369wo',JSON.stringify(W))}catch(e){}};
+const woEl=()=>W.acc+(W.run?Date.now()-W.start:0);
+function woCheck(fn){const r=rec(todayKey()),was=woDoneDay(r);fn(r);touch(todayKey());woView();if(!was&&woDoneDay(r))celebrate('Workout done','Ten minutes of strength. Your monk is cheering.')}
+function woLog(min){if(min<1)return;woCheck(r=>{r.wo.m=(r.wo.m||0)+min})}
+function woToggle(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}if(W.run){W.acc=woEl();W.run=false}else{W.start=Date.now();W.run=true}saveW();woTick()}
+let lastRound=-1;
+function woTick(){
+ const goal=P.woMin*60000,e=Math.min(woEl(),goal),left=goal-e,per=goal/WO.length,ri=Math.min(WO.length-1,Math.floor(e/per));
+ $('woClock').textContent=pad(Math.floor(left/60000))+':'+pad(Math.floor(left/1000)%60);
+ $('woRound').textContent='Round '+(ri+1)+' of '+WO.length+': '+WO[ri].g;
+ $('woNow').textContent=W.run?WO[ri].m.map(m=>m[0]).join(', '):(e?'Paused':'Tap Start when you are ready.');
+ $('woStart').textContent=W.run?'Pause':(e?'Resume':'Start');
+ document.querySelectorAll('.wg').forEach((g,i)=>g.classList.toggle('cur',(W.run||e>0)&&i===ri));
+ if(W.run&&ri!==lastRound&&lastRound!==-1)chime();lastRound=W.run?ri:-1;
+ if(W.run&&woEl()>=goal){W={acc:0,start:0,run:false};saveW();chime();woLog(P.woMin)}
+}
+setInterval(()=>{if(W.run)woTick()},500);
+$('woStart').addEventListener('click',woToggle);
+$('woDone').addEventListener('click',()=>{const m=Math.round(woEl()/60000);W={acc:0,start:0,run:false};saveW();if(m>=1)woLog(m);else woTick()});
+$('woReset').addEventListener('click',()=>{W={acc:0,start:0,run:false};saveW();woTick()});
+function woView(){
+ const r=rec(todayKey()),easy=woEasy(),box=$('woList');$('woEasyNote').hidden=!easy;box.innerHTML='';let idx=0;
+ WO.forEach((g,gi)=>{const c=document.createElement('div'),h=document.createElement('h3');c.className='card wg';h.textContent=(gi+1)+'. '+g.g;c.append(h);
+  g.m.forEach(m=>{const i=idx++,row=document.createElement('label'),cb=document.createElement('input'),d=document.createElement('div'),b=document.createElement('b'),p=document.createElement('p');
+   row.className='mv';cb.type='checkbox';cb.checked=!!r.wo.t[i];b.textContent=m[0];p.textContent=m[1];d.append(b,p);
+   if(easy&&m[2]){const e=document.createElement('p');e.className='easy';e.textContent=m[2];d.append(e)}
+   cb.addEventListener('change',()=>woCheck(rr=>{rr.wo.t[i]=cb.checked}));row.append(cb,d);c.append(row)});
+  box.append(c)});
+ $('woToday').textContent=r.wo.m||0;$('woGoal').textContent='of '+P.woMin+' minutes today · '+r.wo.t.filter(Boolean).length+' of '+MOVES().length+' moves';
+ $('woStreak').textContent=woStreak();woTick();
+}
+
 /* ---------- home ---------- */
 const STARTS=[
  ['med','Meditate',()=>P.medMin+'-minute timer','--c2',()=>{location.hash='meditate';if(!T.run)startTimer()}],
  ['fast','Fast',()=>P.fastStart?'End your fast ('+hm(Date.now()-P.fastStart)+')':'Start a '+P.fastH+'-hour fast','--c5',()=>{location.hash='fast';P.fastStart?null:startFast()}],
  ['breath','O2 breathing',()=>P.brRounds+' rounds with breath-holds','--c3',()=>{location.hash='breathe'}],
  ['w369','Manifest',()=>'Write your '+SESS.find(x=>x.k===sess).n.toLowerCase()+' lines','--c1',()=>{day=todayKey();location.hash='nirvana';tabs();lines();setTimeout(()=>$('l0')?.focus(),50)}],
+ ['wo','Workout',()=>P.woMin+'-minute routine','--c6',()=>{location.hash='workout';if(!W.run)woToggle()}],
  ['physio','Physio',()=>'Your three exercises','--c4',()=>{location.hash='physio'}]
 ];
 function homeActive(){
  const a=$('homeActive');a.innerHTML='';
  const add=(t,h)=>{const x=document.createElement('a');x.href=h;x.textContent=t;a.append(x)};
  if(P.fast&&P.fastStart)add('Fasting for '+hm(Date.now()-P.fastStart)+' of '+P.fastH+' hours','#fast');
+ if(P.wo&&(W.run||W.acc))add((W.run?'Working out: ':'Workout paused: ')+Math.floor(woEl()/60000)+' of '+P.woMin+' minutes','#workout');
  if(T.run||T.acc)add((T.run?'Meditating: ':'Meditation paused: ')+Math.floor(elapsed()/60000)+' of '+P.medMin+' minutes','#meditate');
 }
 function homeView(){
@@ -1237,13 +1339,13 @@ async function push(d){
  busy[d]=1;$('status').textContent='Saving…';
  try{
   if(d==='_settings')await db.doc('data/users/'+uid+'/settings').set({statement,prefs:P,updated:Date.now()});
-  else{const r=rec(d);await db.doc('data/users/'+uid+'/d'+d).set({date:d,morning:r.morning,afternoon:r.afternoon,evening:r.evening,wpm:r.wpm,acc:r.acc,med:r.med,br:r.br,ph:r.ph,fa:r.fa,why:r.why||'',updated:r.updated||Date.now()})}
+  else{const r=rec(d);await db.doc('data/users/'+uid+'/d'+d).set({date:d,morning:r.morning,afternoon:r.afternoon,evening:r.evening,wpm:r.wpm,acc:r.acc,med:r.med,br:r.br,ph:r.ph,fa:r.fa,wo:r.wo,why:r.why||'',updated:r.updated||Date.now()})}
   $('status').textContent='Saved';
  }catch(e){$('status').textContent='Saved on this device only'}
  busy[d]=0;
 }
 
-function renderAll(){buddyLater();applyPrefs();tabs();sun();lines();showQ();showT();fillPrefs();tick();brView();phView();fView();route()}
+function renderAll(){buddyLater();applyPrefs();tabs();sun();lines();showQ();showT();fillPrefs();tick();brView();phView();fView();woView();route()}
 renderAll();
 
 const CFG=window.FIREBASE_CONFIG;
@@ -1273,9 +1375,9 @@ async function sync(){
   const clone=o=>JSON.parse(JSON.stringify(o??{}));
   snap.docs.forEach(x=>{const v=x.data();
    if(v.date){remote.add(v.date);const loc=days[v.date];
-    const score=r=>r?SESS.reduce((a,s)=>a+filled(r,s.k),0)+((r.med||[]).length)+((r.br||[]).length)+((r.ph||[]).filter(Boolean).length)+((r.fa||[]).length)+(r.why?1:0):0;
+    const score=r=>r?SESS.reduce((a,s)=>a+filled(r,s.k),0)+((r.med||[]).length)+((r.br||[]).length)+((r.ph||[]).filter(Boolean).length)+((r.fa||[]).length)+(r.wo?((r.wo.t||[]).filter(Boolean).length+(r.wo.m?1:0)):0)+(r.why?1:0):0;
     const takeRemote=!loc||(v.updated&&loc.updated?v.updated>=loc.updated:score(v)>=score(loc));
-    if(takeRemote)days[v.date]={morning:[...(v.morning||[])],afternoon:[...(v.afternoon||[])],evening:[...(v.evening||[])],wpm:clone(v.wpm),acc:clone(v.acc),med:[...(v.med||[])],br:clone(v.br||[]),ph:[...(v.ph||[])],fa:clone(v.fa||[]),why:v.why||'',updated:v.updated};
+    if(takeRemote)days[v.date]={morning:[...(v.morning||[])],afternoon:[...(v.afternoon||[])],evening:[...(v.evening||[])],wpm:clone(v.wpm),acc:clone(v.acc),med:[...(v.med||[])],br:clone(v.br||[]),ph:[...(v.ph||[])],fa:clone(v.fa||[]),wo:v.wo?clone(v.wo):{t:[],m:0},why:v.why||'',updated:v.updated};
     else queue(v.date);
    }else if('statement' in v||'prefs' in v){hadSettings=true;
     if(v.statement&&!statement)statement=v.statement;
