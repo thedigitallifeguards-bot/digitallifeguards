@@ -254,6 +254,25 @@ details.more summary{cursor:pointer;font-weight:500;min-height:44px;display:flex
 .mv input{width:24px;height:24px;margin-top:2px;accent-color:var(--c6)}
 .mv b{font-weight:500}.mv p{margin:2px 0 0;font-size:15px;color:var(--soft)}
 .mv .easy{color:var(--c6)}
+.hist{position:relative;max-width:320px;padding:16px 18px 16px 20px;border-radius:18px;background:var(--glass2);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-left:4px solid var(--c5);box-shadow:0 8px 26px rgba(20,28,34,.08)}
+.hist .tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--c5)}
+.hist .tag svg{width:14px;height:14px}
+.hist h3{font-size:18px;font-weight:500;margin:6px 0 0}
+.hist .yrs{font-size:13px;color:var(--soft)}
+header .hist p{font-size:14px;line-height:1.5;margin:8px 0 0;max-width:none}
+@media(max-width:700px){.top{grid-template-columns:minmax(0,1fr)}.hist{max-width:none}}
+.views a.late{color:light-dark(#c0392b,#ff8a7a)}.views a.late small{color:inherit;opacity:.9}.views a.late[aria-current]{color:#ffb3a6}
+.views a.late::after{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;margin-left:6px;align-self:flex-start;margin-top:6px}
+.mv{grid-template-columns:auto minmax(0,1fr) auto}
+.mv label{cursor:pointer}
+.mv select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:12px;background:var(--glass2);color:var(--ink);min-height:40px}
+.mv select.set{border-color:var(--c6);color:var(--c6);font-weight:500}
+#ideaBtn{position:fixed;right:16px;bottom:16px;z-index:40;display:inline-flex;align-items:center;gap:8px;font:500 14px Jost,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--ink);cursor:pointer;box-shadow:0 6px 20px rgba(20,28,34,.12)}
+#ideaBtn svg{width:18px;height:18px;color:var(--c5)}
+#ideaBtn:hover{background:var(--glass)}
+#ideaDlg form{display:flex;gap:8px;margin-top:14px}
+#ideaDlg input{flex:1;min-width:0;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--glass2);color:var(--ink)}
+main{padding-bottom:72px}
 #gate{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:16px;background:var(--veil);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 #gate.on{display:grid}
 #gate .card{max-width:440px;width:100%;text-align:center;padding:32px 24px;background:var(--glass2)}
@@ -274,8 +293,12 @@ details.more summary{cursor:pointer;font-weight:500;min-height:44px;display:flex
    <div>
     <h1>369 journal</h1>
     <p>Every day, type your manifestation 3 times within an hour of waking, 6 times at midday and 9 times before bed. Track your typing, your daily meditations and your breathing, and keep your streak alive.</p>
-    <p class="homage">This app is an homage to Nikola Tesla, one of history's most prolific inventors: alternating current, the induction motor, wireless pioneering and close to 300 patents. A lesser-known part of his story is his fascination with the numbers 3, 6 and 9, which gave the 369 method its name.</p>
    </div>
+   <aside class="hist" aria-label="From history">
+    <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>From history</span>
+    <h3>Nikola Tesla</h3><span class="yrs">1856 to 1943</span>
+    <p>This app is an homage to Nikola Tesla, one of history's most prolific inventors: alternating current, the induction motor, wireless pioneering and close to 300 patents. A lesser-known part of his story is his fascination with the numbers 3, 6 and 9, which gave the 369 method its name.</p>
+   </aside>
    <svg id="sky" viewBox="0 0 220 110" aria-hidden="true">
     <path d="M10 104 A100 100 0 0 1 210 104" fill="none" stroke="#5b4475" stroke-width="2" stroke-dasharray="4 6"/>
     <circle id="sunc" cx="30" cy="70" r="14" fill="#ffc23c"/>
@@ -529,17 +552,22 @@ details.more summary{cursor:pointer;font-weight:500;min-height:44px;display:flex
  <!-- SETTINGS -->
  <section data-v="setup">
   <form class="prefs" id="prefs">
-   <fieldset><legend>What to track</legend>
-    <label class="chk"><input type="checkbox" id="p_w369"> Daily manifestations (369 writing sessions)</label>
-    <p class="hint">Write your manifestation 3, 6 and 9 times across the day on the Nirvana tab.</p>
+   <fieldset><legend>Tabs you see</legend>
+    <p class="hint" style="margin-top:0">Untick a tab to hide it. A hidden habit isn't tracked and doesn't count toward feeding your monk.</p>
+    <label class="chk"><input type="checkbox" id="p_w369"> Nirvana: daily manifestations</label>
+    <label class="chk"><input type="checkbox" id="p_med"> Meditate</label>
+    <label class="chk"><input type="checkbox" id="p_breath"> Breathe: O2 breathing (Wim Hof method)</label>
+    <label class="chk"><input type="checkbox" id="p_fast"> Fast: intermittent fasting</label>
+    <label class="chk"><input type="checkbox" id="p_wo"> Workout</label>
+    <label class="chk"><input type="checkbox" id="p_physio"> Physio</label>
+    <label class="chk"><input type="checkbox" id="p_habitTab"> Habit: your calendar</label>
+    <label class="chk"><input type="checkbox" id="p_feedTab"> Feed: friends</label>
+    <div class="num"><label for="p_lapse">Turn a tab red after this many days without it</label><input id="p_lapse" type="number" min="0" max="30"></div>
+    <p class="hint">For example, Physio turns red if you haven't done any physio for 3 days. Set 0 to turn this off.</p>
+   </fieldset>
+   <fieldset><legend>On the Nirvana tab</legend>
     <label class="chk"><input type="checkbox" id="p_typing"> Typing speed and accuracy</label>
     <p class="hint">Measures words per minute on each line and how closely it matches your statement.</p>
-    <label class="chk"><input type="checkbox" id="p_med"> Meditation</label>
-    <p class="hint">Shows the Meditate tab with its timer, guided playlist and streak.</p>
-    <label class="chk"><input type="checkbox" id="p_breath"> O2 breathing (Wim Hof method)</label>
-    <p class="hint">Shows the Breathe tab for tracking your daily breathing sessions.</p>
-    <label class="chk"><input type="checkbox" id="p_physio"> Physio exercises</label>
-    <p class="hint">Shows the Physio tab with three daily exercises for your issue.</p>
     <label class="chk"><input type="checkbox" id="p_insp"> Quotes and tips</label>
     <p class="hint">A daily quote and tip under your manifestations.</p>
    </fieldset>
@@ -566,15 +594,13 @@ details.more summary{cursor:pointer;font-weight:500;min-height:44px;display:flex
     <p class="hint">Most people do 1 session a day of 3 rounds.</p>
    </fieldset>
    <fieldset><legend>Workout</legend>
-    <label class="chk"><input type="checkbox" id="p_wo"> Track a daily workout</label>
-    <p class="hint">Shows the Workout tab. A day counts when you finish the timer or tick every move.</p>
+    <p class="hint" style="margin-top:0">A day counts when you finish the timer or tick every move.</p>
     <div class="num"><label for="p_woMin">Minutes a day</label><input id="p_woMin" type="number" min="5" max="60"></div>
     <label class="chk"><input type="checkbox" id="p_woEasy"> Show shoulder-friendly options</label>
     <p class="hint">Turned on automatically when your physio issue is a shoulder.</p>
    </fieldset>
    <fieldset><legend>Intermittent fasting</legend>
-    <label class="chk"><input type="checkbox" id="p_fast"> Track intermittent fasting</label>
-    <p class="hint">Shows the Fast tab and counts a fast that reaches your goal.</p>
+    <p class="hint" style="margin-top:0">A fast counts when it reaches your goal.</p>
     <div class="num"><label for="p_fastH">Fasting goal (hours)</label><select id="p_fastH" style="padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--glass2);color:var(--ink);font:inherit"><option>12</option><option>13</option><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option></select></div>
     <p class="hint">16 hours (16:8) is the most common.</p>
    </fieldset>
@@ -601,6 +627,15 @@ details.more summary{cursor:pointer;font-weight:500;min-height:44px;display:flex
 
 <div id="tipbox" role="tooltip"></div>
 <div id="party" aria-live="polite"><div><img id="partyImg" src="b1.png" alt="Flying Buddha"><div class="msg"><h2 id="partyT">Well done</h2><p id="partyS"></p></div></div></div>
+
+<button id="ideaBtn" data-tip="Tell us one thing you'd like this app to do."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Suggest a feature</button>
+<dialog id="ideaDlg" aria-labelledby="idT">
+ <h2 id="idT">Suggest a feature</h2>
+ <p>One line is plenty. What should this app do next?</p>
+ <form id="ideaForm"><input id="ideaTxt" maxlength="160" placeholder="I wish it could…" autocomplete="off" aria-label="Your idea"><button class="btn pri" id="ideaSend">Send</button></form>
+ <p class="hint" id="ideaMsg"></p>
+ <div class="btns"><button class="btn" id="ideaClose">Close</button></div>
+</dialog>
 
 <dialog id="monkDlg" aria-labelledby="mdT">
  <h2 id="mdT">Your monks</h2>
@@ -670,7 +705,7 @@ const TIPS=[
 ];
 const SESS=[{k:'morning',n:'Morning',w:'Within 1 hour of waking',h:[0,12]},{k:'afternoon',n:'Afternoon',w:'Noon to 2 pm',h:[12,18]},{k:'evening',n:'Evening',w:'Before bed',h:[18,24]}];
 const EMBED=true;
-const DEF={wo:true,woMin:10,woEasy:null,w369:true,typing:true,med:true,breath:true,physio:true,fast:true,fastH:16,fastStart:0,share:true,affirm:false,issue:'',brPer:1,brRounds:3,insp:true,remind:true,remindSkip:false,snooze:0,c:[3,6,9],medMin:20,medPer:1,cats:{mindfulness:true,manifestation:true,gratitude:true,meditation:true}};
+const DEF={habitTab:true,feedTab:true,lapse:3,wo:true,woMin:10,woEasy:null,w369:true,typing:true,med:true,breath:true,physio:true,fast:true,fastH:16,fastStart:0,share:true,affirm:false,issue:'',brPer:1,brRounds:3,insp:true,remind:true,remindSkip:false,snooze:0,c:[3,6,9],medMin:20,medPer:1,cats:{mindfulness:true,manifestation:true,gratitude:true,meditation:true}};
 
 let P=JSON.parse(JSON.stringify(DEF)), days={}, statement='';
 const LS='m369', LT='m369timer';
@@ -685,13 +720,24 @@ const filled=(r,k)=>((r&&r[k])||[]).filter(x=>x&&x.trim()).length;
 const doneCount=r=>r?SESS.filter(s=>filled(r,s.k)>=cnt(s.k)).length:0;
 const medMins=r=>((r&&r.med)||[]).reduce((a,b)=>a+(+b||0),0);
 const medGoal=()=>P.medMin*P.medPer;
-const touch=d=>{rec(d).updated=Date.now();queue(d);clearTimeout(window.__bt);window.__bt=setTimeout(()=>{try{buddy()}catch(e){}},150)};
+const touch=d=>{rec(d).updated=Date.now();queue(d);clearTimeout(window.__bt);window.__bt=setTimeout(()=>{try{buddy()}catch(e){}try{lateTabs()}catch(e){}},150)};
+
+/* ---------- tabs that need attention ---------- */
+const LATE=[['nirvana','w369',r=>SESS.some(x=>filled(r,x.k)>0),'manifestations'],['meditate','med',r=>(r.med||[]).length>0,'meditation'],['breathe','breath',r=>(r.br||[]).length>0,'O2 breathing'],['fast','fast',r=>(r.fa||[]).length>0,'fasting'],['workout','wo',r=>!!(r.wo&&((r.wo.m||0)>0||(r.wo.t||[]).some(Boolean))),'workout'],['physio','physio',r=>(r.ph||[]).some(x=>x>0),'physio']];
+function lateTabs(){
+ const N=+P.lapse||0,ks=Object.keys(days).filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)).sort(),first=ks[0],t=new Date();
+ const since=new Date(t);since.setDate(t.getDate()-N+1);const old=first&&first<=key(since);
+ LATE.forEach(([v,p,done,name])=>{const a=document.querySelector('#views a[href="#'+v+'"]');if(!a)return;let late=false;
+  if(N>0&&P[p]&&old&&!(v==='fast'&&P.fastStart)&&!(v==='workout'&&typeof W!=='undefined'&&W.run)){late=true;for(let i=0;i<N;i++){const d=new Date(t);d.setDate(t.getDate()-i);const r=days[key(d)];if(r&&done(r)){late=false;break}}}
+  a.classList.toggle('late',late);if(late)a.dataset.tip='No '+name+' in '+N+' days. Time to come back to it.';else delete a.dataset.tip});
+}
 
 /* ---------- views ---------- */
 const VIEWS=['home','nirvana','meditate','breathe','fast','workout','physio','habit','feed','setup'];
 function route(){
  let h=location.hash.slice(1);h={write:'nirvana',progress:'habit',preferences:'setup'}[h]||h;
- const v=VIEWS.includes(h)?h:'home';
+ let v=VIEWS.includes(h)?h:'home';
+ {const l=document.querySelector('#views a[href="#'+v+'"]');if(l&&l.hidden){v='home';try{history.replaceState(null,'','#home')}catch(e){}}}
  document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
  document.querySelectorAll('#views a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  {const cur=document.querySelector('#views a[aria-current]'),nav=$('views');if(cur&&nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:cur.offsetLeft-nav.clientWidth/2+cur.offsetWidth/2,behavior:'smooth'})}
@@ -712,6 +758,10 @@ function applyPrefs(){
  document.querySelector('#views a[href="#physio"]').hidden=!P.physio;
  document.querySelector('#views a[href="#fast"]').hidden=!P.fast;
  document.querySelector('#views a[href="#workout"]').hidden=!P.wo;
+ document.querySelector('#views a[href="#nirvana"]').hidden=!P.w369;
+ document.querySelector('#views a[href="#habit"]').hidden=!P.habitTab;
+ document.querySelector('#views a[href="#feed"]').hidden=!P.feedTab;
+ lateTabs();
  document.querySelectorAll('[data-t]').forEach(e=>e.hidden=!P[e.dataset.t]);
  $('rGo').textContent='Start '+P.medMin+' minutes';
 }
@@ -769,7 +819,9 @@ function finishLine(i){
  const sm=$('w'+i);if(sm)sm.textContent=lineStat(r,i);touch(day);
 }
 $('lines').addEventListener('focusin',e=>{const i=+e.target.id.slice(1);tm[i]={t0:0,t1:0,paste:false}});
-$('lines').addEventListener('focusout',e=>finishLine(+e.target.id.slice(1)));
+let pendCele=null;
+const fireCele=()=>{const c=pendCele;pendCele=null;if(!c)return;const r=days[c.day];if(!r||filled(r,c.sess)<cnt(c.sess))return;const s=SESS.find(x=>x.k===c.sess);c.all&&doneCount(r)===3?celebrate('All three daily manifestations done','Your daily manifestations are complete. Let it go and trust it is on its way.'):celebrate(s.n+' manifestation done','Beautiful. Come back for the next session.')};
+$('lines').addEventListener('focusout',e=>{finishLine(+e.target.id.slice(1));if(pendCele)setTimeout(fireCele,60)});
 $('lines').addEventListener('paste',e=>{const i=+e.target.id.slice(1);startLine(i);tm[i].paste=true});
 $('lines').addEventListener('keydown',e=>{
  const i=+e.target.id.slice(1);startLine(i);
@@ -780,7 +832,7 @@ $('lines').addEventListener('input',e=>{
  const i=+e.target.id.slice(1),r=rec(day);startLine(i);tm[i].t1=performance.now();
  const before=filled(r,sess),bAll=doneCount(r);
  r[sess][i]=e.target.value;
- if(before<cnt(sess)&&filled(r,sess)>=cnt(sess)){const s=SESS.find(x=>x.k===sess);doneCount(r)===3&&bAll<3?celebrate('All three daily manifestations done','Your daily manifestations are complete. Let it go and trust it is on its way.'):celebrate(s.n+' manifestation done','Beautiful. Come back for the next session.')}e.target.parentNode.classList.toggle('f',!!e.target.value.trim());
+ if(before<cnt(sess)&&filled(r,sess)>=cnt(sess))pendCele={day,sess,all:bAll<3};else if(filled(r,sess)<cnt(sess))pendCele=null;e.target.parentNode.classList.toggle('f',!!e.target.value.trim());
  meter();tabs();touch(day);
 });
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sess=b.dataset.k;tabs();sun();lines()});
@@ -907,7 +959,7 @@ function dayInfo(){
  if(P.med)add('--c2','Meditation: '+medMins(r)+' of '+medGoal()+' minutes');
  if(P.breath){const hs=((r&&r.br)||[]).flatMap(e=>e.h||[]);add('--c3','O2 breathing: '+brCount(r)+' of '+P.brPer+' session'+(P.brPer===1?'':'s')+(hs.length?', longest hold '+fmt(Math.max(...hs)):''))}
  if(P.physio){const ex=exercises();add('--c4','Physio: '+phCount(r)+' of 3 exercises ('+ex.map((e,i)=>e.n+' '+Math.min(setsDone(r,i),setsOf(e))+'/'+setsOf(e)).join(', ')+' sets)')}
- if(P.wo){const w=(r&&r.wo)||{t:[],m:0};add('--c6','Workout: '+(w.m||0)+' of '+P.woMin+' minutes, '+(w.t||[]).filter(Boolean).length+' of '+MOVES().length+' moves')}
+ if(P.wo){const w=(r&&r.wo)||{t:[],m:0};add('--c6','Workout: '+(w.m||0)+' of '+P.woMin+' minutes, '+(w.t||[]).filter(Boolean).length+' of '+MOVES().length+' moves'+(woReps(r)?', '+woReps(r)+' reps':''))}
  if(P.fast){const b=fastBest(r);add('--c5','Fasting: '+(b?b.toFixed(1)+' hours':'no fast logged')+' (goal '+P.fastH+')')}
  if(P.typing&&r){const w=[];SESS.forEach(s=>(r.wpm?.[s.k]||[]).forEach(x=>x&&w.push(x)));if(w.length)add('--soft','Typing: '+Math.round(avg(w))+' words per minute')}
  box.append(ul);
@@ -931,13 +983,13 @@ function progress(){
 }
 
 /* ---------- preferences ---------- */
-const BOOL=['wo','w369','typing','med','breath','physio','fast','share','insp','remind','remindSkip'];
-function fillPrefs(){BOOL.forEach(k=>$('p_'+k).checked=!!P[k]);[0,1,2].forEach(i=>$('p_c'+i).value=P.c[i]);$('p_medMin').value=P.medMin;$('p_medPer').value=P.medPer;$('p_brPer').value=P.brPer;$('p_brRounds').value=P.brRounds;$('p_issue').value=P.issue||'';$('p_fastH').value=String(P.fastH);$('p_woMin').value=P.woMin;$('p_woEasy').checked=woEasy();Object.keys(DEF.cats).forEach(c=>$('p_cat_'+c).checked=!!P.cats[c])}
+const BOOL=['habitTab','feedTab','wo','w369','typing','med','breath','physio','fast','share','insp','remind','remindSkip'];
+function fillPrefs(){BOOL.forEach(k=>$('p_'+k).checked=!!P[k]);[0,1,2].forEach(i=>$('p_c'+i).value=P.c[i]);$('p_medMin').value=P.medMin;$('p_lapse').value=P.lapse;$('p_medPer').value=P.medPer;$('p_brPer').value=P.brPer;$('p_brRounds').value=P.brRounds;$('p_issue').value=P.issue||'';$('p_fastH').value=String(P.fastH);$('p_woMin').value=P.woMin;$('p_woEasy').checked=woEasy();Object.keys(DEF.cats).forEach(c=>$('p_cat_'+c).checked=!!P.cats[c])}
 $('prefs').addEventListener('submit',e=>e.preventDefault());
 $('prefs').addEventListener('change',e=>{
  BOOL.forEach(k=>P[k]=$('p_'+k).checked);
  const n=(id,lo,hi,d)=>{const v=Math.round(+$(id).value);return v>=lo&&v<=hi?v:d};
- P.c=[0,1,2].map(i=>n('p_c'+i,1,30,P.c[i]));P.medMin=n('p_medMin',1,180,P.medMin);P.medPer=n('p_medPer',1,10,P.medPer);P.brPer=n('p_brPer',1,10,P.brPer);P.brRounds=n('p_brRounds',1,10,P.brRounds);P.issue=$('p_issue').value.trim().slice(0,80);P.fastH=+$('p_fastH').value||16;P.woMin=n('p_woMin',5,60,P.woMin);P.woEasy=$('p_woEasy').checked;
+ P.c=[0,1,2].map(i=>n('p_c'+i,1,30,P.c[i]));P.medMin=n('p_medMin',1,180,P.medMin);P.lapse=n('p_lapse',0,30,P.lapse);P.medPer=n('p_medPer',1,10,P.medPer);P.brPer=n('p_brPer',1,10,P.brPer);P.brRounds=n('p_brRounds',1,10,P.brRounds);P.issue=$('p_issue').value.trim().slice(0,80);P.fastH=+$('p_fastH').value||16;P.woMin=n('p_woMin',5,60,P.woMin);P.woEasy=$('p_woEasy').checked;
  Object.keys(DEF.cats).forEach(c=>P.cats[c]=$('p_cat_'+c).checked);
  applyPrefs();tabs();lines();showQ();showT();tick();brView();phView();fView();woView();homeView();buddy();queue('_settings');
 });
@@ -1211,6 +1263,7 @@ const WO=[
  {g:'Finisher',m:[['Burpees','Squat, jump or step your feet back to a plank, return, and stand or jump up.','Shoulder-friendly: step back instead of jumping and leave out the push-up.']]}
 ];
 const MOVES=()=>WO.flatMap(x=>x.m);
+const woReps=r=>((r&&r.wo&&r.wo.r)||[]).reduce((a,v,i)=>a+(/hang|plank/i.test((MOVES()[i]||[''])[0])?0:(+v||0)),0);
 const woEasy=()=>P.woEasy===null||P.woEasy===undefined?/rotator|shoulder|cuff|impinge|frozen/i.test(P.issue||''):!!P.woEasy;
 const woDoneDay=r=>!!(r&&r.wo&&((r.wo.m||0)>=P.woMin||((r.wo.t||[]).filter(Boolean).length>=MOVES().length)));
 function woStreak(){let s=0;const t=new Date();for(let i=0;i<800;i++){const d=new Date(t);d.setDate(t.getDate()-i);if(woDoneDay(days[key(d)]))s++;else if(i>0)break}return s}
@@ -1237,14 +1290,18 @@ $('woStart').addEventListener('click',woToggle);
 $('woDone').addEventListener('click',()=>{const m=Math.round(woEl()/60000);W={acc:0,start:0,run:false};saveW();if(m>=1)woLog(m);else woTick()});
 $('woReset').addEventListener('click',()=>{W={acc:0,start:0,run:false};saveW();woTick()});
 function woView(){
- const r=rec(todayKey()),easy=woEasy(),box=$('woList');$('woEasyNote').hidden=!easy;box.innerHTML='';let idx=0;
+ const r=rec(todayKey()),easy=woEasy(),box=$('woList');r.wo.r=r.wo.r||[];$('woEasyNote').hidden=!easy;box.innerHTML='';let idx=0;
  WO.forEach((g,gi)=>{const c=document.createElement('div'),h=document.createElement('h3');c.className='card wg';h.textContent=(gi+1)+'. '+g.g;c.append(h);
-  g.m.forEach(m=>{const i=idx++,row=document.createElement('label'),cb=document.createElement('input'),d=document.createElement('div'),b=document.createElement('b'),p=document.createElement('p');
-   row.className='mv';cb.type='checkbox';cb.checked=!!r.wo.t[i];b.textContent=m[0];p.textContent=m[1];d.append(b,p);
+  g.m.forEach(m=>{const i=idx++,row=document.createElement('div'),cb=document.createElement('input'),d=document.createElement('label'),b=document.createElement('b'),p=document.createElement('p');
+   row.className='mv';cb.type='checkbox';cb.id='woc'+i;cb.checked=!!r.wo.t[i];b.textContent=m[0];p.textContent=m[1];d.append(b,p);d.htmlFor='woc'+i;
    if(easy&&m[2]){const e=document.createElement('p');e.className='easy';e.textContent=m[2];d.append(e)}
-   cb.addEventListener('change',()=>woCheck(rr=>{rr.wo.t[i]=cb.checked}));row.append(cb,d);c.append(row)});
+   const sel=document.createElement('select'),hold=/hang|plank/i.test(m[0]);sel.setAttribute('aria-label',(hold?'Seconds':'Reps')+' for '+m[0]);sel.dataset.tip=hold?'How many seconds you held it.':'How many reps you did.';
+   sel.add(new Option(hold?'Secs':'Reps','0'));for(let k=5;k<=(hold?120:100);k+=5)sel.add(new Option(String(k),String(k)));
+   const cur=+(r.wo.r[i]||0);if(cur&&!(cur%5))sel.value=String(cur);sel.classList.toggle('set',cur>0);
+   sel.addEventListener('change',()=>woCheck(rr=>{rr.wo.r=rr.wo.r||[];rr.wo.r[i]=+sel.value;if(+sel.value>0)rr.wo.t[i]=true}));
+   cb.addEventListener('change',()=>woCheck(rr=>{rr.wo.t[i]=cb.checked}));row.append(cb,d,sel);c.append(row)});
   box.append(c)});
- $('woToday').textContent=r.wo.m||0;$('woGoal').textContent='of '+P.woMin+' minutes today · '+r.wo.t.filter(Boolean).length+' of '+MOVES().length+' moves';
+ $('woToday').textContent=r.wo.m||0;{const reps=woReps(r);$('woGoal').textContent='of '+P.woMin+' minutes today · '+r.wo.t.filter(Boolean).length+' of '+MOVES().length+' moves'+(reps?' · '+reps+' reps':'')}
  $('woStreak').textContent=woStreak();woTick();
 }
 
@@ -1329,6 +1386,18 @@ async function share(text){if(!SOC()||!P.share||!text)return;try{await fsdb.coll
 function feedView(){const on=!!window.FIREBASE_CONFIG;$('socialOff').hidden=on;$('socialOn').hidden=!on;if(SOC())loadFeed()}
 $('addForm').addEventListener('submit',e=>{e.preventDefault();if(SOC())addFriend($('addCode').value)});
 $('copyLink').addEventListener('click',async()=>{if(!myCode)return;const link=location.origin+location.pathname+'?add='+myCode;try{await navigator.clipboard.writeText(link);$('addMsg').textContent='Invite link copied: '+link}catch(e){$('addMsg').textContent='Your invite link: '+link}});
+
+/* ---------- feature requests ---------- */
+$('ideaBtn').addEventListener('click',()=>{$('ideaMsg').textContent='';try{$('ideaDlg').showModal()}catch(e){}setTimeout(()=>$('ideaTxt').focus(),30)});
+$('ideaClose').addEventListener('click',()=>$('ideaDlg').close());
+$('ideaForm').addEventListener('submit',async e=>{
+ e.preventDefault();const t=$('ideaTxt').value.trim().slice(0,160),msg=$('ideaMsg');if(!t){msg.textContent='Type your idea first.';return}
+ const item={text:t,at:Date.now(),page:location.hash.slice(1)||'home'};let ok=false;$('ideaSend').disabled=true;
+ try{if(SOC()){await fsdb.collection('requests').add({...item,uid:me.uid,name:me.displayName||''});ok=true}}catch(err){}
+ if(!ok)try{if(db&&uid){await db.doc('data/users/'+uid+'/req'+item.at).set(item);ok=true}}catch(err){}
+ try{const l=JSON.parse(localStorage.getItem('m369ideas')||'[]');l.push(item);localStorage.setItem('m369ideas',JSON.stringify(l.slice(-50)))}catch(err){}
+ $('ideaSend').disabled=false;$('ideaTxt').value='';msg.textContent=ok?'Thank you. Your idea was sent.':'Thank you. Your idea is saved on this device.';setTimeout(()=>{try{$('ideaDlg').close()}catch(err){}},1600);
+});
 
 /* ---------- saving ---------- */
 let db=null,uid=null;const st8={},busy={};

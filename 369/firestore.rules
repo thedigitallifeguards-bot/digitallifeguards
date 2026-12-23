@@ -35,6 +35,14 @@ service cloud.firestore {
         && pair == request.resource.data.members[0] + '_' + request.resource.data.members[1];
     }
 
+    // One-line feature requests: anyone signed in can send one; only the owner reads them in the console.
+    match /requests/{id} {
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.text is string
+        && request.resource.data.text.size() <= 160;
+    }
+
     // Activity feed: you write your own events; you and your friends can read them.
     match /feed/{uid}/events/{id} {
       allow create, delete: if signedIn() && request.auth.uid == uid;
